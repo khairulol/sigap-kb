@@ -9,6 +9,7 @@ erDiagram
     ppid_permohonan ||--o{ ppid_riwayat : "memiliki riwayat"
     kecamatan ||--o{ faskes : "memiliki faskes"
     faskes ||--o{ perlengkapan_faskes : "memiliki perlengkapan"
+    faskes ||--o{ riwayat_faskes : "memiliki riwayat perubahan"
 
     kecamatan {
         INTEGER id PK
@@ -25,6 +26,7 @@ erDiagram
         TEXT kepemilikan
         REAL lat
         REAL lng
+        INTEGER aktif "DEFAULT 1; CHECK IN (0, 1)"
         TEXT updated_at
     }
 
@@ -34,6 +36,14 @@ erDiagram
         TEXT alat "14 perlengkapan per faskes"
         INTEGER jumlah "CHECK >= 0"
         TEXT satuan
+    }
+
+    riwayat_faskes {
+        INTEGER id PK
+        INTEGER faskes_id FK "ON DELETE CASCADE"
+        TEXT aksi "CHECK: tambah | ubah | nonaktifkan | aktifkan"
+        TEXT ringkasan "Ringkasan perubahan (tanpa data pribadi)"
+        TEXT waktu
     }
 
     pendampingan_kecamatan {
@@ -105,8 +115,9 @@ erDiagram
 | Nama Tabel | Fungsi Utama | Relasi & Catatan |
 | :--- | :--- | :--- |
 | `kecamatan` | Tabel master 16 kecamatan resmi Kota Semarang (`nama` identik 100% dengan nilai `pendampingan_kecamatan.kecamatan`). | Memiliki relasi **1-ke-banyak (`1:N`)** dengan `faskes`. |
-| `faskes` | Menyimpan 104 fasilitas kesehatan KB di Kota Semarang lengkap dengan alamat, kelurahan, jenis, kepemilikan, dan koordinat peta (`lat`, `lng`). | Merujuk ke `kecamatan.id` (`ON DELETE RESTRICT`) dan memiliki relasi **1-ke-banyak (`1:N`)** dengan `perlengkapan_faskes`. |
+| `faskes` | Menyimpan 104 fasilitas kesehatan KB di Kota Semarang lengkap dengan alamat, kelurahan, jenis, kepemilikan, koordinat peta (`lat`, `lng`), dan status `aktif` (`1` = tampil di publik, `0` = dinonaktifkan admin). | Merujuk ke `kecamatan.id` (`ON DELETE RESTRICT`) dan memiliki relasi **1-ke-banyak (`1:N`)** dengan `perlengkapan_faskes` serta `riwayat_faskes`. |
 | `perlengkapan_faskes` | Menyimpan 1.456 baris perlengkapan KB (14 alat per faskes) beserta jumlah dan satuannya; dipakai untuk menurunkan label layanan (*Vasektomi, Tubektomi, IUD, Implan*) ketika `jumlah > 0`. | Merujuk ke `faskes.id` (`ON DELETE CASCADE`). |
+| `riwayat_faskes` | Mencatat jejak perubahan data faskes oleh admin (`tambah`, `ubah`, `nonaktifkan`, `aktifkan`) beserta ringkasan perubahan dan waktunya tanpa menyimpan data pribadi. | Merujuk ke `faskes.id` (`ON DELETE CASCADE`). |
 | `pendampingan_kecamatan` | Menyimpan angka `sasaran` dan `didampingi` Tim Pendamping Keluarga (TPK) untuk 16 kecamatan × 4 kelompok sasaran (`catin`, `bumil`, `pasca_salin`, `baduta`) beserta periode datanya. | Kombinasi `(kecamatan, kelompok_sasaran)` bersifat unik; nilai `kecamatan` cocok 100% dengan `kecamatan.nama`. |
 | `ppid_counter` | Menyimpan nomor urut tiket terakhir per `tahun` agar pembuatan nomor tiket `PPID-TAHUN-NNNN` berjalan atomik di dalam transaksi `BEGIN IMMEDIATE` tanpa bentrok. | Digunakan secara transaksional saat `INSERT` ke `ppid_permohonan`. |
 | `ppid_permohonan` | Menyimpan data permohonan informasi publik (PPID), termasuk identitas kontak contoh (hanya dapat diakses di panel admin) dan status terakhir permohonan. | Memiliki relasi **1-ke-banyak (`1:N`)** dengan `ppid_riwayat`. Kolom `nomor_tiket` bersifat unik. |

@@ -375,4 +375,4 @@ console.log(
     : "- PERINGATAN: ADMIN_PASSWORD_HASH belum diisi di .env, akun admin belum dibuat."
 );
 
-await seedFaskes();
+await seedFaskes({ reset: false });

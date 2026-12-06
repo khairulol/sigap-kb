@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
 import { DatabaseSync } from "node:sqlite";
 import ExcelJS from "exceljs";
 import {
@@ -50,8 +52,114 @@ function cellToString(value) {
   return String(value);
 }
 
-export async function seedFaskes() {
+function ensureFaskesTables(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS kecamatan (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL UNIQUE
+    );
+
+    CREATE TABLE IF NOT EXISTS faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL,
+      alamat TEXT NOT NULL,
+      kelurahan TEXT NOT NULL,
+      kecamatan_id INTEGER NOT NULL,
+      jenis TEXT NOT NULL,
+      kepemilikan TEXT NOT NULL,
+      lat REAL NOT NULL,
+      lng REAL NOT NULL,
+      aktif INTEGER NOT NULL DEFAULT 1 CHECK (aktif IN (0, 1)),
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (kecamatan_id) REFERENCES kecamatan(id) ON DELETE RESTRICT
+    );
+
+    CREATE TABLE IF NOT EXISTS perlengkapan_faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      faskes_id INTEGER NOT NULL,
+      alat TEXT NOT NULL,
+      jumlah INTEGER NOT NULL CHECK (jumlah >= 0),
+      satuan TEXT NOT NULL,
+      FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS riwayat_faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      faskes_id INTEGER NOT NULL,
+      aksi TEXT NOT NULL CHECK (aksi IN ('tambah', 'ubah', 'nonaktifkan', 'aktifkan')),
+      ringkasan TEXT NOT NULL,
+      waktu TEXT NOT NULL,
+      FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_faskes_kecamatan_id ON faskes(kecamatan_id);
+    CREATE INDEX IF NOT EXISTS idx_perlengkapan_faskes_id ON perlengkapan_faskes(faskes_id);
+    CREATE INDEX IF NOT EXISTS idx_riwayat_faskes_id ON riwayat_faskes(faskes_id);
+  `);
+
+  const faskesCols = db.prepare("PRAGMA table_info(faskes)").all();
+  if (!faskesCols.some((c) => c.name === "aktif")) {
+    db.exec("ALTER TABLE faskes ADD COLUMN aktif INTEGER NOT NULL DEFAULT 1 CHECK (aktif IN (0, 1));");
+  }
+}
+
+async function askResetConfirmation() {
+  console.log("");
+  console.log("PERINGATAN: Mode --reset akan MENGHAPUS seluruh data faskes, perlengkapan,");
+  console.log("semua perubahan yang dibuat admin, dan seluruh riwayat_faskes, lalu");
+  console.log("mengisinya ulang dari file Excel awal (data/data-faskes-lengkap.xlsx).");
+  console.log("(Data admin, permohonan PPID, FAQ, dan pendampingan TIDAK akan disentuh.)");
+  console.log("");
+
+  const rl = readline.createInterface({ input, output });
+  try {
+    const answer = await rl.question('Ketik "RESET" (huruf besar semua) untuk melanjutkan: ');
+    return answer.trim() === "RESET";
+  } finally {
+    rl.close();
+  }
+}
+
+export async function seedFaskes(options = {}) {
+  const reset = options.reset === true;
+  const requireConfirmation = options.requireConfirmation !== false;
+
+  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+  const db = new DatabaseSync(DB_PATH);
+  db.exec("PRAGMA foreign_keys = ON;");
+  db.exec("PRAGMA journal_mode = WAL;");
+  ensureFaskesTables(db);
+
+  // Pastikan 16 kecamatan master selalu tersedia
+  const insertKecInit = db.prepare("INSERT OR IGNORE INTO kecamatan (nama) VALUES (?)");
+  for (const kecNama of KECAMATAN_RESMI) {
+    insertKecInit.run(kecNama);
+  }
+
+  const existingCount = Number(db.prepare("SELECT COUNT(*) AS c FROM faskes").get().c);
+
+  if (existingCount > 0 && !reset) {
+    db.close();
+    console.log(
+      `Tabel faskes sudah berisi ${existingCount} data. Import dilewati agar perubahan admin dan riwayat_faskes tidak hilang.`
+    );
+    console.log(
+      'Jika benar-benar ingin mengembalikan data awal dari Excel, jalankan: npm run seed:faskes -- --reset'
+    );
+    return { skipped: true, existingCount };
+  }
+
+  if (reset && existingCount > 0 && requireConfirmation) {
+    const confirmed = await askResetConfirmation();
+    if (!confirmed) {
+      db.close();
+      console.log("Reset dibatalkan. Data faskes dan riwayat_faskes tidak diubah.");
+      return { cancelled: true };
+    }
+  }
+
   if (!fs.existsSync(EXCEL_PATH)) {
+    db.close();
     throw new Error(`File Excel tidak ditemukan: ${EXCEL_PATH}`);
   }
 
@@ -62,6 +170,7 @@ export async function seedFaskes() {
   const sheetPerlengkapan = workbook.getWorksheet("Perlengkapan");
 
   if (!sheetFaskes || !sheetPerlengkapan) {
+    db.close();
     throw new Error('Lembar "Faskes" atau "Perlengkapan" tidak ditemukan di file Excel.');
   }
 
@@ -72,7 +181,7 @@ export async function seedFaskes() {
 
   // 1. Baca lembar Faskes
   sheetFaskes.eachRow((row, rowNumber) => {
-    if (rowNumber === 1) return; // Header
+    if (rowNumber === 1) return;
 
     const rawNama = cleanSpaces(cellToString(row.getCell(1).value));
     const rawAlamat = cleanSpaces(cellToString(row.getCell(2).value));
@@ -106,15 +215,11 @@ export async function seedFaskes() {
       );
     }
 
-    const formattedNama = formatNamaAtauAlamat(rawNama);
-    const formattedAlamat = formatNamaAtauAlamat(rawAlamat);
-    const formattedKelurahan = formatNamaAtauAlamat(rawKelurahan);
-
     const record = {
       rawNamaKey: rawNama.toLowerCase(),
-      nama: formattedNama,
-      alamat: formattedAlamat,
-      kelurahan: formattedKelurahan,
+      nama: formatNamaAtauAlamat(rawNama),
+      alamat: formatNamaAtauAlamat(rawAlamat),
+      kelurahan: formatNamaAtauAlamat(rawKelurahan),
       kecamatan: rawKecamatan,
       jenis: rawJenis,
       kepemilikan: rawKepemilikan,
@@ -136,7 +241,7 @@ export async function seedFaskes() {
   let unmatchedPerlengkapan = 0;
 
   sheetPerlengkapan.eachRow((row, rowNumber) => {
-    if (rowNumber === 1) return; // Header
+    if (rowNumber === 1) return;
 
     const rawNamaFaskes = cleanSpaces(cellToString(row.getCell(1).value));
     const rawAlat = cleanSpaces(cellToString(row.getCell(2).value));
@@ -170,7 +275,6 @@ export async function seedFaskes() {
     });
   });
 
-  // Validasi jumlah wajib
   if (faskesList.length !== 104) {
     errors.push(`Jumlah faskes diharapkan 104, ditemukan ${faskesList.length}.`);
   }
@@ -179,6 +283,7 @@ export async function seedFaskes() {
   }
 
   if (errors.length > 0) {
+    db.close();
     console.error("Validasi Excel GAGAL:");
     for (const err of errors) {
       console.error(`  - ${err}`);
@@ -186,64 +291,22 @@ export async function seedFaskes() {
     throw new Error(`Import faskes dibatalkan karena ${errors.length} kesalahan validasi.`);
   }
 
-  // 3. Simpan ke SQLite secara idempoten (HANYA menyentuh kecamatan, faskes, perlengkapan_faskes)
-  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  const db = new DatabaseSync(DB_PATH);
-  db.exec("PRAGMA foreign_keys = ON;");
-  db.exec("PRAGMA journal_mode = WAL;");
-
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS kecamatan (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nama TEXT NOT NULL UNIQUE
-    );
-
-    CREATE TABLE IF NOT EXISTS faskes (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nama TEXT NOT NULL,
-      alamat TEXT NOT NULL,
-      kelurahan TEXT NOT NULL,
-      kecamatan_id INTEGER NOT NULL,
-      jenis TEXT NOT NULL,
-      kepemilikan TEXT NOT NULL,
-      lat REAL NOT NULL,
-      lng REAL NOT NULL,
-      updated_at TEXT NOT NULL,
-      FOREIGN KEY (kecamatan_id) REFERENCES kecamatan(id) ON DELETE RESTRICT
-    );
-
-    CREATE TABLE IF NOT EXISTS perlengkapan_faskes (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      faskes_id INTEGER NOT NULL,
-      alat TEXT NOT NULL,
-      jumlah INTEGER NOT NULL CHECK (jumlah >= 0),
-      satuan TEXT NOT NULL,
-      FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
-    );
-
-    CREATE INDEX IF NOT EXISTS idx_faskes_kecamatan_id ON faskes(kecamatan_id);
-    CREATE INDEX IF NOT EXISTS idx_perlengkapan_faskes_id ON perlengkapan_faskes(faskes_id);
-  `);
-
   const now = new Date().toISOString();
 
   db.exec("BEGIN IMMEDIATE;");
   try {
-    const insertKec = db.prepare("INSERT OR IGNORE INTO kecamatan (nama) VALUES (?)");
-    for (const kecNama of KECAMATAN_RESMI) {
-      insertKec.run(kecNama);
-    }
-
     const kecRows = db.prepare("SELECT id, nama FROM kecamatan").all();
     const kecIdMap = new Map(kecRows.map((r) => [r.nama, r.id]));
 
-    // Hanya ganti data faskes & perlengkapan; tabel admin, PPID, FAQ, pendampingan TIDAK disentuh
-    db.exec("DELETE FROM perlengkapan_faskes;");
-    db.exec("DELETE FROM faskes;");
+    if (reset) {
+      db.exec("DELETE FROM riwayat_faskes;");
+      db.exec("DELETE FROM perlengkapan_faskes;");
+      db.exec("DELETE FROM faskes;");
+    }
 
     const insertFaskes = db.prepare(`
-      INSERT INTO faskes (nama, alamat, kelurahan, kecamatan_id, jenis, kepemilikan, lat, lng, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO faskes (nama, alamat, kelurahan, kecamatan_id, jenis, kepemilikan, lat, lng, aktif, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
     `);
 
     const insertPerlengkapan = db.prepare(`
@@ -282,8 +345,7 @@ export async function seedFaskes() {
     throw err;
   }
 
-  // 4. Verifikasi kesesuaian nama tabel kecamatan dengan pendampingan_kecamatan
-  let pendampinganCheckMsg = "Tabel pendampingan_kecamatan belum ada/kosong (akan dicek setelah npm run seed).";
+  let pendampinganCheckMsg = "Tabel pendampingan_kecamatan belum ada/kosong.";
   const hasPendampinganTable = db
     .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='pendampingan_kecamatan'")
     .get();
@@ -304,15 +366,12 @@ export async function seedFaskes() {
         pendKec.every((nama, idx) => nama === masterKec[idx]);
       if (!exactMatch) {
         db.close();
-        throw new Error(
-          `Ketidakcocokan nama kecamatan antara tabel kecamatan (${masterKec.join(", ")}) dan pendampingan_kecamatan (${pendKec.join(", ")}).`
-        );
+        throw new Error("Ketidakcocokan nama kecamatan antara tabel kecamatan dan pendampingan_kecamatan.");
       }
       pendampinganCheckMsg = `COCOK 100% (${masterKec.length}/${pendKec.length} nama identik dengan pendampingan_kecamatan)`;
     }
   }
 
-  // 5. Hitung ringkasan layanan dari fungsi deriveLayananStatus
   const layananCounts = { vasektomi: 0, tubektomi: 0, iud: 0, implan: 0 };
   for (const item of faskesList) {
     const status = deriveLayananStatus(item.perlengkapan);
@@ -325,25 +384,24 @@ export async function seedFaskes() {
   db.close();
 
   console.log("=== Laporan Validasi Import Faskes KB ===");
-  console.log(`- File sumber       : ${EXCEL_PATH}`);
-  console.log(`- Database target   : ${DB_PATH}`);
-  console.log(`- Jumlah faskes     : ${faskesList.length} (target: 104) [OK]`);
+  console.log(`- Mode              : ${reset ? "RESET dari Excel" : "Inisialisasi awal"}`);
+  console.log(`- Jumlah faskes     : ${faskesList.length} (target: 104, semua aktif=1) [OK]`);
   console.log(`- Baris perlengkapan: ${perlengkapanTotal} (target: 1456, tak cocok: ${unmatchedPerlengkapan}) [OK]`);
-  console.log(`- Koordinat Semarang: Semua ${faskesList.length} titik berada dalam batas Kota Semarang [OK]`);
-  console.log(`- Kecocokan 16 Kec. : Semua cocok dengan 16 kecamatan resmi Kota Semarang [OK]`);
+  console.log(`- Koordinat Semarang: Semua ${faskesList.length} titik dalam batas Kota Semarang [OK]`);
   console.log(`- Sinkron Pendamp.  : ${pendampinganCheckMsg} [OK]`);
-  console.log(`- Layanan diturunkan (jumlah alat > 0):`);
-  console.log(`    * Vasektomi : ${layananCounts.vasektomi} faskes (diharapkan: 19)`);
-  console.log(`    * Tubektomi : ${layananCounts.tubektomi} faskes`);
-  console.log(`    * IUD       : ${layananCounts.iud} faskes`);
-  console.log(`    * Implan    : ${layananCounts.implan} faskes`);
+  console.log(`- Layanan (alat > 0): Vasektomi=${layananCounts.vasektomi}, Tubektomi=${layananCounts.tubektomi}, IUD=${layananCounts.iud}, Implan=${layananCounts.implan}`);
   console.log("=========================================");
+  return { imported: faskesList.length };
 }
 
-// Jalankan langsung jika dipanggil sebagai skrip utama
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) ===
+    path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+
 if (isMain) {
-  seedFaskes().catch((err) => {
+  const hasResetFlag = process.argv.includes("--reset");
+  seedFaskes({ reset: hasResetFlag, requireConfirmation: true }).catch((err) => {
     console.error(err instanceof Error ? err.message : err);
     process.exit(1);
   });

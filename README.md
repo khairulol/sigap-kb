@@ -95,9 +95,11 @@ Jalankan perintah berikut untuk membuat file database lokal `data/primadona.db` 
 ```powershell
 npm run seed
 ```
-Jika Anda hanya ingin mengimpor ulang data faskes dari Excel **tanpa mengubah** data admin, permohonan PPID, FAQ, maupun pendampingan, jalankan:
+Perilaku aman impor faskes:
+- **`npm run seed:faskes`** (dan pemanggilannya di dalam `npm run seed`) **hanya mengisi tabel `faskes` jika masih kosong**. Jika tabel sudah berisi data, impor otomatis dilewati agar perubahan yang sudah dilakukan admin dan `riwayat_faskes` tidak hilang.
+- Jika Anda benar-benar ingin **mengembalikan seluruh data faskes ke kondisi awal dari Excel** (menghapus perubahan admin dan `riwayat_faskes`, tanpa menyentuh admin/PPID/FAQ/pendampingan), jalankan opsi eksplisit berikut lalu ketik `RESET` saat diminta konfirmasi:
 ```powershell
-npm run seed:faskes
+npm run seed:faskes -- --reset
 ```
 
 ### Langkah 5 — Jalankan Server Pengembangan

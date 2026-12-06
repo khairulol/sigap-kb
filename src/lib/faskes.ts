@@ -47,6 +47,7 @@ export function getAllFaskesData(): DataHalamanFaskes {
               k.nama AS kecamatan, f.jenis, f.kepemilikan, f.lat, f.lng, f.updated_at
        FROM faskes f
        INNER JOIN kecamatan k ON k.id = f.kecamatan_id
+       WHERE f.aktif = 1
        ORDER BY k.nama ASC, f.nama ASC`
     )
     .all() as {
@@ -139,7 +140,7 @@ export function getFaskesCountByKecamatan(): Record<string, number> {
     .prepare(
       `SELECT k.nama AS kecamatan, COUNT(f.id) AS jumlah
        FROM kecamatan k
-       LEFT JOIN faskes f ON f.kecamatan_id = k.id
+       LEFT JOIN faskes f ON f.kecamatan_id = k.id AND f.aktif = 1
        GROUP BY k.id, k.nama`
     )
     .all() as { kecamatan: string; jumlah: number }[];

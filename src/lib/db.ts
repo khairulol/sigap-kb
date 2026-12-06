@@ -89,6 +89,7 @@ function ensureSchema(db: DatabaseSync) {
       kepemilikan TEXT NOT NULL,
       lat REAL NOT NULL,
       lng REAL NOT NULL,
+      aktif INTEGER NOT NULL DEFAULT 1 CHECK (aktif IN (0, 1)),
       updated_at TEXT NOT NULL,
       FOREIGN KEY (kecamatan_id) REFERENCES kecamatan(id) ON DELETE RESTRICT
     );
@@ -102,9 +103,25 @@ function ensureSchema(db: DatabaseSync) {
       FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS riwayat_faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      faskes_id INTEGER NOT NULL,
+      aksi TEXT NOT NULL CHECK (aksi IN ('tambah', 'ubah', 'nonaktifkan', 'aktifkan')),
+      ringkasan TEXT NOT NULL,
+      waktu TEXT NOT NULL,
+      FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
+    );
+
     CREATE INDEX IF NOT EXISTS idx_faskes_kecamatan_id ON faskes(kecamatan_id);
     CREATE INDEX IF NOT EXISTS idx_perlengkapan_faskes_id ON perlengkapan_faskes(faskes_id);
+    CREATE INDEX IF NOT EXISTS idx_riwayat_faskes_id ON riwayat_faskes(faskes_id);
   `);
+
+  // Migrasi aman bagi database lokal yang dibuat sebelum kolom faskes.aktif ditambahkan
+  const faskesCols = db.prepare("PRAGMA table_info(faskes)").all() as { name: string }[];
+  if (!faskesCols.some((c) => c.name === "aktif")) {
+    db.exec("ALTER TABLE faskes ADD COLUMN aktif INTEGER NOT NULL DEFAULT 1 CHECK (aktif IN (0, 1));");
+  }
 }
 
 export function getDb(): DatabaseSync {
