@@ -1,12 +1,18 @@
+import Link from "next/link";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import type { PendampinganKecamatanItem } from "@/lib/pendampingan";
 
 interface DaftarKecamatanProps {
   items: PendampinganKecamatanItem[];
   labelKelompok: string;
+  faskesCountByKecamatan?: Record<string, number>;
 }
 
-export function DaftarKecamatan({ items, labelKelompok }: DaftarKecamatanProps) {
+export function DaftarKecamatan({
+  items,
+  labelKelompok,
+  faskesCountByKecamatan = {},
+}: DaftarKecamatanProps) {
   if (items.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
@@ -65,6 +71,17 @@ export function DaftarKecamatan({ items, labelKelompok }: DaftarKecamatanProps) 
                     {item.sasaran.toLocaleString("id-ID")}
                   </strong>{" "}
                   sasaran
+                  {typeof faskesCountByKecamatan[item.kecamatan] === "number" && (
+                    <>
+                      {" · "}
+                      <Link
+                        href={`/faskes?kecamatan=${encodeURIComponent(item.kecamatan)}`}
+                        className="font-medium text-teal-700 underline hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+                      >
+                        {faskesCountByKecamatan[item.kecamatan]} faskes KB
+                      </Link>
+                    </>
+                  )}
                 </p>
               </div>
 

@@ -49,10 +49,9 @@ Panduan ini disusun untuk presentasi/demo capstone berdurasi **± 5 menit**. Pas
 1. Buka kembali **`/ppid/lacak`** dan lacak tiket **`PPID-2026-0005`** (yang baru saja diubah).
 2. Tunjukkan bahwa status langsung berubah menjadi **Diverifikasi** lengkap dengan catatan & waktu baru, tetap **tanpa membocorkan data pribadi pemohon**.
 
-### Menit 4:05 – 5:00 | FAQ Layanan KB, Cek Syarat MOP/MOW, & Pencarian Global (`/layanan-kb`, `/layanan-kb/cek-syarat`)
-1. Buka menu **Layanan KB** (`/layanan-kb`), ketik kata kunci seperti **`gratis`** atau **`Panah Asmara`** di kotak pencarian untuk menunjukkan penyaringan langsung pada akordeon FAQ.
+### Menit 4:05 – 5:00 | FAQ Layanan KB, Cek Syarat MOP/MOW, & Peta Faskes KB (`/layanan-kb`, `/layanan-kb/cek-syarat`, `/faskes`)
+1. Buka menu **Layanan KB** (`/layanan-kb`), ketik kata kunci seperti **`gratis`** atau **`Panah Asmara`** di kotak pencarian untuk menunjukkan penyaringan langsung pada akordeon FAQ (dan tautan ke `/faskes` di jawaban Panah Asmara).
 2. Klik **Mulai Cek Syarat MOP/MOW** (`/layanan-kb/cek-syarat`):
-   - Uji **Vasektomi (MOP)** dengan usia `30`, anak `2`, anak terkecil `2`, domisili `Ya` → hasil **"Memenuhi syarat awal"** (4 syarat terpenuhi).
-   - Ubah usia menjadi `29` → hasil berubah menjadi **"Belum memenuhi syarat awal"** dengan alasan jelas per syarat dan catatan bahwa keputusan akhir ada pada skrining kesehatan petugas.
-   - Ganti ke **Tubektomi (MOW)** → tunjukkan kolom *Usia Anak Terkecil* otomatis disembunyikan.
-3. *(Penutup 15 detik)* Ketik `CSV` atau `Genuk` di kotak **Pencarian Global** di header dan tekan **Mode Gelap** (ikon bulan/matahari) untuk menutup demo dengan menunjukkan aksesibilitas & kemudahan navigasi.
+   - Uji **Vasektomi (MOP)** dengan usia `30`, anak `2`, anak terkecil `2`, domisili `Ya` → hasil **"Memenuhi syarat awal"** (4 syarat terpenuhi) lalu klik tombol **"Cari faskes yang melayani vasektomi"** untuk langsung membuka `/faskes?layanan=vasektomi` (19 faskes).
+   - Klik salah satu penanda peta atau item di daftar untuk menampilkan kartu detail faskes, daftar 14 perlengkapan, dan tombol **Petunjuk arah** Google Maps.
+3. *(Penutup 15 detik)* Ketik `faskes` atau `Genuk` di kotak **Pencarian Global** di header dan tekan **Mode Gelap** (ikon bulan/matahari) untuk menutup demo dengan menunjukkan aksesibilitas & kemudahan navigasi.

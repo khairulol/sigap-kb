@@ -52,6 +52,14 @@ export function Footer() {
                   FAQ Layanan KB &amp; Cek Syarat MOP/MOW
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/faskes"
+                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                >
+                  Peta Fasilitas Kesehatan (Faskes) KB
+                </Link>
+              </li>
             </ul>
           </div>
 

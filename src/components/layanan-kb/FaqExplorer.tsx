@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronDown, Search, Sparkles, X } from "lucide-react";
+import { ChevronDown, MapPin, Search, Sparkles, X } from "lucide-react";
 import type { FaqItem } from "@/lib/faq";
 
 interface FaqExplorerProps {
@@ -203,6 +204,17 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     {item.jawaban}
                   </p>
+                  {item.pertanyaan.toLowerCase().includes("panah asmara") && (
+                    <div className="mt-3">
+                      <Link
+                        href="/faskes"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 underline hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+                      >
+                        <MapPin className="h-4 w-4" aria-hidden="true" />
+                        Lihat lokasi puskesmas &amp; faskes KB di Peta Faskes
+                      </Link>
+                    </div>
+                  )}
                 </div>
               </article>
             );

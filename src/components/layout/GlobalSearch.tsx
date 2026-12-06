@@ -137,7 +137,7 @@ export function GlobalSearch({ variant, onNavigate }: GlobalSearchProps) {
             }
             className={
               variant === "desktop"
-                ? "h-10 w-56 rounded-lg border border-slate-300 bg-slate-50 pl-3 pr-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white lg:w-64 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
+                ? "h-10 w-44 rounded-lg border border-slate-300 bg-slate-50 pl-3 pr-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white xl:w-56 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
                 : "h-11 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
             }
           />

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -7,6 +8,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Info,
+  MapPin,
   RotateCcw,
   XCircle,
 } from "lucide-react";
@@ -434,6 +436,19 @@ export function CekSyaratForm() {
             <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-700 sm:text-sm dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
               {hasil.layananLanjutan}
             </p>
+
+            {/* Tautan ke Peta Faskes dengan filter layanan sesuai */}
+            <div>
+              <Link
+                href={`/faskes?layanan=${hasil.metode}`}
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                {hasil.metode === "vasektomi"
+                  ? "Cari faskes yang melayani vasektomi"
+                  : "Cari faskes yang melayani tubektomi"}
+              </Link>
+            </div>
 
             {/* Catatan Skrining Kesehatan Wajib */}
             <div

@@ -7,6 +7,7 @@ import {
   FileSearch,
   FileText,
   HelpCircle,
+  MapPin,
   Stethoscope,
   Users,
 } from "lucide-react";
@@ -33,8 +34,9 @@ export default function HomePage() {
 
             <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
               <strong>Primadona+</strong> memudahkan warga memantau capaian pendampingan keluarga
-              di 16 kecamatan, mengajukan dan melacak permohonan informasi publik (PPID), serta
-              mencari panduan layanan KB dan syarat MOP/MOW dengan bahasa yang sederhana.
+              di 16 kecamatan, menemukan lokasi layanan di peta faskes KB, mengajukan dan melacak
+              permohonan informasi publik (PPID), serta mencari panduan layanan KB dan syarat
+              MOP/MOW dengan bahasa yang sederhana.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -58,6 +60,13 @@ export default function HomePage() {
               >
                 <Stethoscope className="h-4 w-4" aria-hidden="true" />
                 Cek Syarat MOP/MOW
+              </Link>
+              <Link
+                href="/faskes"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Cari Faskes KB
               </Link>
             </div>
           </div>

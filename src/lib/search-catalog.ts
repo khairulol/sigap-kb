@@ -51,6 +51,14 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     kataKunci: "daftar kecamatan 16 kecamatan semarang wilayah peta",
   },
   {
+    id: "faskes-peta",
+    judul: "Peta Faskes KB",
+    deskripsi: "Temukan 104 fasilitas kesehatan KB di Kota Semarang dengan filter kecamatan, jenis, layanan, dan lokasi terdekat.",
+    href: "/faskes",
+    kategori: "Layanan",
+    kataKunci: "peta faskes fasilitas kesehatan kb puskesmas rumah sakit klinik bidan mandiri lokasi terdekat vasektomi tubektomi iud implan",
+  },
+  {
     id: "layanan-kb-faq",
     judul: "FAQ Layanan KB",
     deskripsi: "Cari jawaban seputar syarat akseptor KB, biaya gratis, durasi layanan, Panah Asmara, dan bantuan protein.",
@@ -88,6 +96,7 @@ export const KECAMATAN_CATALOG: ServiceCatalogItem[] = KECAMATAN_SEMARANG.map((n
 export const SARAN_PENCARIAN_GLOBAL = [
   "PPID",
   "lacak tiket",
+  "faskes",
   "vasektomi",
   "tubektomi",
   "gratis",

@@ -27,10 +27,14 @@ Warga awam sering membutuhkan akses cepat terhadap tiga hal utama: memantau capa
    - Pelacakan 4 tahap status (*Diterima → Diverifikasi → Diproses → Dikirim*) **tanpa menampilkan data pribadi pemohon**, dilengkapi pembatasan percobaan pelacakan berulang (*rate limiting*).
 3. **FAQ Layanan KB & Pengecek Syarat MOP/MOW (`/layanan-kb` dan `/layanan-kb/cek-syarat`)**
    - Pencarian langsung 8 FAQ layanan KB Kota Semarang dalam bentuk akordeon yang dapat dioperasikan dengan keyboard.
-   - Alat cek syarat awal **Vasektomi (MOP)** dan **Tubektomi (MOW)** dengan rincian status tiap syarat dan catatan bahwa keputusan akhir tetap berada pada skrining kesehatan petugas.
-4. **Pencarian Layanan Global (Header & `/cari`)**
-   - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan, FAQ, dan kecamatan.
-5. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`)**
+   - Alat cek syarat awal **Vasektomi (MOP)** dan **Tubektomi (MOW)** dengan rincian status tiap syarat, tautan langsung ke peta faskes sesuai layanan, dan catatan bahwa keputusan akhir tetap berada pada skrining kesehatan petugas.
+4. **Peta Interaktif Fasilitas Kesehatan KB (`/faskes`)**
+   - Peta OpenStreetMap (Leaflet + `react-leaflet` v5) berisi **104 faskes KB** di 16 kecamatan Kota Semarang lengkap dengan penanda SVG berbeda bentuk & warna untuk 5 jenis faskes (*Puskesmas, RS Umum, RS Khusus, Klinik Pratama, Bidan Mandiri*).
+   - Filter kecamatan, jenis faskes, kepemilikan, layanan (*Vasektomi, Tubektomi, IUD, Implan*), dan pencarian nama/kelurahan yang tersinkronisasi dengan parameter URL.
+   - Kartu detail faskes dengan daftar 14 perlengkapan KB, tombol **Petunjuk arah** Google Maps, tombol **Faskes terdekat dari saya** (geolocation di browser tanpa kirim ke server), daftar sinkron sebagai alternatif non-peta, serta tampilan 2 tab (`Peta | Daftar`) di layar `360px`.
+5. **Pencarian Layanan Global (Header & `/cari`)**
+   - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan (termasuk Peta Faskes KB), FAQ, dan kecamatan.
+6. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`)**
    - Login admin berbasis hash kata sandi (`scrypt`) dan cookie `HttpOnly` + `SameSite=Lax`, dilindungi berlapis oleh `middleware.ts` dan pemeriksaan sesi sisi server.
    - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap) serta memperbarui angka sasaran dan didampingi per kecamatan.
 
@@ -87,9 +91,13 @@ npm install
      ```
 
 ### Langkah 4 — Isi Database SQLite dengan Data Contoh (Seed)
-Jalankan perintah berikut untuk membuat file database lokal `data/primadona.db` beserta data 16 kecamatan, 8 FAQ KB, 4 tiket PPID contoh, dan akun admin dari `.env`:
+Jalankan perintah berikut untuk membuat file database lokal `data/primadona.db` beserta data 16 kecamatan, 8 FAQ KB, 4 tiket PPID contoh, akun admin dari `.env`, dan **104 faskes KB + 1.456 baris perlengkapan** dari `data/data-faskes-lengkap.xlsx`:
 ```powershell
 npm run seed
+```
+Jika Anda hanya ingin mengimpor ulang data faskes dari Excel **tanpa mengubah** data admin, permohonan PPID, FAQ, maupun pendampingan, jalankan:
+```powershell
+npm run seed:faskes
 ```
 
 ### Langkah 5 — Jalankan Server Pengembangan
@@ -125,21 +133,25 @@ Buka browser lalu kunjungi **`http://localhost:3000`**.
 ## 7. Struktur Folder
 
 ```text
+├── data/
+│   └── data-faskes-lengkap.xlsx    # Dataset sumber 104 faskes KB & 1.456 perlengkapan
 ├── docs/                           # Dokumentasi proyek (ERD, alur, demo, traceability, checklist)
 ├── scripts/
 │   ├── hash-password.mjs           # Pembuat hash scrypt untuk kata sandi admin
-│   └── seed.mjs                    # Pengisi data contoh SQLite (16 kecamatan, FAQ, PPID, admin)
+│   ├── seed.mjs                    # Pengisi seluruh data contoh SQLite (termasuk faskes)
+│   └── seed-faskes.mjs             # Import idempoten faskes & perlengkapan dari Excel + validasi
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx                # Beranda (/)
 │   │   ├── pendampingan/           # F1: Dasbor Pendampingan Keluarga (/pendampingan)
 │   │   ├── ppid/                   # F2: Formulir PPID (/ppid) & Pelacakan (/ppid/lacak)
 │   │   ├── layanan-kb/             # F3: FAQ KB (/layanan-kb) & Cek Syarat (/layanan-kb/cek-syarat)
+│   │   ├── faskes/                 # Peta interaktif 104 Faskes KB (/faskes)
 │   │   ├── cari/                   # Pencarian global (/cari)
 │   │   ├── admin/                  # Panel admin (/admin, /admin/login, /admin/ppid, /admin/pendampingan)
 │   │   └── api/                    # Endpoint API publik & API admin terproteksi
-│   ├── components/                 # Komponen UI per fitur (layout, pendampingan, ppid, layanan-kb, admin)
-│   ├── lib/                        # Koneksi SQLite, validasi, aturan MOP/MOW, rate limit, auth, pencarian
+│   ├── components/                 # Komponen UI per fitur (layout, pendampingan, ppid, layanan-kb, faskes, admin)
+│   ├── lib/                        # Koneksi SQLite, validasi, aturan MOP/MOW, faskes, rate limit, auth, pencarian
 │   └── middleware.ts               # Pelindung rute /admin/* dan /api/admin/*
 ├── tests/
 │   └── unit/                       # Tes unit otomatis (Node test runner)
@@ -154,6 +166,7 @@ Buka browser lalu kunjungi **`http://localhost:3000`**.
 - **Data Contoh:** Seluruh angka pendampingan, daftar tiket PPID, dan identitas pemohon di database adalah data simulasi, bukan data kependudukan asli.
 - **Autentikasi Sederhana:** Mekanisme login admin (1 akun dari `.env` + cookie HMAC `HttpOnly` + rate limiting di memori) sudah cukup untuk prototipe pembelajaran/capstone, namun **harus diganti atau diperkuat** dengan sistem autentikasi yang lebih matang (seperti RBAC multi-peran, MFA, penyimpanan sesi terpusat, audit log, dan HTTPS penuh) sebelum dipakai di lingkungan produksi nyata.
 - **Tidak Terhubung ke Sistem Asli:** Prototipe ini berjalan mandiri secara lokal menggunakan SQLite dan tidak terhubung ke basis data maupun API resmi Disdalduk KB Kota Semarang.
+- **Temuan `npm audit` Dependensi Transitif:** Pemeriksaan `npm audit` mencatat kerentanan transitif pada `postcss` (bawaan `next@15`, perbaikan otomatis meminta upgrade breaking ke `next@16`) serta pada `glob`/`uuid` di dalam `exceljs` (dipasang sebagai `devDependencies` dan hanya dijalankan secara lokal saat `npm run seed:faskes`, tidak pernah dijalankan di runtime web). Untuk lingkungan produksi nyata, lakukan pembaruan mayor berkala dan tinjau ulang dependensi.
 
 ---
 

@@ -27,3 +27,20 @@
 .skip-link:focus {
   left: 0.75rem;
 }
+
+/* Pastikan peta Leaflet tidak menutupi header sticky dan penanda punya fokus keyboard jelas */
+.leaflet-container {
+  z-index: 10;
+  font-family: inherit;
+}
+
+.faskes-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.faskes-marker-icon:focus-visible {
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
+  border-radius: 6px;
+}

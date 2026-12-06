@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/pendampingan", label: "Pendampingan" },
   { href: "/ppid", label: "PPID" },
   { href: "/layanan-kb", label: "Layanan KB" },
+  { href: "/faskes", label: "Faskes" },
   { href: "/admin", label: "Admin" },
 ];
 
@@ -45,14 +46,14 @@ export function Header() {
             </span>
             <span className="leading-tight">
               <span className="block text-base font-bold tracking-tight">Primadona+</span>
-              <span className="hidden text-xs text-slate-600 sm:block dark:text-slate-400">
+              <span className="hidden text-xs text-slate-600 xl:block dark:text-slate-400">
                 Portal Layanan KB &amp; Keluarga Semarang
               </span>
             </span>
           </Link>
 
           {/* Navigasi Desktop */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -60,7 +61,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition ${
+                  className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition xl:px-3 ${
                     active
                       ? "bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
                       : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"

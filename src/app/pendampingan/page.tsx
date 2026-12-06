@@ -8,6 +8,7 @@ import {
   parseUrutanPendampingan,
   type UrutanPendampingan,
 } from "@/lib/pendampingan";
+import { getFaskesCountByKecamatan } from "@/lib/faskes";
 import { RingkasanCards } from "@/components/pendampingan/RingkasanCards";
 import { DaftarKecamatan } from "@/components/pendampingan/DaftarKecamatan";
 
@@ -46,6 +47,7 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
   const urutanAktif = parseUrutanPendampingan(params.urut);
 
   const data = getDataDasborPendampingan(kelompokAktif, urutanAktif);
+  const faskesCountByKecamatan = getFaskesCountByKecamatan();
   const infoKelompok =
     KELOMPOK_SASARAN_LIST.find((k) => k.id === kelompokAktif) ?? KELOMPOK_SASARAN_LIST[0];
 
@@ -183,7 +185,11 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
         </div>
 
         <div className="mt-4">
-          <DaftarKecamatan items={data.items} labelKelompok={infoKelompok.label} />
+          <DaftarKecamatan
+            items={data.items}
+            labelKelompok={infoKelompok.label}
+            faskesCountByKecamatan={faskesCountByKecamatan}
+          />
         </div>
       </section>
 
