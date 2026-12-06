@@ -28,14 +28,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-      {/* Banner Prototipe */}
-      <div className="bg-teal-800 px-4 py-1.5 text-center text-xs font-medium text-teal-50 dark:bg-teal-950 dark:text-teal-200">
-        <span>
-          Prototipe <strong>SIGAP KB</strong> — Data Faskes: <strong>ASLI</strong> · Data Lainnya:{" "}
-          <strong>CONTOH</strong> · Belum disahkan resmi oleh Disdalduk KB Kota Semarang.
-        </span>
-      </div>
-
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-3">
           {/* Logo & Nama */}

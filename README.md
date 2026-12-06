@@ -2,7 +2,7 @@
 
 **SIGAP KB** (*Sistem Informasi Geografis dan Pelayanan KB*) adalah prototipe aplikasi web pembaruan antarmuka dan layanan dari Portal Dinas Pengendalian Penduduk dan Keluarga Berencana (Disdalduk KB) Kota Semarang.
 
-> **Status Prototipe & Data:** Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan belum disahkan oleh dinas. Data fasilitas kesehatan (faskes KB) menggunakan data **ASLI** dari Disdalduk KB, sedangkan data pendampingan, PPID, dan lainnya menggunakan data **CONTOH** (simulasi).
+> **Status Prototipe:** Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan belum disahkan oleh dinas. Rincian status masing-masing kumpulan data tersedia pada bagian [Status Data](#status-data) dan [docs/tentang-data.md](docs/tentang-data.md).
 
 ---
 
@@ -12,6 +12,19 @@ Warga awam sering membutuhkan akses cepat terhadap peta faskes KB, capaian penda
 - Menggunakan bahasa Indonesia yang sederhana dan ramah warga awam.
 - Nyaman dibuka di layar ponsel (hingga lebar `360px`), tablet, maupun desktop.
 - Mendukung aksesibilitas (kontras warna terjaga pada mode terang & gelap, navigasi keyboard, penanda visual yang tidak hanya mengandalkan warna, serta dukungan pembaca layar).
+
+---
+
+## Status Data
+
+Keterangan status prototipe dan status data tidak ditampilkan pada antarmuka publik agar tampilan tetap bersih, dan didokumentasikan di sini serta di [docs/tentang-data.md](docs/tentang-data.md):
+
+- **Status Sistem:** Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan belum disahkan oleh dinas.
+- **Data Asli:** Kumpulan data fasilitas kesehatan (faskes KB) beserta 14 jenis perlengkapan alat KB (per 3 November 2026). Mencatat alat yang terdata, bukan jaminan ketersediaan layanan atau jadwal aktif.
+- **Data Contoh:** Kumpulan data pendampingan keluarga (TPK), permohonan & riwayat PPID, pesan notifikasi simulasi PPID, FAQ layanan KB, serta akun admin lokal.
+- **Privasi NIK:** Kolom NIK pada formulir PPID hanya divalidasi format 16 angkanya dan tidak pernah disimpan di database, log, maupun respons server.
+
+Lihat tabel lengkap kumpulan data, tanggal data, dan keterbatasannya pada [docs/tentang-data.md](docs/tentang-data.md).
 
 ---
 

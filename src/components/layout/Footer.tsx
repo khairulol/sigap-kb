@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <div>
             <div className="flex items-center gap-3">
               <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
@@ -79,25 +79,10 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
-          <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              Status Prototipe &amp; Data
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan
-              belum disahkan oleh dinas.
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Status data: <strong>ASLI</strong> untuk data fasilitas kesehatan (faskes KB),{" "}
-              <strong>CONTOH</strong> untuk data pendampingan, PPID, dan lainnya. Sistem tidak
-              menyimpan NIK pemohon.
-            </p>
-          </div>
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © 2026 Prototipe SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang.
+          © 2026 SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang.
         </div>
       </div>
     </footer>

@@ -24,11 +24,7 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-gradient-to-b from-teal-50/80 to-white py-12 sm:py-16 dark:border-slate-800 dark:from-teal-950/40 dark:to-slate-950">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-100/70 px-3 py-1 text-xs font-semibold text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-200">
-              Prototipe Pembaruan Portal Disdalduk KB Kota Semarang
-            </span>
-
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">
               Layanan Keluarga &amp; KB Kota Semarang dalam Satu Pintu
             </h1>
 
@@ -78,7 +74,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="ringkasan-heading" className="text-xl font-bold text-slate-900 dark:text-white">
-              Ringkasan Pendampingan Keluarga (Data Contoh)
+              Ringkasan Pendampingan Keluarga
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Periode data: <strong>{ringkasan.periode}</strong> · Mencakup {ringkasan.totalKecamatan} kecamatan di Kota Semarang.

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | SIGAP KB",
   },
   description:
-    "Prototipe web SIGAP KB (Sistem Informasi Geografis dan Pelayanan KB) — pembaruan Portal Disdalduk KB Kota Semarang dengan peta faskes KB, dasbor pendampingan keluarga, layanan PPID, dan informasi layanan KB.",
+    "SIGAP KB (Sistem Informasi Geografis dan Pelayanan KB) — peta faskes KB, dasbor pendampingan keluarga, layanan PPID, dan informasi layanan KB Kota Semarang.",
 };
 
 const themeInitScript = `

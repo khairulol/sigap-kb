@@ -16,7 +16,7 @@ export function DaftarKecamatan({
   if (items.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-        Data pendampingan belum tersedia. Jalankan skrip seed untuk mengisi data contoh.
+        Data pendampingan belum tersedia.
       </div>
     );
   }

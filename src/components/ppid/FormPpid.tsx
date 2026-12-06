@@ -344,11 +344,11 @@ export function FormPpid() {
       {/* Bagian 1: Identitas Pemohon */}
       <fieldset className="space-y-5">
         <legend className="text-base font-bold text-slate-900 dark:text-white">
-          1. Identitas Pemohon (Data Contoh)
+          1. Identitas Pemohon
         </legend>
         <p className="text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
           Semua kolom wajib diisi. Data kontak hanya ditampilkan di halaman admin untuk keperluan
-          simulasi tindak lanjut dan tidak pernah ditampilkan di halaman publik maupun pelacakan.
+          tindak lanjut dan tidak pernah ditampilkan di halaman publik maupun pelacakan.
         </p>
 
         <div className="grid gap-5 sm:grid-cols-2">
@@ -490,7 +490,7 @@ export function FormPpid() {
               onChange={(e) => updateField("nik", e.target.value)}
               aria-invalid={Boolean(errors.nik)}
               aria-describedby={errors.nik ? "note-nik err-nik" : "note-nik"}
-              placeholder="Masukkan 16 digit angka contoh"
+              placeholder="Masukkan 16 digit NIK"
               className={`${inputBase} font-mono ${errors.nik ? inputError : inputNormal}`}
             />
             <p

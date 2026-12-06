@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileSearch, Info } from "lucide-react";
+import { FileSearch } from "lucide-react";
 import { FormPpid } from "@/components/ppid/FormPpid";
 
 export const metadata: Metadata = {
   title: "Permohonan Informasi Publik (PPID)",
   description:
-    "Ajukan permohonan informasi publik secara daring di prototipe SIGAP KB dan dapatkan nomor tiket untuk pelacakan status.",
+    "Ajukan permohonan informasi publik secara daring di SIGAP KB dan dapatkan nomor tiket untuk pelacakan status.",
 };
 
 export default function PpidPage() {
@@ -30,17 +30,6 @@ export default function PpidPage() {
           <FileSearch className="h-4 w-4" aria-hidden="true" />
           Sudah Punya Tiket? Lacak
         </Link>
-      </div>
-
-      <div
-        role="note"
-        className="mt-5 flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs leading-relaxed text-sky-950 sm:text-sm dark:border-sky-800/80 dark:bg-sky-950/40 dark:text-sky-100"
-      >
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" aria-hidden="true" />
-        <p>
-          <strong>Prototipe Data Contoh:</strong> Mohon gunakan data simulasi saat menguji formulir
-          ini. Sistem tidak pernah menyimpan NIK Anda di database, log, maupun respons mana pun.
-        </p>
       </div>
 
       <div className="mt-6">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpDown, Calendar, Download, Info } from "lucide-react";
+import { ArrowUpDown, Calendar, Download } from "lucide-react";
 import { KELOMPOK_SASARAN_LIST } from "@/lib/constants";
 import {
   getDataDasborPendampingan,
@@ -76,19 +76,6 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
           <Download className="h-4 w-4" aria-hidden="true" />
           Unduh CSV ({infoKelompok.singkat})
         </a>
-      </div>
-
-      {/* Catatan Data Contoh */}
-      <div
-        role="note"
-        className="mt-5 flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs leading-relaxed text-sky-950 sm:text-sm dark:border-sky-800/80 dark:bg-sky-950/40 dark:text-sky-100"
-      >
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" aria-hidden="true" />
-        <p>
-          <strong>Catatan (Data CONTOH):</strong> Seluruh angka di halaman ini adalah{" "}
-          <strong>data contoh (simulasi)</strong> untuk keperluan prototipe SIGAP KB dan bukan
-          data resmi Disdalduk KB Kota Semarang.
-        </p>
       </div>
 
       {/* Pilihan 4 Kelompok Sasaran */}

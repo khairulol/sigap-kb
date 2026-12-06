@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AlertTriangle, Calendar } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { getAllFaskesData } from "@/lib/faskes";
 import type { LayananFaskesId } from "@/lib/faskes-utils";
 import { FaskesExplorer } from "@/components/faskes/FaskesExplorer";
@@ -17,17 +17,6 @@ function parseLayanan(raw?: string): LayananFaskesId | "" {
     return raw;
   }
   return "";
-}
-
-function formatTanggal(iso: string): string {
-  if (!iso) return "Oktober 2026";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(d);
 }
 
 interface FaskesPageProps {
@@ -91,21 +80,6 @@ export default async function FaskesPage({ searchParams }: FaskesPageProps) {
           initialFilters={initialFilters}
         />
       </div>
-
-      {/* Catatan Sumber & Tanggal Data */}
-      <section
-        aria-label="Sumber dan tanggal data faskes"
-        className="mt-8 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-      >
-        <Calendar className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden="true" />
-        <span>
-          Sumber data: <strong>Data ASLI faskes KB Kota Semarang (104 faskes, Disdalduk KB)</strong>
-        </span>
-        <span aria-hidden="true">·</span>
-        <span>
-          Diimpor terakhir: <strong>{formatTanggal(data.terakhirDiperbarui)}</strong>
-        </span>
-      </section>
     </div>
   );
 }
