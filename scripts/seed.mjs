@@ -29,6 +29,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const db = new DatabaseSync(DB_PATH);
 db.exec("PRAGMA foreign_keys = OFF;");
+db.exec("DROP TABLE IF EXISTS notifikasi_simulasi;");
 db.exec("DROP TABLE IF EXISTS ppid_riwayat;");
 db.exec("DROP TABLE IF EXISTS ppid_permohonan;");
 db.exec("DROP TABLE IF EXISTS ppid_counter;");
@@ -83,6 +84,19 @@ db.exec(`
     created_at TEXT NOT NULL,
     FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE notifikasi_simulasi (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    permohonan_id INTEGER NOT NULL,
+    kanal TEXT NOT NULL,
+    tujuan_samar TEXT NOT NULL,
+    subjek TEXT NOT NULL,
+    isi TEXT NOT NULL,
+    waktu TEXT NOT NULL,
+    FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
+  );
+
+  CREATE INDEX idx_notifikasi_simulasi_permohonan_id ON notifikasi_simulasi(permohonan_id);
 
   CREATE TABLE faq_kb (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

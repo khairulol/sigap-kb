@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
+  Mail,
   Search,
   User,
 } from "lucide-react";
@@ -466,6 +467,50 @@ export function AdminPpidManager({ initialItems }: AdminPpidManagerProps) {
                     </li>
                   ))}
                 </ol>
+              </div>
+
+              {/* Daftar Notifikasi Simulasi (Khusus Admin) */}
+              <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
+                    <Mail className="h-4 w-4 text-teal-700 dark:text-teal-400" aria-hidden="true" />
+                    Pesan Notifikasi Simulasi ({selected.notifikasiSimulasi.length})
+                  </h3>
+                  <span className="rounded-full border border-amber-400 bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-950 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-200">
+                    SIMULASI - tidak benar-benar terkirim
+                  </span>
+                </div>
+
+                {selected.notifikasiSimulasi.length === 0 ? (
+                  <p className="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
+                    Belum ada pesan notifikasi simulasi untuk tiket ini (akan terbentuk otomatis
+                    saat permohonan baru diajukan atau saat status diperbarui).
+                  </p>
+                ) : (
+                  <ol className="mt-3 space-y-2.5">
+                    {selected.notifikasiSimulasi.map((notif) => (
+                      <li
+                        key={notif.id}
+                        className="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5 text-xs dark:border-amber-900/80 dark:bg-amber-950/20"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold text-slate-900 dark:text-white">
+                            Kanal: {notif.kanal} · Tujuan: <span className="font-mono">{notif.tujuanSamar}</span>
+                          </span>
+                          <span className="text-slate-500 dark:text-slate-400">
+                            {formatTanggalWaktu(notif.waktu)}
+                          </span>
+                        </div>
+                        <p className="mt-1 font-semibold text-slate-800 dark:text-slate-200">
+                          {notif.subjek}
+                        </p>
+                        <p className="mt-1 leading-relaxed text-slate-700 dark:text-slate-300">
+                          {notif.isi}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
               </div>
             </section>
           )}

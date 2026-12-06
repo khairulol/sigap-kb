@@ -2,15 +2,16 @@
   "name": "primadona-plus",
   "version": "0.1.0",
   "private": true,
-  "description": "Prototipe web Primadona+ - Pembaruan Portal Disdalduk KB Kota Semarang (data contoh)",
+  "description": "Prototipe web SIGAP KB (Sistem Informasi Geografis dan Pelayanan KB) - Pembaruan Portal Disdalduk KB Kota Semarang",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:unit": "node --import ./tests/unit/ts-loader.mjs --test tests/unit/mop-mow-rules.test.ts tests/unit/ppid-validation.test.ts tests/unit/pendampingan-and-db.test.ts tests/unit/faskes-utils.test.ts tests/unit/faskes-validation.test.ts tests/unit/kesenjangan.test.ts tests/unit/admin-rekap.test.ts",
+    "test:unit": "node --import ./tests/unit/ts-loader.mjs --test tests/unit/mop-mow-rules.test.ts tests/unit/ppid-validation.test.ts tests/unit/pendampingan-and-db.test.ts tests/unit/faskes-utils.test.ts tests/unit/faskes-validation.test.ts tests/unit/kesenjangan.test.ts tests/unit/admin-rekap.test.ts tests/unit/notifikasi-simulasi.test.ts tests/unit/pengumuman.test.ts tests/unit/pengumuman-api.test.ts",
     "seed": "node scripts/seed.mjs",
     "seed:faskes": "node scripts/seed-faskes.mjs",
+    "seed:pengumuman": "node scripts/seed-pengumuman.mjs",
     "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {

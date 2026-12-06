@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -96,12 +96,6 @@ export function LacakTiketClient({ initialTiket = "" }: LacakTiketClientProps) {
       setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    if (initialTiket.trim()) {
-      trackTicket(initialTiket);
-    }
-  }, [initialTiket, trackTicket]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

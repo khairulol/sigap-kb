@@ -6,11 +6,16 @@ import {
   Compass,
   HelpCircle,
   MapPin,
+  Megaphone,
   Search,
   Sparkles,
 } from "lucide-react";
 import { runGlobalSearch } from "@/lib/search";
 import { SARAN_PENCARIAN_GLOBAL } from "@/lib/search-catalog";
+import {
+  formatTanggalIndonesia,
+  getLabelKategoriPengumuman,
+} from "@/lib/pengumuman-validation";
 
 export const dynamic = "force-dynamic";
 
@@ -176,6 +181,54 @@ export default async function CariPage({ searchParams }: CariPageProps) {
                       className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
                     >
                       Lihat semua FAQ Layanan KB
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 2. Pengumuman & Agenda Terbit */}
+          {hasil.pengumuman.length > 0 && (
+            <section aria-labelledby="hasil-pengumuman-heading">
+              <h2
+                id="hasil-pengumuman-heading"
+                className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white"
+              >
+                <Megaphone className="h-5 w-5 text-teal-700 dark:text-teal-400" aria-hidden="true" />
+                Pengumuman &amp; Agenda ({hasil.pengumuman.length})
+              </h2>
+              <div className="mt-3 space-y-3">
+                {hasil.pengumuman.map((item) => (
+                  <article
+                    key={item.id}
+                    className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                      <span className="text-teal-800 uppercase dark:text-teal-400">
+                        {getLabelKategoriPengumuman(item.kategori)}
+                      </span>
+                      <span className="text-slate-500 dark:text-slate-400">
+                        · {formatTanggalIndonesia(item.tanggalKegiatan ?? item.tanggalTerbit)}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                      <Link
+                        href={`/pengumuman/${item.slug}`}
+                        className="hover:text-teal-700 hover:underline dark:hover:text-teal-300"
+                      >
+                        {item.judul}
+                      </Link>
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm dark:text-slate-300">
+                      {item.ringkasan}
+                    </p>
+                    <Link
+                      href={`/pengumuman/${item.slug}`}
+                      className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                    >
+                      Baca pengumuman
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </article>

@@ -3,20 +3,28 @@ import {
   AlertTriangle,
   ArrowRight,
   BarChart3,
+  Calendar,
   CheckCircle2,
   FileSearch,
   FileText,
   HelpCircle,
   MapPin,
+  Pin,
   Stethoscope,
   Users,
 } from "lucide-react";
 import { getRingkasanPendampingan } from "@/lib/db";
+import { getPengumumanBeranda } from "@/lib/pengumuman";
+import {
+  formatTanggalIndonesia,
+  getLabelKategoriPengumuman,
+} from "@/lib/pengumuman-validation";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const ringkasan = getRingkasanPendampingan();
+  const pengumumanTerbaru = getPengumumanBeranda(3);
 
   return (
     <div>
@@ -244,6 +252,82 @@ export default function HomePage() {
             </div>
           </article>
         </div>
+      </section>
+
+      {/* Pengumuman dan Agenda Terbaru */}
+      <section aria-labelledby="pengumuman-beranda-heading" className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2
+              id="pengumuman-beranda-heading"
+              className="text-xl font-bold text-slate-900 dark:text-white"
+            >
+              Pengumuman dan Agenda Terbaru
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Informasi layanan dan jadwal kegiatan terkini untuk warga Kota Semarang.
+            </p>
+          </div>
+          <Link
+            href="/pengumuman"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            Lihat semua pengumuman
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {pengumumanTerbaru.length === 0 ? (
+          <div className="mt-5 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+            Belum ada pengumuman atau agenda yang diterbitkan.
+          </div>
+        ) : (
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {pengumumanTerbaru.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    {item.disematkan && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2 py-0.5 font-semibold text-white dark:bg-teal-600">
+                        <Pin className="h-3 w-3" aria-hidden="true" />
+                        Disematkan
+                      </span>
+                    )}
+                    <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-900 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
+                      {getLabelKategoriPengumuman(item.kategori)}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold leading-snug text-slate-900 dark:text-white">
+                    <Link
+                      href={`/pengumuman/${item.slug}`}
+                      className="hover:text-teal-700 hover:underline dark:hover:text-teal-300"
+                    >
+                      {item.judul}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {item.ringkasan}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    {formatTanggalIndonesia(item.tanggalKegiatan ?? item.tanggalTerbit)}
+                  </span>
+                  <Link
+                    href={`/pengumuman/${item.slug}`}
+                    className="font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                  >
+                    Detail
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

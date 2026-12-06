@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { href: "/ppid", label: "PPID" },
   { href: "/layanan-kb", label: "Layanan KB" },
   { href: "/faskes", label: "Faskes" },
+  { href: "/pengumuman", label: "Pengumuman" },
   { href: "/admin", label: "Admin" },
 ];
 
@@ -37,10 +38,10 @@ export function Header() {
           >
             <span className="flex h-10 shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
               <Image
-                src="/images/semarang.png"
+                src="/images/logopemkot.png"
                 alt="Logo Disdalduk KB Kota Semarang"
-                width={920}
-                height={690}
+                width={1600}
+                height={1200}
                 priority
                 className="h-8 w-auto object-contain"
               />

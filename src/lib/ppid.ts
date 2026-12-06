@@ -5,6 +5,7 @@ import {
   normalizeNomorTiket,
   type ValidatedPpidPayload,
 } from "./ppid-validation";
+import { buildNotifikasiSimulasi } from "./notifikasi-simulasi";
 
 export interface PublicPpidRiwayatItem {
   status: PpidStatus;
@@ -109,6 +110,18 @@ export function createPpidPermohonan(
       `INSERT INTO ppid_riwayat (permohonan_id, status, catatan, created_at)
        VALUES (?, 'diterima', ?, ?)`
     ).run(permohonanId, catatanAwal, now);
+
+    const notif = buildNotifikasiSimulasi({
+      nomorTiket,
+      statusBaru: "diterima",
+      catatanAdmin: catatanAwal,
+      caraPengiriman: payload.caraPengiriman,
+      emailPemohon: payload.email,
+    });
+    db.prepare(
+      `INSERT INTO notifikasi_simulasi (permohonan_id, kanal, tujuan_samar, subjek, isi, waktu)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    ).run(permohonanId, notif.kanal, notif.tujuanSamar, notif.subjek, notif.isi, now);
 
     db.exec("COMMIT;");
 

@@ -58,6 +58,19 @@ function ensureSchema(db: DatabaseSync) {
       FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS notifikasi_simulasi (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      permohonan_id INTEGER NOT NULL,
+      kanal TEXT NOT NULL,
+      tujuan_samar TEXT NOT NULL,
+      subjek TEXT NOT NULL,
+      isi TEXT NOT NULL,
+      waktu TEXT NOT NULL,
+      FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_notifikasi_simulasi_permohonan_id ON notifikasi_simulasi(permohonan_id);
+
     CREATE TABLE IF NOT EXISTS faq_kb (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       kategori TEXT NOT NULL,
@@ -115,6 +128,26 @@ function ensureSchema(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_faskes_kecamatan_id ON faskes(kecamatan_id);
     CREATE INDEX IF NOT EXISTS idx_perlengkapan_faskes_id ON perlengkapan_faskes(faskes_id);
     CREATE INDEX IF NOT EXISTS idx_riwayat_faskes_id ON riwayat_faskes(faskes_id);
+
+    CREATE TABLE IF NOT EXISTS pengumuman (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL UNIQUE,
+      judul TEXT NOT NULL,
+      ringkasan TEXT NOT NULL,
+      isi TEXT NOT NULL,
+      kategori TEXT NOT NULL CHECK (kategori IN ('pengumuman', 'agenda', 'layanan')),
+      status TEXT NOT NULL CHECK (status IN ('draf', 'terbit', 'arsip')) DEFAULT 'draf',
+      disematkan INTEGER NOT NULL DEFAULT 0 CHECK (disematkan IN (0, 1)),
+      tanggal_terbit TEXT NOT NULL,
+      tanggal_berakhir TEXT,
+      tanggal_kegiatan TEXT,
+      lokasi_kegiatan TEXT,
+      dibuat_pada TEXT NOT NULL,
+      diubah_pada TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_pengumuman_status_terbit ON pengumuman(status, disematkan, tanggal_terbit);
+    CREATE INDEX IF NOT EXISTS idx_pengumuman_kategori_kegiatan ON pengumuman(kategori, tanggal_kegiatan);
   `);
 
   // Migrasi aman bagi database lokal yang dibuat sebelum kolom faskes.aktif ditambahkan

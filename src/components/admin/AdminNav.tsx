@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, FileSpreadsheet, FileText, LayoutDashboard, Layers, LogOut, MapPin } from "lucide-react";
+import { BarChart3, FileSpreadsheet, FileText, LayoutDashboard, Layers, LogOut, MapPin, Megaphone } from "lucide-react";
 
 interface AdminNavProps {
   username: string;
@@ -16,6 +16,7 @@ const ADMIN_LINKS = [
   { href: "/admin/faskes", label: "Faskes", icon: MapPin },
   { href: "/admin/kesenjangan", label: "Kesenjangan", icon: Layers },
   { href: "/admin/rekap", label: "Rekap", icon: FileSpreadsheet },
+  { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone },
 ];
 
 export function AdminNav({ username }: AdminNavProps) {

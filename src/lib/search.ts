@@ -1,5 +1,6 @@
 import { getDb } from "./db";
 import { searchFaq, type FaqItem } from "./faq";
+import { searchPublikPengumuman, type PengumumanItem } from "./pengumuman";
 import {
   SERVICE_CATALOG,
   sanitizeSearchQuery,
@@ -18,6 +19,7 @@ export interface KecamatanSearchResult {
 export interface GlobalSearchResults {
   query: string;
   layanan: ServiceCatalogItem[];
+  pengumuman: PengumumanItem[];
   faq: FaqItem[];
   kecamatan: KecamatanSearchResult[];
   totalHasil: number;
@@ -31,6 +33,7 @@ export function runGlobalSearch(rawQuery: string): GlobalSearchResults {
     return {
       query: "",
       layanan: SERVICE_CATALOG,
+      pengumuman: [],
       faq: [],
       kecamatan: [],
       totalHasil: SERVICE_CATALOG.length,
@@ -45,7 +48,10 @@ export function runGlobalSearch(rawQuery: string): GlobalSearchResults {
       item.kataKunci.toLowerCase().includes(qLower)
   );
 
-  // 2. Saring FAQ dari SQLite
+  // 2. Saring Pengumuman & Agenda terbit (belum berakhir)
+  const pengumuman = searchPublikPengumuman(query);
+
+  // 3. Saring FAQ dari SQLite
   const faq = searchFaq(query);
 
   // 3. Saring kecamatan dari SQLite (hanya data agregat non-pribadi)
@@ -86,8 +92,9 @@ export function runGlobalSearch(rawQuery: string): GlobalSearchResults {
   return {
     query,
     layanan,
+    pengumuman,
     faq,
     kecamatan,
-    totalHasil: layanan.length + faq.length + kecamatan.length,
+    totalHasil: layanan.length + pengumuman.length + faq.length + kecamatan.length,
   };
 }

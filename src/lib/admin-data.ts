@@ -8,6 +8,16 @@ import {
 import { normalizeNomorTiket } from "./ppid-validation";
 import { hitungCapaian } from "./pendampingan";
 import type { PublicPpidRiwayatItem } from "./ppid";
+import { buildNotifikasiSimulasi } from "./notifikasi-simulasi";
+
+export interface NotifikasiSimulasiItem {
+  id: number;
+  kanal: string;
+  tujuanSamar: string;
+  subjek: string;
+  isi: string;
+  waktu: string;
+}
 
 export interface AdminPpidSummary {
   diterima: number;
@@ -40,6 +50,7 @@ export interface AdminPpidDetail {
   createdAt: string;
   updatedAt: string;
   riwayat: PublicPpidRiwayatItem[];
+  notifikasiSimulasi: NotifikasiSimulasiItem[];
 }
 
 export interface AdminPendampinganItem {
@@ -136,11 +147,27 @@ export function listAdminPpid(filter?: {
      ORDER BY id ASC`
   );
 
+  const notifStmt = db.prepare(
+    `SELECT id, kanal, tujuan_samar, subjek, isi, waktu
+     FROM notifikasi_simulasi
+     WHERE permohonan_id = ?
+     ORDER BY id DESC`
+  );
+
   return rows.map((row) => {
     const riwayatRows = riwayatStmt.all(row.id) as {
       status: PpidStatus;
       catatan: string;
       created_at: string;
+    }[];
+
+    const notifRows = notifStmt.all(row.id) as {
+      id: number;
+      kanal: string;
+      tujuan_samar: string;
+      subjek: string;
+      isi: string;
+      waktu: string;
     }[];
 
     return {
@@ -165,6 +192,14 @@ export function listAdminPpid(filter?: {
         status: r.status,
         catatan: r.catatan,
         createdAt: r.created_at,
+      })),
+      notifikasiSimulasi: notifRows.map((n) => ({
+        id: n.id,
+        kanal: n.kanal,
+        tujuanSamar: n.tujuan_samar,
+        subjek: n.subjek,
+        isi: n.isi,
+        waktu: n.waktu,
       })),
     };
   });
@@ -256,6 +291,19 @@ export function updateAdminPpidStatus(
       `INSERT INTO ppid_riwayat (permohonan_id, status, catatan, created_at)
        VALUES (?, ?, ?, ?)`
     ).run(existing.id, typedNext, finalCatatan, now);
+
+    const notif = buildNotifikasiSimulasi({
+      nomorTiket: existing.nomorTiket,
+      statusBaru: typedNext,
+      catatanAdmin: cleanCatatan || undefined,
+      caraPengiriman: existing.caraPengiriman,
+      emailPemohon: existing.emailPemohon,
+    });
+
+    db.prepare(
+      `INSERT INTO notifikasi_simulasi (permohonan_id, kanal, tujuan_samar, subjek, isi, waktu)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    ).run(existing.id, notif.kanal, notif.tujuanSamar, notif.subjek, notif.isi, now);
 
     db.exec("COMMIT;");
   } catch (err) {

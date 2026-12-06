@@ -17,10 +17,10 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
                 <Image
-                  src="/images/semarang.png"
+                  src="/images/logopemkot.png"
                   alt="Logo Disdalduk KB Kota Semarang"
-                  width={920}
-                  height={690}
+                  width={1600}
+                  height={1200}
                   className="h-9 w-auto object-contain"
                 />
               </span>
