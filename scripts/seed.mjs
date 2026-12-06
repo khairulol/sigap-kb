@@ -100,88 +100,60 @@ const PENDAMPINGAN_SEED = [
 
 const FAQ_SEED = [
   {
-    kategori: "Metode KB",
-    pertanyaan: "Apa saja metode kontrasepsi (KB) yang tersedia di fasilitas kesehatan Kota Semarang?",
+    kategori: "Pendaftaran & Syarat",
+    pertanyaan: "Siapa yang dapat memperoleh pelayanan KB di Kota Semarang?",
     jawaban:
-      "Tersedia metode KB jangka pendek (Pil KB, Suntik KB 1 dan 3 bulan, Kondom) serta Metode Kontrasepsi Jangka Panjang atau MKJP (IUD/Spiral, Implan/Susuk, Vasektomi/MOP, dan Tubektomi/MOW). Konsultasikan pilihan terbaik dengan bidan atau dokter di Puskesmas terdekat.",
-    kata_kunci: "metode kb kontrasepsi pil suntik kondom iud spiral implan susuk mop mow mkjp",
+      "Pasangan usia subur (PUS) yang memenuhi persyaratan administrasi dan telah melalui skrining kesehatan sesuai metode kontrasepsi yang dipilih.",
+    kata_kunci: "siapa sasaran pasangan usia subur pus pelayanan kb skrining kesehatan",
   },
   {
-    kategori: "Biaya & BPJS",
-    pertanyaan: "Apakah layanan KB di Puskesmas gratis atau ditanggung BPJS Kesehatan?",
+    kategori: "Pendaftaran & Syarat",
+    pertanyaan: "Apa saja persyaratan mendaftar sebagai akseptor KB?",
     jawaban:
-      "Layanan KB bagi peserta JKN/BPJS Kesehatan aktif tidak dipungut biaya sesuai ketentuan fasilitas kesehatan tingkat pertama (FKTP). Selain itu, pada kegiatan safari KB atau bakti sosial Disdalduk KB, tersedia layanan MKJP gratis bagi warga Kota Semarang.",
-    kata_kunci: "biaya gratis bpjs jkn puskesmas bayar",
+      "Cukup menyiapkan fotokopi KTP atau surat keterangan domisili Kota Semarang serta fotokopi Kartu Keluarga (KK).",
+    kata_kunci: "syarat persyaratan daftar akseptor ktp domisili kk kartu keluarga",
+  },
+  {
+    kategori: "Biaya & Waktu",
+    pertanyaan: "Apakah pelayanan KB dipungut biaya?",
+    jawaban:
+      "Tidak. Pendaftaran, skrining kesehatan, pencatatan, dan pelayanan KB terkait lainnya gratis (tidak dipungut biaya).",
+    kata_kunci: "biaya gratis bayar tarif pendaftaran skrining",
+  },
+  {
+    kategori: "Biaya & Waktu",
+    pertanyaan: "Berapa lama proses pelayanan KB berlangsung?",
+    jawaban:
+      "Pendaftaran membutuhkan sekitar 5 menit jika persyaratan lengkap, skrining kesehatan sekitar 20 menit, dan pemasangan alat kontrasepsi sekitar 5 sampai 15 menit.",
+    kata_kunci: "lama waktu durasi proses menit pendaftaran skrining pemasangan",
   },
   {
     kategori: "MOP & MOW",
-    pertanyaan: "Apa perbedaan Vasektomi (MOP) dan Tubektomi (MOW)?",
+    pertanyaan: "Apa syarat vasektomi (MOP)?",
     jawaban:
-      "Vasektomi (MOP - Metode Operasi Pria) adalah kontrasepsi mantap untuk pria dengan mengikat/memotong saluran sperma melalui tindakan ringan. Tubektomi (MOW - Metode Operasi Wanita) adalah kontrasepsi mantap untuk wanita dengan menutup saluran tuba falopi. Keduanya bersifat permanen untuk pasangan yang sudah tidak ingin menambah anak.",
-    kata_kunci: "mop mow vasektomi tubektomi perbedaan pria wanita permanen steril",
+      "Memiliki KTP atau surat keterangan domisili Kota Semarang, merupakan pasangan usia subur, berusia minimal 30 tahun, memiliki minimal 2 anak dengan usia anak terkecil minimal 2 tahun, serta dilayani oleh dokter spesialis bedah urologi di rumah sakit.",
+    kata_kunci: "syarat vasektomi mop pria 30 tahun anak 2 urologi rumah sakit steril",
   },
   {
     kategori: "MOP & MOW",
-    pertanyaan: "Apakah vasektomi (MOP) memengaruhi kejantanan atau gairah pria?",
+    pertanyaan: "Apa syarat tubektomi (MOW)?",
     jawaban:
-      "Tidak. Vasektomi tidak mengganggu hormon testosteron, kemampuan ereksi, maupun gairah seksual. Cairan mani tetap keluar saat ejakulasi, hanya saja tidak lagi mengandung sel sperma sehingga mencegah kehamilan.",
-    kata_kunci: "vasektomi mop kejantanan gairah hormon efek samping",
+      "Merupakan pasangan usia subur (berdomisili di Kota Semarang) dengan jumlah anak minimal 2 orang, serta dilayani oleh dokter spesialis obstetri dan ginekologi (obgyn) di rumah sakit rujukan.",
+    kata_kunci: "syarat tubektomi mow wanita perempuan anak 2 obgyn rumah sakit rujukan",
   },
   {
-    kategori: "MOP & MOW",
-    pertanyaan: "Apakah tubektomi (MOW) menyebabkan menopause dini?",
+    kategori: "Program & Layanan",
+    pertanyaan: "Di mana dan kapan pelayanan KB bergerak (Panah Asmara)?",
     jawaban:
-      "Tidak. Tubektomi hanya menutup saluran tuba falopi dan tidak mengangkat indung telur (ovarium). Siklus haid dan produksi hormon tetap berjalan normal sampai usia menopause alami.",
-    kata_kunci: "tubektomi mow menopause haid hormon efek samping",
+      "Pelayanan KB bergerak (Panah Asmara) diselenggarakan di Balai KB, puskesmas, dan lokasi pelayanan lain sesuai jadwal yang diumumkan oleh dinas atau penyuluh KB setempat.",
+    kata_kunci: "panah asmara kb bergerak lokasi jadwal balai kb puskesmas",
   },
   {
-    kategori: "Persyaratan & Pendaftaran",
-    pertanyaan: "Bagaimana cara mendaftar layanan MOP atau MOW di Kota Semarang?",
+    kategori: "Program & Layanan",
+    pertanyaan: "Siapa yang mendapat bantuan stimulan bahan protein?",
     jawaban:
-      "Warga dapat melakukan pengecekan syarat awal di halaman Cek Syarat MOP/MOW, lalu menghubungi Penyuluh KB (PKB/PLKB) di kecamatan atau mendaftar melalui Puskesmas setempat untuk mendapatkan jadwal konseling medis dan rujukan rumah sakit mitra.",
-    kata_kunci: "daftar pendaftaran mop mow cara puskesmas penyuluh kb",
-  },
-  {
-    kategori: "Ibu Menyusui",
-    pertanyaan: "Metode KB apa yang aman untuk ibu menyusui?",
-    jawaban:
-      "Ibu menyusui dapat memilih KB non-hormonal (IUD/Spiral, Kondom) atau KB hormonal khusus progestin (Pil Progestin/Minipil, Suntik 3 bulan, Implan) karena tidak mengganggu produksi ASI. Hindari pil kombinasi yang mengandung estrogen pada 6 bulan pertama menyusui.",
-    kata_kunci: "menyusui asi aman pasca salin melahirkan iud implan minipil suntik 3 bulan",
-  },
-  {
-    kategori: "Efek Samping",
-    pertanyaan: "Apakah IUD (Spiral) terasa sakit saat dipasang dan bagaimana perawatannya?",
-    jawaban:
-      "Pemasangan IUD berlangsung cepat (sekitar 5-10 menit) dan mungkin menimbulkan rasa kram ringan sementara. Setelah pemasangan, lakukan kontrol ke bidan atau dokter sesuai jadwal (biasanya 1 bulan pascapemasangan, lalu setahun sekali).",
-    kata_kunci: "iud spiral sakit pemasangan kontrol perawatan efek samping",
-  },
-  {
-    kategori: "Efek Samping",
-    pertanyaan: "Berapa lama masa perlindungan Implan (Susuk KB)?",
-    jawaban:
-      "Implan KB memberikan perlindungan efektif terhadap kehamilan selama 3 tahun (tergantung jenis batang implan). Jika ingin merencanakan kehamilan sebelum 3 tahun, implan dapat dilepas kapan saja oleh tenaga kesehatan terlatih dan kesuburan cepat kembali.",
-    kata_kunci: "implan susuk lama 3 tahun lepas kesuburan",
-  },
-  {
-    kategori: "Pendampingan Keluarga",
-    pertanyaan: "Siapa saja yang mendapatkan pendampingan dari Tim Pendamping Keluarga (TPK)?",
-    jawaban:
-      "Tim Pendamping Keluarga (terdiri dari bidan, kader TP PKK, dan kader KB) mendampingi 4 kelompok sasaran untuk pencegahan stunting: Calon Pengantin (Catin), Ibu Hamil, Ibu Pasca Salin, serta Anak di Bawah 2 Tahun (Baduta).",
-    kata_kunci: "tpk tim pendamping keluarga stunting catin bumil pasca salin baduta",
-  },
-  {
-    kategori: "Calon Pengantin",
-    pertanyaan: "Apa yang perlu disiapkan calon pengantin terkait pendampingan pra-nikah?",
-    jawaban:
-      "Calon pengantin dianjurkan melakukan pemeriksaan kesehatan dasar (tinggi/berat badan, lingkar lengan atas, kadar hemoglobin/Hb) minimal 3 bulan sebelum menikah di Puskesmas serta mengisi data pendampingan bersama kader TPK di kelurahan.",
-    kata_kunci: "calon pengantin catin nikah pemeriksaan hb puskesmas",
-  },
-  {
-    kategori: "Layanan Informasi",
-    pertanyaan: "Bagaimana cara mengajukan permintaan data atau informasi publik ke Disdalduk KB?",
-    jawaban:
-      "Warga dapat mengisi formulir Permohonan Informasi Publik (PPID) secara daring di menu PPID pada portal ini. Setelah dikirim, Anda akan mendapatkan nomor tiket untuk memantau status permohonan secara berkala.",
-    kata_kunci: "ppid informasi publik data permohonan tiket lacak",
+      "Sasaran keluarga berisiko stunting, terutama calon pengantin (catin) dan anak di bawah 2 tahun (baduta), yang disalurkan melalui Dinas Kesehatan.",
+    kata_kunci: "bantuan stimulan protein stunting calon pengantin catin baduta dinas kesehatan",
   },
 ];
 
