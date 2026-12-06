@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
-import { Menu, Search, ShieldCheck, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, ShieldCheck, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { GlobalSearch } from "./GlobalSearch";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
@@ -16,20 +17,7 @@ const NAV_ITEMS = [
 
 export function Header() {
   const pathname = usePathname();
-  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [query, setQuery] = useState("");
-
-  function handleSearch(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = query.trim();
-    if (!trimmed) {
-      router.push("/cari");
-    } else {
-      router.push(`/cari?q=${encodeURIComponent(trimmed)}`);
-    }
-    setMenuOpen(false);
-  }
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
@@ -89,33 +77,9 @@ export function Header() {
 
           {/* Pencarian Global + Theme Toggle + Tombol Menu Ponsel */}
           <div className="flex items-center gap-2">
-            <form
-              onSubmit={handleSearch}
-              role="search"
-              aria-label="Pencarian layanan global"
-              className="hidden items-center md:flex"
-            >
-              <label htmlFor="global-search-desktop" className="sr-only">
-                Cari layanan, FAQ KB, atau kecamatan
-              </label>
-              <div className="relative">
-                <input
-                  id="global-search-desktop"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Cari layanan atau FAQ..."
-                  className="h-10 w-52 rounded-lg border border-slate-300 bg-slate-50 pl-3 pr-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white lg:w-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
-                />
-                <button
-                  type="submit"
-                  aria-label="Jalankan pencarian"
-                  className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-                >
-                  <Search className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </form>
+            <div className="hidden md:block">
+              <GlobalSearch variant="desktop" />
+            </div>
 
             <ThemeToggle />
 
@@ -142,32 +106,9 @@ export function Header() {
             id="mobile-navigation"
             className="border-t border-slate-200 py-4 lg:hidden dark:border-slate-800"
           >
-            <form
-              onSubmit={handleSearch}
-              role="search"
-              aria-label="Pencarian layanan global ponsel"
-              className="mb-3"
-            >
-              <label htmlFor="global-search-mobile" className="sr-only">
-                Cari layanan, FAQ KB, atau kecamatan
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="global-search-mobile"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Cari layanan, FAQ KB, kecamatan..."
-                  className="h-11 flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-11 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
-                >
-                  Cari
-                </button>
-              </div>
-            </form>
+            <div className="mb-3">
+              <GlobalSearch variant="mobile" onNavigate={() => setMenuOpen(false)} />
+            </div>
 
             <nav aria-label="Navigasi utama ponsel" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {

@@ -1,7 +1,25 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { randomBytes, scryptSync } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
+
+// Muat file .env jika tersedia agar ADMIN_USERNAME & ADMIN_PASSWORD_HASH terbaca
+const envPath = path.join(process.cwd(), ".env");
+if (fs.existsSync(envPath)) {
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIndex = trimmed.indexOf("=");
+    if (eqIndex <= 0) continue;
+    const key = trimmed.slice(0, eqIndex).trim();
+    const value = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, "");
+    if (!process.env[key]) {
+      process.env[key] = value;
+    }
+  }
+}
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "primadona.db");
@@ -15,6 +33,7 @@ db.exec("DROP TABLE IF EXISTS ppid_permohonan;");
 db.exec("DROP TABLE IF EXISTS ppid_counter;");
 db.exec("DROP TABLE IF EXISTS pendampingan_kecamatan;");
 db.exec("DROP TABLE IF EXISTS faq_kb;");
+db.exec("DROP TABLE IF EXISTS admin_users;");
 db.exec("PRAGMA foreign_keys = ON;");
 db.exec("PRAGMA journal_mode = WAL;");
 
@@ -71,6 +90,13 @@ db.exec(`
     jawaban TEXT NOT NULL,
     kata_kunci TEXT NOT NULL,
     updated_at TEXT NOT NULL
+  );
+
+  CREATE TABLE admin_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
   );
 `);
 
@@ -319,9 +345,31 @@ for (const item of PPID_SEED) {
 
 db.prepare("INSERT INTO ppid_counter (tahun, last_number) VALUES (?, ?)").run(2026, PPID_SEED.length);
 
+// Seed akun admin dari .env (kata sandi disimpan sebagai hash scrypt)
+const adminUsername = (process.env.ADMIN_USERNAME || "admin").trim();
+let adminPasswordHash = (process.env.ADMIN_PASSWORD_HASH || "").trim();
+if (!adminPasswordHash && process.env.ADMIN_PASSWORD) {
+  const salt = randomBytes(16).toString("hex");
+  const derived = scryptSync(process.env.ADMIN_PASSWORD, salt, 64).toString("hex");
+  adminPasswordHash = `scrypt$${salt}$${derived}`;
+}
+
+let adminSeeded = false;
+if (adminPasswordHash) {
+  db.prepare(
+    "INSERT INTO admin_users (username, password_hash, created_at) VALUES (?, ?, ?)"
+  ).run(adminUsername, adminPasswordHash, NOW);
+  adminSeeded = true;
+}
+
 db.close();
 
 console.log(`Seed selesai: ${DB_PATH}`);
 console.log(`- Pendampingan: ${pendampinganCount} baris (16 kecamatan x 4 kelompok sasaran)`);
 console.log(`- FAQ KB: ${FAQ_SEED.length} pertanyaan`);
 console.log(`- Tiket PPID contoh: ${PPID_SEED.length} tiket (PPID-2026-0001 s.d. PPID-2026-0004)`);
+console.log(
+  adminSeeded
+    ? `- Akun admin: "${adminUsername}" (hash dari .env tersimpan di tabel admin_users)`
+    : "- PERINGATAN: ADMIN_PASSWORD_HASH belum diisi di .env, akun admin belum dibuat."
+);
