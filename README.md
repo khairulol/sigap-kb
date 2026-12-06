@@ -1,43 +1,177 @@
-# Primadona+ (Prototipe Portal Disdalduk KB Kota Semarang)
+# Primadona+ — Prototipe Pembaruan Portal Disdalduk KB Kota Semarang
 
-Prototipe web **Primadona+** merupakan proyek capstone pembaruan Portal Disdalduk KB Kota Semarang menggunakan data contoh (bukan sistem resmi dinas).
+**Primadona+** adalah prototipe aplikasi web proyek capstone yang dirancang sebagai pembaruan antarmuka dan layanan dari Portal Dinas Pengendalian Penduduk dan Keluarga Berencana (Disdalduk KB) Kota Semarang.
 
-## Fitur Utama
-1. **F1 — Dasbor Pendampingan Keluarga (`/pendampingan`)**: Capaian Tim Pendamping Keluarga (TPK) di 16 kecamatan Kota Semarang untuk 4 kelompok sasaran (*Calon Pengantin, Ibu Hamil, Ibu Pasca Salin, Anak < 2 Tahun*) dengan filter, pengurutan, penanda capaian `< 70%`, penjelasan istilah, dan ekspor CSV.
-2. **F2 — Permohonan Informasi Publik / PPID (`/ppid`, `/ppid/lacak`)**: Formulir permohonan tanpa menyimpan NIK, pembuatan nomor tiket otomatis anti-bentrok (`PPID-TAHUN-NNNN`), pelacakan 4 tahap status tanpa menampilkan data pribadi, serta pembatasan percobaan pelacakan (*rate limiting*).
-3. **F3 — FAQ Layanan KB & Cek Syarat MOP/MOW (`/layanan-kb`, `/layanan-kb/cek-syarat`)**: Pencarian langsung 8 FAQ layanan KB dan pengecek syarat awal vasektomi (MOP) & tubektomi (MOW).
-4. **Pendukung**: Pencarian layanan global di header (combobox keyboard & pembaca layar) + halaman `/cari`, serta Panel Admin ber-login (`/admin`, `/admin/ppid`, `/admin/pendampingan`).
+> **Penting:** Aplikasi ini adalah **prototipe pembelajaran dengan data contoh (simulasi)** dan **bukan sistem resmi** Pemerintah Kota Semarang maupun Disdalduk KB Kota Semarang.
 
-## Cara Menjalankan Secara Lokal
+---
 
-1. Instal dependensi:
-   ```bash
-   npm install
+## 1. Tujuan & Latar Belakang Singkat
+
+Warga awam sering membutuhkan akses cepat terhadap tiga hal utama: memantau capaian pendampingan keluarga di wilayahnya, mengajukan serta melacak permohonan informasi publik (PPID), dan mencari informasi layanan KB yang jelas. **Primadona+** menyatukan layanan-layanan tersebut dalam satu portal yang:
+- Menggunakan bahasa Indonesia yang sederhana dan ramah warga awam.
+- Nyaman dibuka di layar ponsel (hingga lebar `360px`), tablet, maupun desktop.
+- Mendukung aksesibilitas (kontras warna terjaga pada mode terang & gelap, navigasi keyboard, penanda visual yang tidak hanya mengandalkan warna, serta dukungan pembaca layar).
+
+---
+
+## 2. Daftar Fitur
+
+1. **Dasbor Pendampingan Keluarga (`/pendampingan`)**
+   - Menampilkan data contoh Tim Pendamping Keluarga (TPK) untuk **16 kecamatan di Kota Semarang** dan **4 kelompok sasaran** (*Calon Pengantin, Ibu Hamil, Ibu Pasca Salin, Anak di Bawah 2 Tahun*).
+   - Dilengkapi 4 kartu ringkasan, filter kelompok sasaran, pengurutan (*Capaian Terendah, Capaian Tertinggi, Nama Kecamatan A–Z*), penanda batang kuning + ikon + teks **"Di bawah 70%"**, penjelasan istilah (*Sasaran, Didampingi, Capaian*), periode data, serta tombol **Unduh CSV**.
+2. **Permohonan & Pelacakan Informasi Publik / PPID (`/ppid` dan `/ppid/lacak`)**
+   - Formulir pengajuan PPID daring dengan validasi klien & server dan pencegahan kirim ganda.
+   - **Privasi NIK:** Kolom NIK hanya divalidasi format 16 angkanya dan **tidak disimpan** di database, log, maupun respons server mana pun.
+   - Pembuatan nomor tiket otomatis anti-bentrok berformat `PPID-TAHUN-NNNN` (contoh: `PPID-2026-0001`).
+   - Pelacakan 4 tahap status (*Diterima → Diverifikasi → Diproses → Dikirim*) **tanpa menampilkan data pribadi pemohon**, dilengkapi pembatasan percobaan pelacakan berulang (*rate limiting*).
+3. **FAQ Layanan KB & Pengecek Syarat MOP/MOW (`/layanan-kb` dan `/layanan-kb/cek-syarat`)**
+   - Pencarian langsung 8 FAQ layanan KB Kota Semarang dalam bentuk akordeon yang dapat dioperasikan dengan keyboard.
+   - Alat cek syarat awal **Vasektomi (MOP)** dan **Tubektomi (MOW)** dengan rincian status tiap syarat dan catatan bahwa keputusan akhir tetap berada pada skrining kesehatan petugas.
+4. **Pencarian Layanan Global (Header & `/cari`)**
+   - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan, FAQ, dan kecamatan.
+5. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`)**
+   - Login admin berbasis hash kata sandi (`scrypt`) dan cookie `HttpOnly` + `SameSite=Lax`, dilindungi berlapis oleh `middleware.ts` dan pemeriksaan sesi sisi server.
+   - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap) serta memperbarui angka sasaran dan didampingi per kecamatan.
+
+---
+
+## 3. Teknologi yang Dipakai & Alasannya
+
+| Teknologi | Alasan Pemilihan |
+| :--- | :--- |
+| **Next.js (App Router)** | Mendukung Server Components untuk halaman cepat & ringan sekaligus API Route Handlers dalam satu proyek. |
+| **TypeScript** | Menjaga keamanan tipe data di seluruh kode, formulir, API, dan logika bisnis sehingga bug lebih cepat terdeteksi. |
+| **Tailwind CSS v4** | Memudahkan penyusunan antarmuka responsif (mulai lebar `360px`) serta dukungan mode terang dan gelap secara konsisten. |
+| **SQLite (`node:sqlite`)** | Database lokal dalam 1 file tanpa perlu memasang server database terpisah; bawaan Node.js 24 sehingga bebas kendala kompilasi di Windows. |
+| **Node Test Runner (`node:test`)** | Menjalankan tes unit otomatis dengan cepat tanpa menambah dependensi berat. |
+
+---
+
+## 4. Cara Instal dan Menjalankan di Windows (Langkah demi Langkah)
+
+### Prasyarat
+- **Node.js versi 24 atau lebih baru** (disarankan LTS/Current v24 agar modul `node:sqlite` tersedia langsung). Cek lewat PowerShell:
+  ```powershell
+  node -v
+  ```
+- **Git** (opsional, untuk meng-clone repositori).
+
+### Langkah 1 — Clone atau Buka Folder Proyek
+```powershell
+git clone <url-repositori-anda>
+cd Capstone
+```
+
+### Langkah 2 — Instal Dependensi
+```powershell
+npm install
+```
+
+### Langkah 3 — Buat dan Isi File `.env`
+1. Salin file contoh `.env.example` menjadi `.env`:
+   ```powershell
+   Copy-Item .env.example .env
    ```
-2. Salin `.env.example` menjadi `.env`, lalu buat hash kata sandi admin:
-   ```bash
-   npm run hash-password -- PrimadonaAdmin2026!
+2. Buat hash kata sandi admin pilihan Anda (ganti `<kata-sandi-anda>` dengan kata sandi yang Anda inginkan):
+   ```powershell
+   npm run hash-password -- <kata-sandi-anda>
    ```
-   Isi `.env` dengan:
-   - `ADMIN_USERNAME=admin`
-   - `ADMIN_PASSWORD_HASH=<hasil-hash-dari-perintah-di-atas>`
-   - `ADMIN_SESSION_SECRET=<string-acak-minimal-32-karakter>`
-3. Buat ulang database SQLite dan data contoh (termasuk akun admin dari `.env`):
-   ```bash
-   npm run seed
-   ```
-4. Jalankan server pengembangan:
-   ```bash
-   npm run dev
-   ```
-5. Buka `http://localhost:3000` di browser.
+   Perintah ini akan menghasilkan teks berformat `scrypt$<salt>$<hash>`.
+3. Buka file `.env` menggunakan editor teks, lalu isi ketiga variabel berikut:
+   - `ADMIN_USERNAME` — nama pengguna untuk login admin (misalnya `admin`).
+   - `ADMIN_PASSWORD_HASH` — tempelkan hasil hash `scrypt$...` dari langkah sebelumnya. **Jangan tulis kata sandi mentah di sini.**
+   - `ADMIN_SESSION_SECRET` — string acak minimal 32 karakter untuk menandatangani cookie sesi admin. Anda bisa membuatnya dengan:
+     ```powershell
+     node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+     ```
 
-## Cara Masuk Halaman Admin
-- Buka **`http://localhost:3000/admin/login`** (atau klik menu **Admin** di header).
-- Gunakan akun yang dikonfigurasi pada file `.env` dan di-seed ke tabel `admin_users`:
-  - **Username**: nilai `ADMIN_USERNAME` di `.env` (bawaan contoh: `admin`)
-  - **Kata Sandi**: kata sandi asli yang digunakan saat membuat `ADMIN_PASSWORD_HASH` (contoh lokal: `PrimadonaAdmin2026!`)
-- Kata sandi **tidak ditampilkan** di halaman login dan hanya disimpan sebagai hash `scrypt` di database.
-- Sesi admin menggunakan cookie `HttpOnly` dan `SameSite=Lax`, dilengkapi pembatasan percobaan login berulang (*rate limiting*) serta perlindungan ganda lewat `middleware.ts` dan verifikasi sisi server pada setiap rute `/admin/*` dan `/api/admin/*`.
+### Langkah 4 — Isi Database SQLite dengan Data Contoh (Seed)
+Jalankan perintah berikut untuk membuat file database lokal `data/primadona.db` beserta data 16 kecamatan, 8 FAQ KB, 4 tiket PPID contoh, dan akun admin dari `.env`:
+```powershell
+npm run seed
+```
 
-> **Catatan Keamanan Prototipe:** Mekanisme autentikasi ini cukup untuk kebutuhan prototipe pembelajaran/capstone, namun **harus diganti atau diperkuat dengan sistem autentikasi yang lebih matang** (misalnya dukungan MFA, manajemen sesi tersimpan/revokasi token, audit log terpusat, dan HTTPS penuh) sebelum digunakan di lingkungan produksi nyata.
+### Langkah 5 — Jalankan Server Pengembangan
+```powershell
+npm run dev
+```
+Buka browser lalu kunjungi **`http://localhost:3000`**.
+
+---
+
+## 5. Cara Menjalankan Tes
+
+- **Tes unit otomatis** (logika syarat MOP/MOW + nilai batas, validasi formulir PPID, pembuatan nomor tiket, perhitungan capaian, dan aturan status admin):
+  ```powershell
+  npm run test:unit
+  ```
+- **Pemeriksaan tipe TypeScript**:
+  ```powershell
+  npx tsc --noEmit
+  ```
+
+---
+
+## 6. Cara Masuk sebagai Admin
+
+1. Buka **`http://localhost:3000/admin/login`** (atau klik menu **Admin** di header).
+2. Masukkan **Username** sesuai nilai `ADMIN_USERNAME` di file `.env` Anda.
+3. Masukkan **Kata Sandi** asli yang Anda gunakan saat menjalankan `npm run hash-password` pada Langkah 3.
+4. Jika ingin mengganti kata sandi admin, buat hash baru lewat `npm run hash-password -- <kata-sandi-baru>`, perbarui `ADMIN_PASSWORD_HASH` di `.env`, lalu jalankan ulang `npm run seed` dan mulai ulang server dev.
+
+---
+
+## 7. Struktur Folder
+
+```text
+├── docs/                           # Dokumentasi proyek (ERD, alur, demo, traceability, checklist)
+├── scripts/
+│   ├── hash-password.mjs           # Pembuat hash scrypt untuk kata sandi admin
+│   └── seed.mjs                    # Pengisi data contoh SQLite (16 kecamatan, FAQ, PPID, admin)
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                # Beranda (/)
+│   │   ├── pendampingan/           # F1: Dasbor Pendampingan Keluarga (/pendampingan)
+│   │   ├── ppid/                   # F2: Formulir PPID (/ppid) & Pelacakan (/ppid/lacak)
+│   │   ├── layanan-kb/             # F3: FAQ KB (/layanan-kb) & Cek Syarat (/layanan-kb/cek-syarat)
+│   │   ├── cari/                   # Pencarian global (/cari)
+│   │   ├── admin/                  # Panel admin (/admin, /admin/login, /admin/ppid, /admin/pendampingan)
+│   │   └── api/                    # Endpoint API publik & API admin terproteksi
+│   ├── components/                 # Komponen UI per fitur (layout, pendampingan, ppid, layanan-kb, admin)
+│   ├── lib/                        # Koneksi SQLite, validasi, aturan MOP/MOW, rate limit, auth, pencarian
+│   └── middleware.ts               # Pelindung rute /admin/* dan /api/admin/*
+├── tests/
+│   └── unit/                       # Tes unit otomatis (Node test runner)
+├── .env.example                    # Contoh variabel lingkungan (tanpa rahasia)
+└── package.json
+```
+
+---
+
+## 8. Batasan Prototipe
+
+- **Data Contoh:** Seluruh angka pendampingan, daftar tiket PPID, dan identitas pemohon di database adalah data simulasi, bukan data kependudukan asli.
+- **Autentikasi Sederhana:** Mekanisme login admin (1 akun dari `.env` + cookie HMAC `HttpOnly` + rate limiting di memori) sudah cukup untuk prototipe pembelajaran/capstone, namun **harus diganti atau diperkuat** dengan sistem autentikasi yang lebih matang (seperti RBAC multi-peran, MFA, penyimpanan sesi terpusat, audit log, dan HTTPS penuh) sebelum dipakai di lingkungan produksi nyata.
+- **Tidak Terhubung ke Sistem Asli:** Prototipe ini berjalan mandiri secara lokal menggunakan SQLite dan tidak terhubung ke basis data maupun API resmi Disdalduk KB Kota Semarang.
+
+---
+
+## 9. Penyelesaian Masalah (Troubleshooting)
+
+- **Tampilan halaman tiba-tiba polos (tanpa warna/CSS) atau muncul error cache `.next`:**
+  1. Hentikan server dev terlebih dahulu (`Ctrl + C`).
+  2. Hapus folder `.next`:
+     ```powershell
+     Remove-Item -Recurse -Force .next
+     ```
+  3. Jalankan ulang server:
+     ```powershell
+     npm run dev
+     ```
+- **Gagal login ke `/admin/login` padahal `.env` sudah diisi:**
+  Pastikan Anda sudah menjalankan `npm run seed` setelah mengubah `.env` agar tabel `admin_users` ikut diperbarui, lalu mulai ulang `npm run dev`.
+- **Terkena batas percobaan (HTTP 429) saat menguji pelacakan atau login:**
+  Tunggu sesuai hitungan detik pada pesan peringatan, atau mulai ulang `npm run dev` untuk mereset penghitung rate limit di memori lokal.
+- **Ingin mengembalikan seluruh data contoh ke kondisi awal:**
+  Jalankan ulang `npm run seed`.
