@@ -1,0 +1,135 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import type { KelompokSasaran } from "./constants";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const DB_PATH = path.join(DATA_DIR, "primadona.db");
+
+let dbInstance: DatabaseSync | null = null;
+
+function ensureSchema(db: DatabaseSync) {
+  db.exec("PRAGMA foreign_keys = ON;");
+  db.exec("PRAGMA journal_mode = WAL;");
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS pendampingan_kecamatan (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kecamatan TEXT NOT NULL,
+      kelompok_sasaran TEXT NOT NULL CHECK (kelompok_sasaran IN ('catin', 'bumil', 'pasca_salin', 'baduta')),
+      sasaran INTEGER NOT NULL CHECK (sasaran >= 0),
+      didampingi INTEGER NOT NULL CHECK (didampingi >= 0),
+      periode TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      UNIQUE(kecamatan, kelompok_sasaran)
+    );
+
+    CREATE TABLE IF NOT EXISTS ppid_permohonan (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nomor_tiket TEXT NOT NULL UNIQUE,
+      nama_pemohon TEXT NOT NULL,
+      email_pemohon TEXT NOT NULL,
+      telepon_pemohon TEXT NOT NULL,
+      kategori_informasi TEXT NOT NULL,
+      rincian_informasi TEXT NOT NULL,
+      tujuan_penggunaan TEXT NOT NULL,
+      cara_perolehan TEXT NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('diterima', 'diverifikasi', 'diproses', 'dikirim')) DEFAULT 'diterima',
+      catatan_admin TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS ppid_riwayat (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      permohonan_id INTEGER NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('diterima', 'diverifikasi', 'diproses', 'dikirim')),
+      catatan TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS faq_kb (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kategori TEXT NOT NULL,
+      pertanyaan TEXT NOT NULL,
+      jawaban TEXT NOT NULL,
+      kata_kunci TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+  `);
+}
+
+export function getDb(): DatabaseSync {
+  if (!dbInstance) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    dbInstance = new DatabaseSync(DB_PATH);
+    ensureSchema(dbInstance);
+  }
+  return dbInstance;
+}
+
+export interface RingkasanPendampingan {
+  totalKecamatan: number;
+  totalSasaran: number;
+  totalDidampingi: number;
+  rataRataCapaian: number;
+  kecamatanDiBawah70: number;
+  periode: string;
+}
+
+export interface PendampinganRow {
+  id: number;
+  kecamatan: string;
+  kelompok_sasaran: KelompokSasaran;
+  sasaran: number;
+  didampingi: number;
+  periode: string;
+  updated_at: string;
+}
+
+export function getRingkasanPendampingan(): RingkasanPendampingan {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT kecamatan, SUM(sasaran) AS sasaran, SUM(didampingi) AS didampingi, MAX(periode) AS periode
+       FROM pendampingan_kecamatan
+       GROUP BY kecamatan`
+    )
+    .all() as { kecamatan: string; sasaran: number; didampingi: number; periode: string }[];
+
+  if (rows.length === 0) {
+    return {
+      totalKecamatan: 0,
+      totalSasaran: 0,
+      totalDidampingi: 0,
+      rataRataCapaian: 0,
+      kecamatanDiBawah70: 0,
+      periode: "Belum tersedia",
+    };
+  }
+
+  let totalSasaran = 0;
+  let totalDidampingi = 0;
+  let kecamatanDiBawah70 = 0;
+
+  for (const row of rows) {
+    totalSasaran += row.sasaran;
+    totalDidampingi += row.didampingi;
+    const capaian = row.sasaran > 0 ? (row.didampingi / row.sasaran) * 100 : 0;
+    if (capaian < 70) {
+      kecamatanDiBawah70++;
+    }
+  }
+
+  const rataRataCapaian =
+    totalSasaran > 0 ? Math.round((totalDidampingi / totalSasaran) * 1000) / 10 : 0;
+
+  return {
+    totalKecamatan: rows.length,
+    totalSasaran,
+    totalDidampingi,
+    rataRataCapaian,
+    kecamatanDiBawah70,
+    periode: rows[0].periode || "Belum tersedia",
+  };
+}
