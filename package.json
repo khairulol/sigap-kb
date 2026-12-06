@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:unit": "node --import ./tests/unit/ts-loader.mjs --test tests/unit/mop-mow-rules.test.ts tests/unit/ppid-validation.test.ts tests/unit/pendampingan-and-db.test.ts tests/unit/faskes-utils.test.ts tests/unit/faskes-validation.test.ts tests/unit/kesenjangan.test.ts",
+    "test:unit": "node --import ./tests/unit/ts-loader.mjs --test tests/unit/mop-mow-rules.test.ts tests/unit/ppid-validation.test.ts tests/unit/pendampingan-and-db.test.ts tests/unit/faskes-utils.test.ts tests/unit/faskes-validation.test.ts tests/unit/kesenjangan.test.ts tests/unit/admin-rekap.test.ts",
     "seed": "node scripts/seed.mjs",
     "seed:faskes": "node scripts/seed-faskes.mjs",
     "hash-password": "node scripts/hash-password.mjs"

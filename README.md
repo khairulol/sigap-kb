@@ -34,9 +34,9 @@ Warga awam sering membutuhkan akses cepat terhadap tiga hal utama: memantau capa
    - Kartu detail faskes dengan daftar 14 perlengkapan KB, tombol **Petunjuk arah** Google Maps, tombol **Faskes terdekat dari saya** (geolocation di browser tanpa kirim ke server), daftar sinkron sebagai alternatif non-peta, serta tampilan 2 tab (`Peta | Daftar`) di layar `360px`.
 5. **Pencarian Layanan Global (Header & `/cari`)**
    - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan (termasuk Peta Faskes KB), FAQ, dan kecamatan.
-6. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`, `/admin/faskes`, `/admin/kesenjangan`)**
+6. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`, `/admin/faskes`, `/admin/kesenjangan`, `/admin/rekap`)**
    - Login admin berbasis hash kata sandi (`scrypt`) dan cookie `HttpOnly` + `SameSite=Lax`, dilindungi berlapis oleh `middleware.ts` dan pemeriksaan sesi sisi server (plus validasi `Content-Type: application/json` dan pemeriksaan `Origin` pada API tulis).
-   - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap), memperbarui angka sasaran dan didampingi per kecamatan, **menambah/mengubah/menonaktifkan faskes KB** (lengkap dengan peta mini pemilih titik, 14 perlengkapan, pratinjau layanan otomatis, dan riwayat perubahan), serta melihat **Analisis Kesenjangan Layanan per Kecamatan (`/admin/kesenjangan`)** beserta ekspor CSV.
+   - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap), memperbarui angka sasaran dan didampingi per kecamatan, **menambah/mengubah/menonaktifkan faskes KB** (lengkap dengan peta mini pemilih titik, 14 perlengkapan, pratinjau layanan otomatis, dan riwayat perubahan), melihat **Analisis Kesenjangan Layanan (`/admin/kesenjangan`)**, serta melihat **Rekap & Ekspor CSV (`/admin/rekap`)** untuk permohonan PPID (tanpa kolom data pribadi terstruktur: nama, email, HP, alamat, NIK) dan daftar faskes KB dengan perlindungan CSV injection.
 
 ---
 
@@ -150,7 +150,7 @@ Buka browser lalu kunjungi **`http://localhost:3000`**.
 │   │   ├── layanan-kb/             # F3: FAQ KB (/layanan-kb) & Cek Syarat (/layanan-kb/cek-syarat)
 │   │   ├── faskes/                 # Peta interaktif 104 Faskes KB (/faskes)
 │   │   ├── cari/                   # Pencarian global (/cari)
-│   │   ├── admin/                  # Panel admin (/admin, /admin/login, /admin/ppid, /admin/pendampingan, /admin/faskes, /admin/kesenjangan)
+│   │   ├── admin/                  # Panel admin (/admin, /admin/login, /admin/ppid, /admin/pendampingan, /admin/faskes, /admin/kesenjangan, /admin/rekap)
 │   │   └── api/                    # Endpoint API publik & API admin terproteksi
 │   ├── components/                 # Komponen UI per fitur (layout, pendampingan, ppid, layanan-kb, faskes, admin)
 │   ├── lib/                        # Koneksi SQLite, validasi, aturan MOP/MOW, faskes, rate limit, auth, pencarian

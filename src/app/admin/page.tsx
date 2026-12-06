@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BarChart3, CheckCircle2, Clock, FileText, Inbox, Layers, MapPin, Send } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, Clock, FileSpreadsheet, FileText, Inbox, Layers, MapPin, Send } from "lucide-react";
 import { getAdminSession } from "@/lib/admin-auth";
 import { getAdminPpidSummary } from "@/lib/admin-data";
 import { getAdminFaskesSummaryCounts } from "@/lib/admin-faskes";
@@ -186,6 +186,28 @@ export default async function AdminDashboardPage() {
             </div>
             <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400">
               Buka Analisis Kesenjangan
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link
+            href="/admin/rekap"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
+          >
+            <div>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+                <FileSpreadsheet className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                Rekap &amp; Ekspor Data
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                Lihat rekap permohonan PPID per status dan per bulan, serta unduh CSV daftar PPID
+                (tanpa kolom data pribadi terstruktur) dan daftar faskes KB.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400">
+              Buka Rekap &amp; Ekspor
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
