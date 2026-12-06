@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomBytes, scryptSync } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
+import { seedFaskes } from "./seed-faskes.mjs";
 
 // Muat file .env jika tersedia agar ADMIN_USERNAME & ADMIN_PASSWORD_HASH terbaca
 const envPath = path.join(process.cwd(), ".env");
@@ -373,3 +374,5 @@ console.log(
     ? `- Akun admin: "${adminUsername}" (hash dari .env tersimpan di tabel admin_users)`
     : "- PERINGATAN: ADMIN_PASSWORD_HASH belum diisi di .env, akun admin belum dibuat."
 );
+
+await seedFaskes();

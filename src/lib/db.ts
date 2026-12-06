@@ -73,6 +73,37 @@ function ensureSchema(db: DatabaseSync) {
       password_hash TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS kecamatan (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL UNIQUE
+    );
+
+    CREATE TABLE IF NOT EXISTS faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL,
+      alamat TEXT NOT NULL,
+      kelurahan TEXT NOT NULL,
+      kecamatan_id INTEGER NOT NULL,
+      jenis TEXT NOT NULL,
+      kepemilikan TEXT NOT NULL,
+      lat REAL NOT NULL,
+      lng REAL NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (kecamatan_id) REFERENCES kecamatan(id) ON DELETE RESTRICT
+    );
+
+    CREATE TABLE IF NOT EXISTS perlengkapan_faskes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      faskes_id INTEGER NOT NULL,
+      alat TEXT NOT NULL,
+      jumlah INTEGER NOT NULL CHECK (jumlah >= 0),
+      satuan TEXT NOT NULL,
+      FOREIGN KEY (faskes_id) REFERENCES faskes(id) ON DELETE CASCADE
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_faskes_kecamatan_id ON faskes(kecamatan_id);
+    CREATE INDEX IF NOT EXISTS idx_perlengkapan_faskes_id ON perlengkapan_faskes(faskes_id);
   `);
 }
 

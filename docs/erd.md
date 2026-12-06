@@ -1,16 +1,44 @@
 # Entity Relationship Diagram (ERD) — Primadona+
 
-Diagram berikut disusun langsung berdasarkan skema database SQLite yang didefinisikan pada [`src/lib/db.ts`](../src/lib/db.ts) dan diisi oleh [`scripts/seed.mjs`](../scripts/seed.mjs).
+Diagram berikut disusun langsung berdasarkan skema database SQLite yang didefinisikan pada [`src/lib/db.ts`](../src/lib/db.ts) dan diisi oleh [`scripts/seed.mjs`](../scripts/seed.mjs) serta [`scripts/seed-faskes.mjs`](../scripts/seed-faskes.mjs).
 
 ## Diagram ERD (Mermaid)
 
 ```mermaid
 erDiagram
     ppid_permohonan ||--o{ ppid_riwayat : "memiliki riwayat"
+    kecamatan ||--o{ faskes : "memiliki faskes"
+    faskes ||--o{ perlengkapan_faskes : "memiliki perlengkapan"
+
+    kecamatan {
+        INTEGER id PK
+        TEXT nama UK "16 kecamatan resmi Kota Semarang"
+    }
+
+    faskes {
+        INTEGER id PK
+        TEXT nama
+        TEXT alamat
+        TEXT kelurahan
+        INTEGER kecamatan_id FK "REFERENCES kecamatan(id)"
+        TEXT jenis "Puskesmas | RS Umum | RS Khusus | Klinik Pratama | Praktik Mandiri Bidan"
+        TEXT kepemilikan
+        REAL lat
+        REAL lng
+        TEXT updated_at
+    }
+
+    perlengkapan_faskes {
+        INTEGER id PK
+        INTEGER faskes_id FK "ON DELETE CASCADE"
+        TEXT alat "14 perlengkapan per faskes"
+        INTEGER jumlah "CHECK >= 0"
+        TEXT satuan
+    }
 
     pendampingan_kecamatan {
         INTEGER id PK
-        TEXT kecamatan "UNIQUE(kecamatan, kelompok_sasaran)"
+        TEXT kecamatan "UNIQUE(kecamatan, kelompok_sasaran); identik dengan kecamatan.nama"
         TEXT kelompok_sasaran "CHECK: catin | bumil | pasca_salin | baduta"
         INTEGER sasaran "CHECK >= 0"
         INTEGER didampingi "CHECK >= 0"
@@ -76,9 +104,12 @@ erDiagram
 
 | Nama Tabel | Fungsi Utama | Relasi & Catatan |
 | :--- | :--- | :--- |
-| `pendampingan_kecamatan` | Menyimpan angka `sasaran` dan `didampingi` Tim Pendamping Keluarga (TPK) untuk 16 kecamatan × 4 kelompok sasaran (`catin`, `bumil`, `pasca_salin`, `baduta`) beserta periode datanya. | Berdiri sendiri; kombinasi `(kecamatan, kelompok_sasaran)` bersifat unik (`UNIQUE`). |
-| `ppid_counter` | Menyimpan nomor urut tiket terakhir per `tahun` agar pembuatan nomor tiket `PPID-TAHUN-NNNN` berjalan atomik di dalam transaksi `BEGIN IMMEDIATE` tanpa bentrok. | Berdiri sendiri (digunakan secara transaksional saat `INSERT` ke `ppid_permohonan`). |
+| `kecamatan` | Tabel master 16 kecamatan resmi Kota Semarang (`nama` identik 100% dengan nilai `pendampingan_kecamatan.kecamatan`). | Memiliki relasi **1-ke-banyak (`1:N`)** dengan `faskes`. |
+| `faskes` | Menyimpan 104 fasilitas kesehatan KB di Kota Semarang lengkap dengan alamat, kelurahan, jenis, kepemilikan, dan koordinat peta (`lat`, `lng`). | Merujuk ke `kecamatan.id` (`ON DELETE RESTRICT`) dan memiliki relasi **1-ke-banyak (`1:N`)** dengan `perlengkapan_faskes`. |
+| `perlengkapan_faskes` | Menyimpan 1.456 baris perlengkapan KB (14 alat per faskes) beserta jumlah dan satuannya; dipakai untuk menurunkan label layanan (*Vasektomi, Tubektomi, IUD, Implan*) ketika `jumlah > 0`. | Merujuk ke `faskes.id` (`ON DELETE CASCADE`). |
+| `pendampingan_kecamatan` | Menyimpan angka `sasaran` dan `didampingi` Tim Pendamping Keluarga (TPK) untuk 16 kecamatan × 4 kelompok sasaran (`catin`, `bumil`, `pasca_salin`, `baduta`) beserta periode datanya. | Kombinasi `(kecamatan, kelompok_sasaran)` bersifat unik; nilai `kecamatan` cocok 100% dengan `kecamatan.nama`. |
+| `ppid_counter` | Menyimpan nomor urut tiket terakhir per `tahun` agar pembuatan nomor tiket `PPID-TAHUN-NNNN` berjalan atomik di dalam transaksi `BEGIN IMMEDIATE` tanpa bentrok. | Digunakan secara transaksional saat `INSERT` ke `ppid_permohonan`. |
 | `ppid_permohonan` | Menyimpan data permohonan informasi publik (PPID), termasuk identitas kontak contoh (hanya dapat diakses di panel admin) dan status terakhir permohonan. | Memiliki relasi **1-ke-banyak (`1:N`)** dengan `ppid_riwayat`. Kolom `nomor_tiket` bersifat unik. |
-| `ppid_riwayat` | Mencatat jejak kronologis setiap tahap status permohonan PPID beserta catatan dan waktunya (`created_at`) untuk ditampilkan pada garis waktu pelacakan. | Merujuk ke `ppid_permohonan.id` dengan `ON DELETE CASCADE`; tidak menyimpan data pribadi pemohon. |
-| `faq_kb` | Menyimpan daftar pertanyaan umum (FAQ) layanan KB Kota Semarang beserta kategori dan kata kunci pencarian. | Berdiri sendiri; dipakai oleh halaman `/layanan-kb` dan pencarian global `/cari`. |
-| `admin_users` | Menyimpan akun admin (`username` dan `password_hash` format `scrypt`) yang di-seed dari file `.env` untuk verifikasi login `/admin/login`. | Berdiri sendiri; kata sandi tidak pernah disimpan dalam bentuk teks biasa. |
+| `ppid_riwayat` | Mencatat jejak kronologis setiap tahap status permohonan PPID beserta catatan dan waktunya (`created_at`) untuk ditampilkan pada garis waktu pelacakan. | Merujuk ke `ppid_permohonan.id` (`ON DELETE CASCADE`); tidak menyimpan data pribadi pemohon. |
+| `faq_kb` | Menyimpan daftar pertanyaan umum (FAQ) layanan KB Kota Semarang beserta kategori dan kata kunci pencarian. | Dipakai oleh halaman `/layanan-kb` dan pencarian global `/cari`. |
+| `admin_users` | Menyimpan akun admin (`username` dan `password_hash` format `scrypt`) yang di-seed dari file `.env` untuk verifikasi login `/admin/login`. | Kata sandi tidak pernah disimpan dalam bentuk teks biasa. |
