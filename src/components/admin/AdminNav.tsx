@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, FileText, LayoutDashboard, LogOut } from "lucide-react";
+import { BarChart3, FileText, LayoutDashboard, LogOut, MapPin } from "lucide-react";
 
 interface AdminNavProps {
   username: string;
@@ -13,6 +13,7 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Ringkasan", icon: LayoutDashboard },
   { href: "/admin/ppid", label: "Kelola PPID", icon: FileText },
   { href: "/admin/pendampingan", label: "Data Pendampingan", icon: BarChart3 },
+  { href: "/admin/faskes", label: "Faskes", icon: MapPin },
 ];
 
 export function AdminNav({ username }: AdminNavProps) {
@@ -35,7 +36,10 @@ export function AdminNav({ username }: AdminNavProps) {
       <nav aria-label="Navigasi panel admin" className="flex flex-wrap items-center gap-1.5">
         {ADMIN_LINKS.map((item) => {
           const Icon = item.icon;
-          const active = pathname === item.href;
+          const active =
+            item.href === "/admin"
+              ? pathname === "/admin"
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <Link
               key={item.href}

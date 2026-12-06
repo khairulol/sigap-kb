@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BarChart3, CheckCircle2, Clock, FileText, Inbox, Send } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, Clock, FileText, Inbox, MapPin, Send } from "lucide-react";
 import { getAdminSession } from "@/lib/admin-auth";
 import { getAdminPpidSummary } from "@/lib/admin-data";
+import { getAdminFaskesSummaryCounts } from "@/lib/admin-faskes";
 import { getRingkasanPendampingan } from "@/lib/db";
 import { AdminNav } from "@/components/admin/AdminNav";
 
@@ -22,6 +23,7 @@ export default async function AdminDashboardPage() {
 
   const ppidSummary = getAdminPpidSummary();
   const pendampingan = getRingkasanPendampingan();
+  const faskesCounts = getAdminFaskesSummaryCounts();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -96,7 +98,7 @@ export default async function AdminDashboardPage() {
           Menu Pengelolaan
         </h2>
 
-        <div className="mt-3 grid gap-5 md:grid-cols-2">
+        <div className="mt-3 grid gap-5 md:grid-cols-3">
           <Link
             href="/admin/ppid"
             className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
@@ -139,6 +141,29 @@ export default async function AdminDashboardPage() {
             </div>
             <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400">
               Buka Data Pendampingan
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link
+            href="/admin/faskes"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
+          >
+            <div>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <MapPin className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                Kelola Faskes KB
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                Tambah, ubah, atau nonaktifkan fasilitas kesehatan KB beserta 14 perlengkapannya.
+                Saat ini <strong>{faskesCounts.aktif}</strong> aktif dan{" "}
+                <strong>{faskesCounts.nonaktif}</strong> nonaktif.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 dark:text-teal-400">
+              Buka Kelola Faskes
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
