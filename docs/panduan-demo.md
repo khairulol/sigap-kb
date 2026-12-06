@@ -44,7 +44,7 @@ Panduan ini disusun untuk presentasi/demo capstone berdurasi **± 5 menit**. Pas
    - Tunjukkan bahwa data kontak contoh pemohon hanya tampil di halaman admin ini.
    - Isi catatan opsional (mis. *"Berkas permohonan telah diverifikasi petugas."*), lalu klik **Lanjut ke Tahap: Diverifikasi**.
    - Sebutkan bahwa sistem mencegah lompat tahap dan mewajibkan konfirmasi bila mundur ke tahap sebelumnya.
-5. *(Opsional, 20 detik)* Klik tab **Faskes** (`/admin/faskes`) di panel admin untuk menunjukkan daftar 104 faskes dengan tombol **Tambah Faskes**, **Ubah** (peta mini + 14 alat + pratinjau layanan + riwayat), dan **Nonaktifkan** (tanpa hapus permanen).
+5. *(Opsional, 20 detik)* Klik tab **Faskes** (`/admin/faskes`) untuk menunjukkan daftar faskes (tambah/ubah/nonaktifkan), dan klik tab **Kesenjangan** (`/admin/kesenjangan`) untuk menunjukkan ringkasan kecamatan yang belum tercatat beralat layanan KB, filter/pengurutan, serta tombol **Unduh CSV**.
 
 ### Menit 3:35 – 4:05 | Lacak Ulang Tiket di Halaman Warga (`/ppid/lacak`)
 1. Buka kembali **`/ppid/lacak`** dan lacak tiket **`PPID-2026-0005`** (yang baru saja diubah).
