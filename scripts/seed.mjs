@@ -9,11 +9,17 @@ const DB_PATH = path.join(DATA_DIR, "primadona.db");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const db = new DatabaseSync(DB_PATH);
+db.exec("PRAGMA foreign_keys = OFF;");
+db.exec("DROP TABLE IF EXISTS ppid_riwayat;");
+db.exec("DROP TABLE IF EXISTS ppid_permohonan;");
+db.exec("DROP TABLE IF EXISTS ppid_counter;");
+db.exec("DROP TABLE IF EXISTS pendampingan_kecamatan;");
+db.exec("DROP TABLE IF EXISTS faq_kb;");
 db.exec("PRAGMA foreign_keys = ON;");
 db.exec("PRAGMA journal_mode = WAL;");
 
 db.exec(`
-  CREATE TABLE IF NOT EXISTS pendampingan_kecamatan (
+  CREATE TABLE pendampingan_kecamatan (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kecamatan TEXT NOT NULL,
     kelompok_sasaran TEXT NOT NULL CHECK (kelompok_sasaran IN ('catin', 'bumil', 'pasca_salin', 'baduta')),
@@ -24,23 +30,32 @@ db.exec(`
     UNIQUE(kecamatan, kelompok_sasaran)
   );
 
-  CREATE TABLE IF NOT EXISTS ppid_permohonan (
+  CREATE TABLE ppid_counter (
+    tahun INTEGER PRIMARY KEY,
+    last_number INTEGER NOT NULL CHECK (last_number >= 0)
+  );
+
+  CREATE TABLE ppid_permohonan (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nomor_tiket TEXT NOT NULL UNIQUE,
     nama_pemohon TEXT NOT NULL,
+    kategori_pemohon TEXT NOT NULL,
+    pekerjaan TEXT NOT NULL,
     email_pemohon TEXT NOT NULL,
     telepon_pemohon TEXT NOT NULL,
-    kategori_informasi TEXT NOT NULL,
+    alamat_lengkap TEXT NOT NULL,
     rincian_informasi TEXT NOT NULL,
     tujuan_penggunaan TEXT NOT NULL,
-    cara_perolehan TEXT NOT NULL,
+    cara_memperoleh TEXT NOT NULL,
+    bentuk_salinan TEXT NOT NULL,
+    cara_pengiriman TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('diterima', 'diverifikasi', 'diproses', 'dikirim')) DEFAULT 'diterima',
     catatan_admin TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   );
 
-  CREATE TABLE IF NOT EXISTS ppid_riwayat (
+  CREATE TABLE ppid_riwayat (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     permohonan_id INTEGER NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('diterima', 'diverifikasi', 'diproses', 'dikirim')),
@@ -49,7 +64,7 @@ db.exec(`
     FOREIGN KEY (permohonan_id) REFERENCES ppid_permohonan(id) ON DELETE CASCADE
   );
 
-  CREATE TABLE IF NOT EXISTS faq_kb (
+  CREATE TABLE faq_kb (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kategori TEXT NOT NULL,
     pertanyaan TEXT NOT NULL,
@@ -65,7 +80,6 @@ const NOW = new Date().toISOString();
 // 16 Kecamatan resmi Kota Semarang dengan data contoh realistis
 // Beberapa kecamatan sengaja berada di bawah 70% agar penanda capaian < 70% terlihat jelas
 const PENDAMPINGAN_SEED = [
-  // [kecamatan, catin [sasaran, didampingi], bumil, pasca_salin, baduta]
   ["Banyumanik", [420, 361], [580, 505], [210, 179], [920, 782]],
   ["Candisari", [260, 211], [340, 282], [130, 107], [540, 443]],
   ["Gajahmungkur", [210, 176], [280, 238], [115, 95], [460, 386]],
@@ -175,12 +189,16 @@ const PPID_SEED = [
   {
     nomor_tiket: "PPID-2026-0001",
     nama_pemohon: "Rina Kusuma Wardhani",
+    kategori_pemohon: "Perorangan",
+    pekerjaan: "Mahasiswa",
     email_pemohon: "rina.kusuma@contoh.id",
     telepon_pemohon: "081234560001",
-    kategori_informasi: "Data & Statistik KB",
+    alamat_lengkap: "Jl. Prof. Soedarto No. 12, Tembalang, Kota Semarang",
     rincian_informasi: "Rekapitulasi peserta KB aktif per kecamatan di Kota Semarang tahun 2025 untuk bahan skripsi.",
     tujuan_penggunaan: "Penelitian akademik mahasiswa kesehatan masyarakat",
-    cara_perolehan: "Salinan Elektronik (Email)",
+    cara_memperoleh: "Membaca",
+    bentuk_salinan: "Softcopy",
+    cara_pengiriman: "Email",
     status: "dikirim",
     catatan_admin: "Dokumen rekapitulasi telah dikirimkan dalam format PDF melalui email pemohon.",
     riwayat: [
@@ -193,12 +211,16 @@ const PPID_SEED = [
   {
     nomor_tiket: "PPID-2026-0002",
     nama_pemohon: "Budi Santoso",
+    kategori_pemohon: "Kelompok Masyarakat",
+    pekerjaan: "Ketua RW 04",
     email_pemohon: "budi.santoso@contoh.id",
     telepon_pemohon: "081398760002",
-    kategori_informasi: "Jadwal & Program Layanan",
+    alamat_lengkap: "Jl. Wolter Monginsidi No. 45, Genuk, Kota Semarang",
     rincian_informasi: "Jadwal pelayanan KB gratis (safari KB) untuk wilayah Kecamatan Genuk dan Pedurungan bulan Desember 2026.",
     tujuan_penggunaan: "Sosialisasi kepada warga RT/RW setempat",
-    cara_perolehan: "Salinan Elektronik (Email)",
+    cara_memperoleh: "Melihat",
+    bentuk_salinan: "Softcopy",
+    cara_pengiriman: "Email",
     status: "diproses",
     catatan_admin: "Sedang menunggu konfirmasi jadwal final dari koordinator penyuluh KB kecamatan.",
     riwayat: [
@@ -210,12 +232,16 @@ const PPID_SEED = [
   {
     nomor_tiket: "PPID-2026-0003",
     nama_pemohon: "Siti Aminah",
+    kategori_pemohon: "Kelompok Masyarakat",
+    pekerjaan: "Kader Posyandu",
     email_pemohon: "siti.aminah@contoh.id",
     telepon_pemohon: "085711220003",
-    kategori_informasi: "Pendampingan Keluarga & Stunting",
+    alamat_lengkap: "Jl. Majapahit No. 88, Pedurungan, Kota Semarang",
     rincian_informasi: "Panduan pelaksanaan tugas kader Tim Pendamping Keluarga (TPK) terbaru.",
     tujuan_penggunaan: "Bahan pembinaan kader posyandu kelurahan",
-    cara_perolehan: "Ambil Langsung di Kantor",
+    cara_memperoleh: "Mencatat",
+    bentuk_salinan: "Hardcopy",
+    cara_pengiriman: "Ambil Langsung ke Kantor",
     status: "diverifikasi",
     catatan_admin: "Permohonan telah diverifikasi dan diteruskan ke bidang terkait.",
     riwayat: [
@@ -226,12 +252,16 @@ const PPID_SEED = [
   {
     nomor_tiket: "PPID-2026-0004",
     nama_pemohon: "Ahmad Fauzi",
+    kategori_pemohon: "Lembaga",
+    pekerjaan: "Peneliti LSM Kesehatan",
     email_pemohon: "ahmad.fauzi@contoh.id",
     telepon_pemohon: "082144550004",
-    kategori_informasi: "Anggaran & Laporan Kinerja",
+    alamat_lengkap: "Jl. Pemuda No. 110, Semarang Tengah, Kota Semarang",
     rincian_informasi: "Ringkasan Laporan Kinerja Instansi Pemerintah (LKjIP) tahun sebelumnya.",
     tujuan_penggunaan: "Kajian keterbukaan informasi publik tingkat kota",
-    cara_perolehan: "Salinan Elektronik (Email)",
+    cara_memperoleh: "Membaca",
+    bentuk_salinan: "Softcopy",
+    cara_pengiriman: "Email",
     status: "diterima",
     catatan_admin: "Menunggu antrean verifikasi petugas PPID.",
     riwayat: [
@@ -239,11 +269,6 @@ const PPID_SEED = [
     ],
   },
 ];
-
-db.exec("DELETE FROM ppid_riwayat;");
-db.exec("DELETE FROM ppid_permohonan;");
-db.exec("DELETE FROM pendampingan_kecamatan;");
-db.exec("DELETE FROM faq_kb;");
 
 const insertPendampingan = db.prepare(`
   INSERT INTO pendampingan_kecamatan (kecamatan, kelompok_sasaran, sasaran, didampingi, periode, updated_at)
@@ -273,10 +298,12 @@ for (const item of FAQ_SEED) {
 
 const insertPpid = db.prepare(`
   INSERT INTO ppid_permohonan (
-    nomor_tiket, nama_pemohon, email_pemohon, telepon_pemohon,
-    kategori_informasi, rincian_informasi, tujuan_penggunaan, cara_perolehan,
-    status, catatan_admin, created_at, updated_at
-  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    nomor_tiket, nama_pemohon, kategori_pemohon, pekerjaan,
+    email_pemohon, telepon_pemohon, alamat_lengkap,
+    rincian_informasi, tujuan_penggunaan, cara_memperoleh,
+    bentuk_salinan, cara_pengiriman, status, catatan_admin,
+    created_at, updated_at
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 const insertRiwayat = db.prepare(`
@@ -296,12 +323,16 @@ for (const item of PPID_SEED) {
   const result = insertPpid.run(
     item.nomor_tiket,
     item.nama_pemohon,
+    item.kategori_pemohon,
+    item.pekerjaan,
     item.email_pemohon,
     item.telepon_pemohon,
-    item.kategori_informasi,
+    item.alamat_lengkap,
     item.rincian_informasi,
     item.tujuan_penggunaan,
-    item.cara_perolehan,
+    item.cara_memperoleh,
+    item.bentuk_salinan,
+    item.cara_pengiriman,
     item.status,
     item.catatan_admin,
     daysAgoIso(firstOffset),
@@ -314,9 +345,11 @@ for (const item of PPID_SEED) {
   }
 }
 
+db.prepare("INSERT INTO ppid_counter (tahun, last_number) VALUES (?, ?)").run(2026, PPID_SEED.length);
+
 db.close();
 
 console.log(`Seed selesai: ${DB_PATH}`);
 console.log(`- Pendampingan: ${pendampinganCount} baris (16 kecamatan x 4 kelompok sasaran)`);
 console.log(`- FAQ KB: ${FAQ_SEED.length} pertanyaan`);
-console.log(`- Tiket PPID contoh: ${PPID_SEED.length} tiket`);
+console.log(`- Tiket PPID contoh: ${PPID_SEED.length} tiket (PPID-2026-0001 s.d. PPID-2026-0004)`);

@@ -23,16 +23,25 @@ function ensureSchema(db: DatabaseSync) {
       UNIQUE(kecamatan, kelompok_sasaran)
     );
 
+    CREATE TABLE IF NOT EXISTS ppid_counter (
+      tahun INTEGER PRIMARY KEY,
+      last_number INTEGER NOT NULL CHECK (last_number >= 0)
+    );
+
     CREATE TABLE IF NOT EXISTS ppid_permohonan (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nomor_tiket TEXT NOT NULL UNIQUE,
       nama_pemohon TEXT NOT NULL,
+      kategori_pemohon TEXT NOT NULL,
+      pekerjaan TEXT NOT NULL,
       email_pemohon TEXT NOT NULL,
       telepon_pemohon TEXT NOT NULL,
-      kategori_informasi TEXT NOT NULL,
+      alamat_lengkap TEXT NOT NULL,
       rincian_informasi TEXT NOT NULL,
       tujuan_penggunaan TEXT NOT NULL,
-      cara_perolehan TEXT NOT NULL,
+      cara_memperoleh TEXT NOT NULL,
+      bentuk_salinan TEXT NOT NULL,
+      cara_pengiriman TEXT NOT NULL,
       status TEXT NOT NULL CHECK (status IN ('diterima', 'diverifikasi', 'diproses', 'dikirim')) DEFAULT 'diterima',
       catatan_admin TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL,
