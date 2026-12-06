@@ -83,14 +83,6 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
     kataKunci: "pengumuman agenda kegiatan jadwal berita layanan info terbaru",
   },
   {
-    id: "pengaduan",
-    judul: "Pengaduan dan Kontak",
-    deskripsi: "Panduan kanal pengaduan layanan (LAPORSEMAR), permohonan PPID, alamat kantor, telepon, email, WhatsApp, dan jam kerja.",
-    href: "/pengaduan",
-    kategori: "Layanan",
-    kataKunci: "pengaduan kontak laporsemar aduan keluhan alamat telepon email whatsapp jam kerja banyumanik",
-  },
-  {
     id: "beranda",
     judul: "Beranda SIGAP KB",
     deskripsi: "Halaman utama SIGAP KB dengan ringkasan cepat pendampingan dan pintasan layanan.",
@@ -115,7 +107,6 @@ export const SARAN_PENCARIAN_GLOBAL = [
   "faskes",
   "pengumuman",
   "agenda",
-  "pengaduan",
   "vasektomi",
   "tubektomi",
   "gratis",

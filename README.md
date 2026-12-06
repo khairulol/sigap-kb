@@ -46,10 +46,8 @@ Lihat tabel lengkap kumpulan data, tanggal data, dan keterbatasannya pada [docs/
    - Filter kecamatan, jenis faskes, kepemilikan, layanan (*Vasektomi, Tubektomi, IUD, Implan*), dan pencarian nama/kelurahan yang tersinkronisasi dengan parameter URL.
    - Kartu detail faskes dengan daftar 14 perlengkapan KB, tombol **Petunjuk arah** Google Maps, tombol **Faskes terdekat dari saya** (geolocation di browser tanpa kirim ke server), daftar sinkron sebagai alternatif non-peta, serta tampilan 2 tab (`Peta | Daftar`) di layar `360px`.
 5. **Pencarian Layanan Global (Header & `/cari`)**
-   - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan (termasuk Peta Faskes KB dan Pengaduan & Kontak), FAQ, dan kecamatan.
-6. **Panduan Pengaduan dan Kontak (`/pengaduan`)**
-   - Halaman statis (tanpa formulir dan tanpa database) yang menjelaskan pemilihan kanal komunikasi: pengaduan layanan/wewenang lewat **LAPORSEMAR**, permohonan informasi publik lewat `/ppid`, serta kartu kontak lengkap (alamat kantor, telepon, email, WhatsApp layanan PPID, dan jam kerja).
-7. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`, `/admin/faskes`, `/admin/kesenjangan`, `/admin/rekap`)**
+   - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan (termasuk Peta Faskes KB), FAQ, dan kecamatan.
+6. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`, `/admin/faskes`, `/admin/kesenjangan`, `/admin/rekap`)**
    - Login admin berbasis hash kata sandi (`scrypt`) dan cookie `HttpOnly` + `SameSite=Lax`, dilindungi berlapis oleh `middleware.ts` dan pemeriksaan sesi sisi server (plus validasi `Content-Type: application/json` dan pemeriksaan `Origin` pada API tulis).
    - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap, disertai **notifikasi simulasi** berlabel *"SIMULASI - tidak benar-benar terkirim"* dengan tujuan tersamarkan), memperbarui angka sasaran dan didampingi per kecamatan, **menambah/mengubah/menonaktifkan faskes KB** (lengkap dengan peta mini pemilih titik, 14 perlengkapan, pratinjau layanan otomatis, dan riwayat perubahan), melihat **Analisis Kesenjangan Layanan (`/admin/kesenjangan`)**, serta melihat **Rekap & Ekspor CSV (`/admin/rekap`)** untuk permohonan PPID (tanpa kolom data pribadi terstruktur: nama, email, HP, alamat, NIK) dan daftar faskes KB dengan perlindungan CSV injection.
 
@@ -164,7 +162,6 @@ Buka browser lalu kunjungi **`http://localhost:3000`**.
 │   │   ├── ppid/                   # F2: Formulir PPID (/ppid) & Pelacakan (/ppid/lacak)
 │   │   ├── layanan-kb/             # F3: FAQ KB (/layanan-kb) & Cek Syarat (/layanan-kb/cek-syarat)
 │   │   ├── faskes/                 # Peta interaktif 104 Faskes KB (/faskes)
-│   │   ├── pengaduan/              # Halaman statis panduan pengaduan & kontak (/pengaduan)
 │   │   ├── cari/                   # Pencarian global (/cari)
 │   │   ├── admin/                  # Panel admin (/admin, /admin/login, /admin/ppid, /admin/pendampingan, /admin/faskes, /admin/kesenjangan, /admin/rekap)
 │   │   └── api/                    # Endpoint API publik & API admin terproteksi
