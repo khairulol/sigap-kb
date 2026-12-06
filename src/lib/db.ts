@@ -3,10 +3,11 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { KelompokSasaran } from "./constants";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "primadona.db");
+const DEFAULT_DATA_DIR = path.join(process.cwd(), "data");
+const DEFAULT_DB_PATH = path.join(DEFAULT_DATA_DIR, "primadona.db");
 
 let dbInstance: DatabaseSync | null = null;
+let currentDbPath: string | null = null;
 
 function ensureSchema(db: DatabaseSync) {
   db.exec("PRAGMA foreign_keys = ON;");
@@ -76,12 +77,25 @@ function ensureSchema(db: DatabaseSync) {
 }
 
 export function getDb(): DatabaseSync {
-  if (!dbInstance) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    dbInstance = new DatabaseSync(DB_PATH);
+  const targetPath = process.env.PRIMADONA_DB_PATH || DEFAULT_DB_PATH;
+  if (!dbInstance || currentDbPath !== targetPath) {
+    if (dbInstance) {
+      dbInstance.close();
+    }
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    dbInstance = new DatabaseSync(targetPath);
+    currentDbPath = targetPath;
     ensureSchema(dbInstance);
   }
   return dbInstance;
+}
+
+export function closeDb(): void {
+  if (dbInstance) {
+    dbInstance.close();
+    dbInstance = null;
+    currentDbPath = null;
+  }
 }
 
 export interface RingkasanPendampingan {

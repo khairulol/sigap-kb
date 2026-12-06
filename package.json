@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:unit": "node --import ./tests/unit/ts-loader.mjs --test tests/unit/mop-mow-rules.test.ts tests/unit/ppid-validation.test.ts tests/unit/pendampingan-and-db.test.ts",
     "seed": "node scripts/seed.mjs",
     "hash-password": "node scripts/hash-password.mjs"
   },
