@@ -1,14 +1,14 @@
-# Primadona+ — Prototipe Pembaruan Portal Disdalduk KB Kota Semarang
+# SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang
 
-**Primadona+** adalah prototipe aplikasi web proyek capstone yang dirancang sebagai pembaruan antarmuka dan layanan dari Portal Dinas Pengendalian Penduduk dan Keluarga Berencana (Disdalduk KB) Kota Semarang.
+**SIGAP KB** (*Sistem Informasi Geografis dan Pelayanan KB*) adalah prototipe aplikasi web pembaruan antarmuka dan layanan dari Portal Dinas Pengendalian Penduduk dan Keluarga Berencana (Disdalduk KB) Kota Semarang.
 
-> **Penting:** Aplikasi ini adalah **prototipe pembelajaran dengan data contoh (simulasi)** dan **bukan sistem resmi** Pemerintah Kota Semarang maupun Disdalduk KB Kota Semarang.
+> **Status Prototipe & Data:** Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan belum disahkan oleh dinas. Data fasilitas kesehatan (faskes KB) menggunakan data **ASLI** dari Disdalduk KB, sedangkan data pendampingan, PPID, dan lainnya menggunakan data **CONTOH** (simulasi).
 
 ---
 
 ## 1. Tujuan & Latar Belakang Singkat
 
-Warga awam sering membutuhkan akses cepat terhadap tiga hal utama: memantau capaian pendampingan keluarga di wilayahnya, mengajukan serta melacak permohonan informasi publik (PPID), dan mencari informasi layanan KB yang jelas. **Primadona+** menyatukan layanan-layanan tersebut dalam satu portal yang:
+Warga awam sering membutuhkan akses cepat terhadap peta faskes KB, capaian pendampingan keluarga di wilayahnya, permohonan informasi publik (PPID), dan panduan layanan KB yang jelas. **SIGAP KB** menyatukan layanan-layanan tersebut dalam satu portal yang:
 - Menggunakan bahasa Indonesia yang sederhana dan ramah warga awam.
 - Nyaman dibuka di layar ponsel (hingga lebar `360px`), tablet, maupun desktop.
 - Mendukung aksesibilitas (kontras warna terjaga pada mode terang & gelap, navigasi keyboard, penanda visual yang tidak hanya mengandalkan warna, serta dukungan pembaca layar).
@@ -36,7 +36,7 @@ Warga awam sering membutuhkan akses cepat terhadap tiga hal utama: memantau capa
    - Kotak pencarian di header dengan saran cepat yang mendukung tombol panah atas/bawah, `Enter`, dan `Escape`, serta halaman `/cari` yang menyaring layanan (termasuk Peta Faskes KB), FAQ, dan kecamatan.
 6. **Panel Admin Ber-Login (`/admin`, `/admin/ppid`, `/admin/pendampingan`, `/admin/faskes`, `/admin/kesenjangan`, `/admin/rekap`)**
    - Login admin berbasis hash kata sandi (`scrypt`) dan cookie `HttpOnly` + `SameSite=Lax`, dilindungi berlapis oleh `middleware.ts` dan pemeriksaan sesi sisi server (plus validasi `Content-Type: application/json` dan pemeriksaan `Origin` pada API tulis).
-   - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap), memperbarui angka sasaran dan didampingi per kecamatan, **menambah/mengubah/menonaktifkan faskes KB** (lengkap dengan peta mini pemilih titik, 14 perlengkapan, pratinjau layanan otomatis, dan riwayat perubahan), melihat **Analisis Kesenjangan Layanan (`/admin/kesenjangan`)**, serta melihat **Rekap & Ekspor CSV (`/admin/rekap`)** untuk permohonan PPID (tanpa kolom data pribadi terstruktur: nama, email, HP, alamat, NIK) dan daftar faskes KB dengan perlindungan CSV injection.
+   - Admin dapat mengelola status permohonan PPID (maju 1 tahap atau mundur 1 tahap dengan konfirmasi; tanpa lompat tahap, disertai **notifikasi simulasi** berlabel *"SIMULASI - tidak benar-benar terkirim"* dengan tujuan tersamarkan), memperbarui angka sasaran dan didampingi per kecamatan, **menambah/mengubah/menonaktifkan faskes KB** (lengkap dengan peta mini pemilih titik, 14 perlengkapan, pratinjau layanan otomatis, dan riwayat perubahan), melihat **Analisis Kesenjangan Layanan (`/admin/kesenjangan`)**, serta melihat **Rekap & Ekspor CSV (`/admin/rekap`)** untuk permohonan PPID (tanpa kolom data pribadi terstruktur: nama, email, HP, alamat, NIK) dan daftar faskes KB dengan perlindungan CSV injection.
 
 ---
 

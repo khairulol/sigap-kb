@@ -1,4 +1,4 @@
-# Diagram Alur Sistem & Use Case — Primadona+
+# Diagram Alur Sistem & Use Case — SIGAP KB
 
 Dokumen ini memuat dua diagram Mermaid:
 1. Alur permohonan informasi publik (PPID) dari pengajuan warga hingga status `Dikirim`.
@@ -11,7 +11,7 @@ Dokumen ini memuat dua diagram Mermaid:
 ```mermaid
 sequenceDiagram
     actor Pemohon as Pemohon (Warga)
-    participant Web as Portal Primadona+ (/ppid & /ppid/lacak)
+    participant Web as Portal SIGAP KB (/ppid & /ppid/lacak)
     participant API as API & Validasi Server
     participant DB as SQLite (ppid_counter, ppid_permohonan, ppid_riwayat)
     actor Admin as Admin PPID (/admin/ppid)
@@ -55,7 +55,7 @@ flowchart LR
     AdminPPID(["Admin PPID"])
     AdminData(["Admin Data"])
 
-    subgraph Portal["Portal Web Primadona+"]
+    subgraph Portal["Portal Web SIGAP KB"]
         UC1["Lihat Dasbor Pendampingan 16 Kecamatan & Unduh CSV"]
         UC2["Cari Layanan Global (Header & /cari)"]
         UC3["Cari FAQ Layanan KB"]

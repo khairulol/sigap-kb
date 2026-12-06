@@ -67,7 +67,7 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
             Masuk Panel Admin
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Khusus petugas pengelola prototipe Primadona+
+            Khusus petugas pengelola prototipe SIGAP KB
           </p>
         </div>
       </div>

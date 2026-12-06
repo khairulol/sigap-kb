@@ -33,10 +33,10 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
-              <strong>Primadona+</strong> memudahkan warga memantau capaian pendampingan keluarga
-              di 16 kecamatan, menemukan lokasi layanan di peta faskes KB, mengajukan dan melacak
-              permohonan informasi publik (PPID), serta mencari panduan layanan KB dan syarat
-              MOP/MOW dengan bahasa yang sederhana.
+              <strong>SIGAP KB</strong> (Sistem Informasi Geografis dan Pelayanan KB) memudahkan
+              warga memantau capaian pendampingan keluarga di 16 kecamatan, menemukan lokasi layanan
+              di peta faskes KB, mengajukan dan melacak permohonan informasi publik (PPID), serta
+              mencari panduan layanan KB dan syarat MOP/MOW dengan bahasa yang sederhana.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -151,7 +151,7 @@ export default function HomePage() {
       {/* Tiga Layanan Inti */}
       <section aria-labelledby="layanan-heading" className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
         <h2 id="layanan-heading" className="text-xl font-bold text-slate-900 dark:text-white">
-          Tiga Layanan Utama Primadona+
+          Tiga Layanan Utama SIGAP KB
         </h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Pilih layanan yang Anda butuhkan di bawah ini.

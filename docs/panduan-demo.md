@@ -1,4 +1,4 @@
-# Panduan Demo 5 Menit — Primadona+
+# Panduan Demo 5 Menit — SIGAP KB
 
 Panduan ini disusun untuk presentasi/demo capstone berdurasi **± 5 menit**. Pastikan sebelum mulai, database sudah diisi data contoh (`npm run seed`) dan server lokal sudah berjalan di `http://localhost:3000`.
 
@@ -16,7 +16,7 @@ Panduan ini disusun untuk presentasi/demo capstone berdurasi **± 5 menit**. Pas
 ## Alur Demo (Total 5 Menit)
 
 ### Menit 0:00 – 0:50 | Pembukaan & Dasbor Pendampingan Keluarga (`/pendampingan`)
-1. Di **Beranda (`/`)**, tunjukkan pita penanda bahwa **Primadona+** adalah prototipe data contoh (bukan sistem resmi dinas) dan ringkasan cepat dari SQLite.
+1. Di **Beranda (`/`)**, tunjukkan pita penanda bahwa **SIGAP KB** adalah prototipe usulan hasil magang (data faskes **ASLI**, data lainnya **CONTOH**, belum disahkan resmi) dan ringkasan cepat dari SQLite.
 2. Klik **Lihat Dasbor Pendampingan** (`/pendampingan`).
 3. Klik 2–3 tombol **Kelompok Sasaran** (*Calon Pengantin, Ibu Hamil, Ibu Pasca Salin, Anak di Bawah 2 Tahun*) untuk menunjukkan 4 kartu ringkasan dan daftar 16 kecamatan yang berubah langsung.
 4. Tunjukkan kecamatan dengan capaian **< 70%** (mis. *Genuk, Gayamsari, Semarang Utara*): batang berwarna kuning **disertai ikon peringatan dan label teks "Di bawah 70%"** (aksesibel, tidak hanya mengandalkan warna).
@@ -43,7 +43,7 @@ Panduan ini disusun untuk presentasi/demo capstone berdurasi **± 5 menit**. Pas
 4. Pilih tiket **`PPID-2026-0005`** (atau `PPID-2026-0004`):
    - Tunjukkan bahwa data kontak contoh pemohon hanya tampil di halaman admin ini.
    - Isi catatan opsional (mis. *"Berkas permohonan telah diverifikasi petugas."*), lalu klik **Lanjut ke Tahap: Diverifikasi**.
-   - Sebutkan bahwa sistem mencegah lompat tahap dan mewajibkan konfirmasi bila mundur ke tahap sebelumnya.
+   - Sebutkan bahwa sistem mencegah lompat tahap, mewajibkan konfirmasi bila mundur, dan otomatis mencatat **Pesan Notifikasi Simulasi** (tujuan disamarkan, berlabel *"SIMULASI - tidak benar-benar terkirim"*, hanya tampil di admin).
 5. *(Opsional, 20 detik)* Klik tab **Faskes** (`/admin/faskes`) untuk menunjukkan daftar faskes (tambah/ubah/nonaktifkan), tab **Kesenjangan** (`/admin/kesenjangan`) untuk analisis per kecamatan, dan tab **Rekap** (`/admin/rekap`) untuk rekap PPID per status/bulan serta tombol **Unduh CSV** PPID (tanpa kolom data pribadi terstruktur) dan CSV Faskes KB.
 
 ### Menit 3:35 – 4:05 | Lacak Ulang Tiket di Halaman Warga (`/ppid/lacak`)

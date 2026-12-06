@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Masuk Admin",
-  description: "Halaman masuk panel admin prototipe Primadona+.",
+  description: "Halaman masuk panel admin prototipe SIGAP KB.",
 };
 
 interface AdminLoginPageProps {

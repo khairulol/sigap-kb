@@ -1,4 +1,4 @@
-# Matriks Keterlacakan Kebutuhan (Traceability Matrix) — Primadona+
+# Matriks Keterlacakan Kebutuhan (Traceability Matrix) — SIGAP KB
 
 Tabel berikut menghubungkan setiap kebutuhan fungsional (`KF-01` s.d. `KF-12`) dengan halaman, komponen, API, dan modul logika yang benar-benar ada di kode saat ini, disertai penilaian status secara jujur.
 
@@ -20,10 +20,11 @@ Tabel berikut menghubungkan setiap kebutuhan fungsional (`KF-01` s.d. `KF-12`) d
 | **KF-14** | Admin dapat menambah, mengubah, menonaktifkan, dan mengaktifkan kembali faskes KB | `/admin/faskes`, `/admin/faskes/tambah`, `/admin/faskes/[id]/edit`, `GET/POST /api/admin/faskes`, `GET/PATCH /api/admin/faskes/[id]` | `src/app/admin/faskes/`, `src/components/admin/AdminFaskesList.tsx`, `src/components/admin/AdminFaskesForm.tsx`, `src/components/admin/AdminLocationPicker.tsx`, `src/lib/admin-faskes.ts`, `src/lib/faskes-validation.ts`, `src/lib/request-security.ts` | **Terpenuhi** | CRUD non-destruktif (nonaktifkan/aktifkan dengan dialog aksesibel, tanpa hapus permanen), peta mini + input angka, 14 alat + pratinjau layanan, validasi klien & server + cek duplikat per kecamatan, transaksi tunggal + `riwayat_faskes`, revalidasi langsung ke `/faskes` & `/pendampingan`. |
 | **KF-15** | Analisis kesenjangan alat layanan KB dan capaian pendampingan per kecamatan di panel admin | `/admin/kesenjangan`, `GET /api/admin/kesenjangan` | `src/app/admin/kesenjangan/page.tsx`, `src/app/api/admin/kesenjangan/route.ts`, `src/lib/kesenjangan.ts`, `src/components/admin/AdminNav.tsx` | **Terpenuhi** | Terproteksi middleware + sesi server, hanya menghitung faskes `aktif = 1`, penanda ikon + teks **"Belum tercatat"** untuk nilai 0, penanda **"Di bawah 70%"**, pengurutan, filter layanan, tautan ke `/faskes?kecamatan=...`, catatan data 3 November 2026, dan ekspor CSV. |
 | **KF-16** | Rekap permohonan PPID (per status & bulan) dan ekspor CSV PPID serta Faskes di panel admin | `/admin/rekap`, `GET /api/admin/rekap` | `src/app/admin/rekap/page.tsx`, `src/app/api/admin/rekap/route.ts`, `src/lib/admin-rekap.ts`, `src/lib/csv-utils.ts`, `src/components/admin/AdminNav.tsx` | **Terpenuhi** | Terproteksi middleware + sesi server, tabel rekap per status & bulan dengan teks/proporsi, ekspor CSV PPID tanpa kolom data pribadi terstruktur (nama, email, HP, alamat, NIK) disertai catatan teks bebas, ekspor CSV Faskes + 14 alat, serta pengaman CSV injection khusus kolom teks (UTF-8 BOM). |
+| **KF-17** | Notifikasi simulasi PPID saat pengajuan & pembaruan status (tujuan tersamarkan, khusus admin) | `/admin/ppid` (detail tiket), `/ppid/lacak?tiket=...` (prefill saja) | `src/lib/notifikasi-simulasi.ts`, `src/lib/ppid.ts`, `src/lib/admin-data.ts`, `src/components/admin/AdminPpidManager.tsx`, `src/components/ppid/LacakTiketClient.tsx` | **Terpenuhi** | Tersimpan dalam transaksi tunggal bersama status & riwayat (`notifikasi_simulasi`), kanal otomatis (`email` tersamarkan atau `ambil langsung`), berlabel *"SIMULASI - tidak benar-benar terkirim"*, tidak muncul di publik/API publik/CSV rekap. |
 
 ---
 
 ### Ringkasan Status
-- **Terpenuhi penuh:** 15 dari 16 kebutuhan (`KF-01`, `KF-02`, `KF-04` s.d. `KF-16`)
+- **Terpenuhi penuh:** 16 dari 17 kebutuhan (`KF-01`, `KF-02`, `KF-04` s.d. `KF-17`)
 - **Terpenuhi sebagian:** 1 kebutuhan (`KF-03` — belum ada filter khusus satu kecamatan di dalam halaman `/pendampingan`, baru tersedia filter kelompok sasaran dan pengurutan nama kecamatan).
 - **Belum terpenuhi:** 0 kebutuhan.

@@ -5,11 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Primadona+ | Prototipe Portal Layanan KB & Keluarga Kota Semarang",
-    template: "%s | Primadona+",
+    default: "SIGAP KB | Sistem Informasi Geografis dan Pelayanan KB Kota Semarang",
+    template: "%s | SIGAP KB",
   },
   description:
-    "Prototipe web Primadona+ — pembaruan Portal Disdalduk KB Kota Semarang dengan dasbor pendampingan keluarga, layanan PPID, dan informasi layanan KB.",
+    "Prototipe web SIGAP KB (Sistem Informasi Geografis dan Pelayanan KB) — pembaruan Portal Disdalduk KB Kota Semarang dengan peta faskes KB, dasbor pendampingan keluarga, layanan PPID, dan informasi layanan KB.",
 };
 
 const themeInitScript = `

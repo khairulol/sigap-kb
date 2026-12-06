@@ -1,6 +1,6 @@
 # Checklist Tangkapan Layar (Screenshot) untuk Laporan Capstone
 
-Gunakan daftar berikut untuk mengambil tangkapan layar yang rapi dan lengkap untuk laporan serta slide presentasi **Primadona+**.
+Gunakan daftar berikut untuk mengambil tangkapan layar yang rapi dan lengkap untuk laporan serta slide presentasi **SIGAP KB** (*Sistem Informasi Geografis dan Pelayanan KB*).
 
 | No | Nama Tangkapan Layar | URL | Kondisi / Yang Harus Terlihat |
 | :---: | :--- | :--- | :--- |

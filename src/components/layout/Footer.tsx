@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
@@ -6,12 +7,28 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <p className="text-base font-bold text-slate-900 dark:text-white">
-              Primadona+
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Prototipe pembaruan Portal Disdalduk KB Kota Semarang untuk memudahkan warga
-              mengakses data pendampingan keluarga, permohonan PPID, serta informasi layanan KB.
+            <div className="flex items-center gap-3">
+              <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
+                <Image
+                  src="/images/semarang.png"
+                  alt="Logo Disdalduk KB Kota Semarang"
+                  width={920}
+                  height={690}
+                  className="h-9 w-auto object-contain"
+                />
+              </span>
+              <div>
+                <p className="text-base font-bold text-slate-900 dark:text-white">
+                  SIGAP KB
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Sistem Informasi Geografis dan Pelayanan KB
+                </p>
+              </div>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Pembaruan antarmuka layanan Portal Disdalduk KB Kota Semarang untuk memudahkan warga
+              mengakses peta faskes KB, data pendampingan keluarga, permohonan PPID, dan panduan KB.
             </p>
           </div>
 
@@ -65,17 +82,22 @@ export function Footer() {
 
           <div>
             <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              Catatan Prototipe &amp; Privasi
+              Status Prototipe &amp; Data
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Aplikasi ini adalah prototipe akademik dengan data contoh dan bukan sistem resmi
-              Pemerintah Kota Semarang. Sistem tidak meminta maupun menyimpan NIK pemohon.
+              Prototipe usulan hasil magang di Disdalduk KB Kota Semarang. Bukan sistem resmi dan
+              belum disahkan oleh dinas.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Status data: <strong>ASLI</strong> untuk data fasilitas kesehatan (faskes KB),{" "}
+              <strong>CONTOH</strong> untuk data pendampingan, PPID, dan lainnya. Sistem tidak
+              menyimpan NIK pemohon.
             </p>
           </div>
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © 2026 Prototipe Primadona+ (Proyek Capstone). Data yang ditampilkan bersifat simulasi.
+          © 2026 Prototipe SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang.
         </div>
       </div>
     </footer>

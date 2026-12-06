@@ -76,11 +76,11 @@ export const SERVICE_CATALOG: ServiceCatalogItem[] = [
   },
   {
     id: "beranda",
-    judul: "Beranda Primadona+",
-    deskripsi: "Halaman utama prototipe Primadona+ dengan ringkasan cepat pendampingan dan pintasan layanan.",
+    judul: "Beranda SIGAP KB",
+    deskripsi: "Halaman utama prototipe SIGAP KB dengan ringkasan cepat pendampingan dan pintasan layanan.",
     href: "/",
     kategori: "Halaman",
-    kataKunci: "beranda home utama primadona semarang",
+    kataKunci: "beranda home utama sigap kb semarang",
   },
 ];
 

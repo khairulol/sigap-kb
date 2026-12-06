@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -30,24 +31,32 @@ export function Header() {
       {/* Banner Prototipe */}
       <div className="bg-teal-800 px-4 py-1.5 text-center text-xs font-medium text-teal-50 dark:bg-teal-950 dark:text-teal-200">
         <span>
-          Prototipe <strong>Primadona+</strong> (Data Contoh) — Bukan sistem resmi Disdalduk KB Kota Semarang.
+          Prototipe <strong>SIGAP KB</strong> — Data Faskes: <strong>ASLI</strong> · Data Lainnya:{" "}
+          <strong>CONTOH</strong> · Belum disahkan resmi oleh Disdalduk KB Kota Semarang.
         </span>
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-16 items-center justify-between gap-3">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-3">
           {/* Logo & Nama */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-lg py-1 text-slate-900 dark:text-white"
+            className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 text-slate-900 dark:text-white"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 text-sm font-bold text-white shadow-sm dark:bg-teal-600">
-              P+
+            <span className="flex h-10 shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
+              <Image
+                src="/images/semarang.png"
+                alt="Logo Disdalduk KB Kota Semarang"
+                width={920}
+                height={690}
+                priority
+                className="h-8 w-auto object-contain"
+              />
             </span>
-            <span className="leading-tight">
-              <span className="block text-base font-bold tracking-tight">Primadona+</span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-base font-bold tracking-tight">SIGAP KB</span>
               <span className="hidden text-xs text-slate-600 xl:block dark:text-slate-400">
-                Portal Layanan KB &amp; Keluarga Semarang
+                Sistem Informasi Geografis &amp; Pelayanan KB
               </span>
             </span>
           </Link>

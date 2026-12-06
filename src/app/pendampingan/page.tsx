@@ -85,8 +85,8 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
       >
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" aria-hidden="true" />
         <p>
-          <strong>Catatan:</strong> Seluruh angka di halaman ini adalah{" "}
-          <strong>data contoh (simulasi)</strong> untuk keperluan prototipe Primadona+ dan bukan
+          <strong>Catatan (Data CONTOH):</strong> Seluruh angka di halaman ini adalah{" "}
+          <strong>data contoh (simulasi)</strong> untuk keperluan prototipe SIGAP KB dan bukan
           data resmi Disdalduk KB Kota Semarang.
         </p>
       </div>

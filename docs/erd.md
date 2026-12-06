@@ -1,4 +1,4 @@
-# Entity Relationship Diagram (ERD) — Primadona+
+# Entity Relationship Diagram (ERD) — SIGAP KB
 
 Diagram berikut disusun langsung berdasarkan skema database SQLite yang didefinisikan pada [`src/lib/db.ts`](../src/lib/db.ts) dan diisi oleh [`scripts/seed.mjs`](../scripts/seed.mjs) serta [`scripts/seed-faskes.mjs`](../scripts/seed-faskes.mjs).
 
@@ -7,6 +7,7 @@ Diagram berikut disusun langsung berdasarkan skema database SQLite yang didefini
 ```mermaid
 erDiagram
     ppid_permohonan ||--o{ ppid_riwayat : "memiliki riwayat"
+    ppid_permohonan ||--o{ notifikasi_simulasi : "memiliki notifikasi simulasi"
     kecamatan ||--o{ faskes : "memiliki faskes"
     faskes ||--o{ perlengkapan_faskes : "memiliki perlengkapan"
     faskes ||--o{ riwayat_faskes : "memiliki riwayat perubahan"
@@ -89,6 +90,16 @@ erDiagram
         TEXT created_at
     }
 
+    notifikasi_simulasi {
+        INTEGER id PK
+        INTEGER permohonan_id FK "ON DELETE CASCADE"
+        TEXT kanal "email | ambil langsung"
+        TEXT tujuan_samar "Disamarkan (mis. a***@gmail.com)"
+        TEXT subjek
+        TEXT isi "Tanpa data pribadi lain"
+        TEXT waktu
+    }
+
     faq_kb {
         INTEGER id PK
         TEXT kategori
@@ -122,5 +133,6 @@ erDiagram
 | `ppid_counter` | Menyimpan nomor urut tiket terakhir per `tahun` agar pembuatan nomor tiket `PPID-TAHUN-NNNN` berjalan atomik di dalam transaksi `BEGIN IMMEDIATE` tanpa bentrok. | Digunakan secara transaksional saat `INSERT` ke `ppid_permohonan`. |
 | `ppid_permohonan` | Menyimpan data permohonan informasi publik (PPID), termasuk identitas kontak contoh (hanya dapat diakses di panel admin) dan status terakhir permohonan. | Memiliki relasi **1-ke-banyak (`1:N`)** dengan `ppid_riwayat`. Kolom `nomor_tiket` bersifat unik. |
 | `ppid_riwayat` | Mencatat jejak kronologis setiap tahap status permohonan PPID beserta catatan dan waktunya (`created_at`) untuk ditampilkan pada garis waktu pelacakan. | Merujuk ke `ppid_permohonan.id` (`ON DELETE CASCADE`); tidak menyimpan data pribadi pemohon. |
+| `notifikasi_simulasi` | Mencatat pesan notifikasi simulasi (tidak benar-benar terkirim) saat pengajuan baru dan perubahan status PPID oleh admin, dengan tujuan tersamarkan (`tujuan_samar`) dan tanpa data pribadi lain. | Merujuk ke `ppid_permohonan.id` (`ON DELETE CASCADE`); hanya tampil di detail admin `/admin/ppid`, tidak tampil di publik maupun CSV rekap. |
 | `faq_kb` | Menyimpan daftar pertanyaan umum (FAQ) layanan KB Kota Semarang beserta kategori dan kata kunci pencarian. | Dipakai oleh halaman `/layanan-kb` dan pencarian global `/cari`. |
 | `admin_users` | Menyimpan akun admin (`username` dan `password_hash` format `scrypt`) yang di-seed dari file `.env` untuk verifikasi login `/admin/login`. | Kata sandi tidak pernah disimpan dalam bentuk teks biasa. |

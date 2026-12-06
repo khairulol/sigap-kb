@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Dasbor Admin",
-  description: "Ringkasan pengelolaan permohonan PPID dan data pendampingan keluarga Primadona+.",
+  description: "Ringkasan pengelolaan permohonan PPID, data pendampingan keluarga, dan faskes KB SIGAP KB.",
 };
 
 export default async function AdminDashboardPage() {

@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Pencarian Layanan Global",
   description:
-    "Cari layanan, halaman, FAQ KB, dan data pendampingan 16 kecamatan di portal Primadona+.",
+    "Cari layanan, halaman, FAQ KB, dan data pendampingan 16 kecamatan di portal SIGAP KB.",
 };
 
 interface CariPageProps {
@@ -46,7 +46,7 @@ export default async function CariPage({ searchParams }: CariPageProps) {
         action="/cari"
         method="GET"
         role="search"
-        aria-label="Pencarian lengkap Primadona+"
+        aria-label="Pencarian lengkap SIGAP KB"
         className="mt-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:p-5 dark:border-slate-800 dark:bg-slate-900"
       >
         <label htmlFor="cari-page-input" className="sr-only">

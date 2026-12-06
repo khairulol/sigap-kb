@@ -6,7 +6,7 @@ import { FormPpid } from "@/components/ppid/FormPpid";
 export const metadata: Metadata = {
   title: "Permohonan Informasi Publik (PPID)",
   description:
-    "Ajukan permohonan informasi publik secara daring di prototipe Primadona+ dan dapatkan nomor tiket untuk pelacakan status.",
+    "Ajukan permohonan informasi publik secara daring di prototipe SIGAP KB dan dapatkan nomor tiket untuk pelacakan status.",
 };
 
 export default function PpidPage() {

@@ -99,7 +99,7 @@ export default async function FaskesPage({ searchParams }: FaskesPageProps) {
       >
         <Calendar className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400" aria-hidden="true" />
         <span>
-          Sumber data: <strong>Dataset contoh faskes KB Kota Semarang (104 faskes)</strong>
+          Sumber data: <strong>Data ASLI faskes KB Kota Semarang (104 faskes, Disdalduk KB)</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>
