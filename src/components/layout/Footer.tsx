@@ -77,6 +77,22 @@ export function Footer() {
                   Peta Fasilitas Kesehatan (Faskes) KB
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/pengumuman"
+                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                >
+                  Pengumuman &amp; Agenda
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pengaduan"
+                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                >
+                  Pengaduan &amp; Kontak
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
