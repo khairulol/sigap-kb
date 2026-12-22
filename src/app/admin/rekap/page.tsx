@@ -4,7 +4,7 @@ import { AlertTriangle, Download, FileSpreadsheet, FileText, MapPin } from "luci
 import { getAdminSession } from "@/lib/admin-auth";
 import { computePpidRekap, getAdminPpidForRekap } from "@/lib/admin-rekap";
 import { getAdminFaskesSummaryCounts } from "@/lib/admin-faskes";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
 
@@ -25,12 +25,13 @@ export default async function AdminRekapPage() {
   const faskesCounts = getAdminFaskesSummaryCounts();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
-
+    <AdminShell username={session.username}>
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-          Rekap &amp; Ekspor Data Admin
+        <span className="inline-flex rounded-full bg-sigap-blue px-3 py-0.5 text-xs font-bold text-[#1C5D99] dark:bg-sky-950/70 dark:text-sky-300">
+          Pelaporan &amp; Ekspor Data
+        </span>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl dark:text-white">
+          Rekapitulasi &amp; Ekspor Data Admin
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Lihat ringkasan jumlah permohonan PPID berdasarkan status dan bulan, serta unduh berkas
@@ -267,6 +268,6 @@ export default async function AdminRekapPage() {
           </div>
         </div>
       </section>
-    </div>
+    </AdminShell>
   );
 }

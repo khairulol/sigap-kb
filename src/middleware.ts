@@ -4,13 +4,21 @@ import { ADMIN_SESSION_COOKIE, verifySessionToken } from "./lib/session-token";
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Izinkan halaman login & endpoint login tanpa sesi
-  if (pathname === "/admin/login" || pathname === "/api/admin/login") {
+  // Endpoint login selalu diizinkan
+  if (pathname === "/api/admin/login") {
     return NextResponse.next();
   }
 
   const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
   const session = await verifySessionToken(token);
+
+  // Jika sudah masuk dan membuka /admin/login, langsung arahkan ke dasbor Ringkasan (/admin)
+  if (pathname === "/admin/login") {
+    if (session) {
+      return NextResponse.redirect(new URL("/admin", request.url));
+    }
+    return NextResponse.next();
+  }
 
   if (!session) {
     if (pathname.startsWith("/api/admin")) {

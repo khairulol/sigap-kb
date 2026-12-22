@@ -47,14 +47,14 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
   return (
     <div className="space-y-5">
       {/* Kotak Pencarian Langsung */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="sigap-card p-4 sm:p-5">
         <label
           htmlFor="faq-search-input"
-          className="block text-sm font-bold text-slate-900 dark:text-white"
+          className="block text-sm font-extrabold text-sigap-navy dark:text-white"
         >
-          Cari Pertanyaan atau Jawaban
+          Cari Pertanyaan atau Jawaban FAQ
         </label>
-        <div className="relative mt-2">
+        <div className="relative mt-2.5">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400"
             aria-hidden="true"
@@ -65,14 +65,14 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Ketik kata kunci, misalnya: gratis, KTP, vasektomi, Panah Asmara..."
-            className="h-12 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
+            className="h-12 w-full rounded-xl border border-slate-300/90 bg-sigap-bg/70 pl-10 pr-10 text-sm text-sigap-navy placeholder:text-slate-500 focus:border-sigap-teal focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Hapus kata kunci pencarian"
-              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200 hover:text-sigap-navy dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -81,7 +81,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
 
         {/* Kata Kunci Cepat */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
             Topik populer:
           </span>
           {SARAN_KATA_KUNCI.map((kata) => (
@@ -89,7 +89,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
               key={kata}
               type="button"
               onClick={() => applySuggestion(kata)}
-              className="rounded-full border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-teal-600 hover:bg-teal-50 hover:text-teal-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-teal-950 dark:hover:text-teal-200"
+              className="rounded-full border border-slate-200 bg-sigap-bg px-3 py-1 text-xs font-semibold text-sigap-navy transition hover:border-sigap-teal hover:bg-sigap-mint hover:text-sigap-teal dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-teal-950 dark:hover:text-teal-200"
             >
               {kata}
             </button>
@@ -149,10 +149,10 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
             return (
               <article
                 key={item.id}
-                className={`overflow-hidden rounded-2xl border transition ${
+                className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
                   isOpen
-                    ? "border-teal-500 bg-white shadow-xs dark:border-teal-600 dark:bg-slate-900"
-                    : "border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+                    ? "border-sigap-teal/45 bg-white shadow-[0_6px_20px_-10px_rgba(8,127,115,0.2)] dark:border-teal-600 dark:bg-[#111C26]"
+                    : "border-slate-200/85 bg-white shadow-2xs hover:border-sigap-teal/35 dark:border-slate-800 dark:bg-[#111C26] dark:hover:border-slate-700"
                 }`}
               >
                 <h3>
@@ -167,19 +167,19 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                     <span className="flex min-w-0 items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
+                        className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold transition ${
                           isOpen
-                            ? "bg-teal-700 text-white dark:bg-teal-500 dark:text-slate-950"
-                            : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                            ? "bg-sigap-teal text-white dark:bg-teal-500 dark:text-slate-950"
+                            : "bg-sigap-mint/70 text-sigap-teal dark:bg-slate-800 dark:text-teal-300"
                         }`}
                       >
                         {nomor}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[11px] font-semibold tracking-wide text-teal-800 uppercase dark:text-teal-400">
+                        <span className="block text-[11px] font-bold tracking-wide text-sigap-teal uppercase dark:text-teal-400">
                           {item.kategori}
                         </span>
-                        <span className="mt-0.5 block text-sm font-bold leading-snug text-slate-900 sm:text-base dark:text-white">
+                        <span className="mt-0.5 block text-sm font-bold leading-snug text-sigap-navy sm:text-base dark:text-white">
                           {item.pertanyaan}
                         </span>
                       </span>
@@ -188,7 +188,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                     <ChevronDown
                       aria-hidden="true"
                       className={`mt-1 h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 dark:text-slate-400 ${
-                        isOpen ? "rotate-180 text-teal-700 dark:text-teal-300" : ""
+                        isOpen ? "rotate-180 text-sigap-teal dark:text-teal-300" : ""
                       }`}
                     />
                   </button>
@@ -199,7 +199,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                   role="region"
                   aria-labelledby={btnId}
                   hidden={!isOpen}
-                  className="border-t border-slate-100 bg-slate-50/70 px-4 py-4 sm:px-5 sm:pl-15 dark:border-slate-800 dark:bg-slate-950/50"
+                  className="border-t border-slate-100 bg-sigap-bg/75 px-4 py-4 sm:px-5 sm:pl-15 dark:border-slate-800 dark:bg-slate-950/50"
                 >
                   <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     {item.jawaban}
@@ -208,7 +208,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                     <div className="mt-3">
                       <Link
                         href="/faskes"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 underline hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-sigap-teal underline hover:text-sigap-teal-dark dark:text-teal-400 dark:hover:text-teal-300"
                       >
                         <MapPin className="h-4 w-4" aria-hidden="true" />
                         Lihat lokasi puskesmas &amp; faskes KB di Peta Faskes

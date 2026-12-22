@@ -209,25 +209,25 @@ export function FaskesExplorer({
   }
 
   const inputBase =
-    "mt-1 block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
+    "mt-1.5 block h-10 w-full rounded-xl border border-slate-300/90 bg-sigap-bg/60 px-3 text-sm text-sigap-navy transition focus:border-sigap-teal focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100";
 
   return (
     <div className="space-y-6">
-      {/* Panel Filter (Gaya Kartu Konsisten dengan /pendampingan) */}
+      {/* Panel Filter Modern */}
       <section
         aria-label="Filter dan pencarian fasilitas kesehatan"
-        className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900"
+        className="sigap-card p-5 sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Pencarian nama atau kelurahan */}
           <div className="sm:col-span-2 lg:col-span-1">
             <label
               htmlFor="faskes-search"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-bold tracking-wide text-sigap-navy uppercase dark:text-slate-300"
             >
-              Cari Nama Faskes / Kelurahan
+              Cari Faskes / Kelurahan
             </label>
-            <div className="relative mt-1">
+            <div className="relative mt-1.5">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
                 aria-hidden="true"
@@ -238,14 +238,14 @@ export function FaskesExplorer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Contoh: Hermina, Pekunden..."
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
+                className="h-10 w-full rounded-xl border border-slate-300/90 bg-sigap-bg/60 pl-9 pr-8 text-sm text-sigap-navy placeholder:text-slate-500 transition focus:border-sigap-teal focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Hapus pencarian faskes"
-                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -257,7 +257,7 @@ export function FaskesExplorer({
           <div>
             <label
               htmlFor="faskes-kecamatan"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-bold tracking-wide text-sigap-navy uppercase dark:text-slate-300"
             >
               Kecamatan
             </label>
@@ -280,7 +280,7 @@ export function FaskesExplorer({
           <div>
             <label
               htmlFor="faskes-jenis"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-bold tracking-wide text-sigap-navy uppercase dark:text-slate-300"
             >
               Jenis Faskes
             </label>
@@ -303,7 +303,7 @@ export function FaskesExplorer({
           <div>
             <label
               htmlFor="faskes-kepemilikan"
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-300"
+              className="block text-xs font-bold tracking-wide text-sigap-navy uppercase dark:text-slate-300"
             >
               Kepemilikan
             </label>
@@ -324,9 +324,9 @@ export function FaskesExplorer({
         </div>
 
         {/* Filter Layanan KB (4 Tombol) */}
-        <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
+        <div className="mt-5 flex flex-col gap-3 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
           <div>
-            <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="block text-xs font-bold tracking-wide text-sigap-navy uppercase dark:text-slate-300">
               Filter Layanan KB (berdasarkan alat tersedia)
             </span>
             <div
@@ -342,10 +342,10 @@ export function FaskesExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setLayanan(active ? "" : srv.id)}
-                    className={`inline-flex min-h-9 items-center rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    className={`inline-flex min-h-9 items-center rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 ${
                       active
-                        ? "border-teal-700 bg-teal-700 text-white dark:border-teal-500 dark:bg-teal-600"
-                        : "border-slate-300 bg-white text-slate-800 hover:border-teal-500 hover:bg-teal-50/60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                        ? "border-sigap-teal bg-sigap-teal text-white shadow-xs dark:border-teal-500 dark:bg-teal-600"
+                        : "border-slate-300/90 bg-white text-sigap-navy hover:border-sigap-teal/50 hover:bg-sigap-mint/45 dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800"
                     }`}
                   >
                     {srv.label}
@@ -357,7 +357,7 @@ export function FaskesExplorer({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-300 bg-sigap-bg px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset Filter
@@ -372,7 +372,7 @@ export function FaskesExplorer({
               type="button"
               onClick={handleFindNearest}
               disabled={locating}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
+              className="sigap-btn-primary h-10 px-4 text-xs"
             >
               {locating ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -381,7 +381,7 @@ export function FaskesExplorer({
               )}
               {userLocation ? "Perbarui Lokasi Terdekat" : "Faskes terdekat dari saya"}
             </button>
-            <p className="text-[11px] text-slate-600 dark:text-slate-400">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               Lokasi dihitung di browser, tidak disimpan atau dikirim ke server.
             </p>
           </div>
@@ -499,8 +499,8 @@ export function FaskesExplorer({
 
           {/* Daftar Faskes Sinkron (Alternatif Penuh Aksesibel) */}
           <div className={`lg:col-span-5 ${mobileTab === "daftar" ? "block" : "hidden lg:block"}`}>
-            <div className="max-h-[560px] space-y-2.5 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-              <ul aria-label="Daftar fasilitas kesehatan KB" className="space-y-2">
+            <div className="max-h-[560px] space-y-2.5 overflow-y-auto rounded-2xl border border-slate-200/90 bg-white/80 p-3 shadow-xs dark:border-slate-800 dark:bg-[#0E1822]">
+              <ul aria-label="Daftar fasilitas kesehatan KB" className="space-y-2.5">
                 {filteredWithDistance.map((item) => {
                   const isSelected = item.id === selectedId;
                   return (
@@ -509,14 +509,14 @@ export function FaskesExplorer({
                         type="button"
                         onClick={() => handleSelectFaskes(item.id)}
                         aria-current={isSelected ? "true" : undefined}
-                        className={`w-full rounded-xl border p-3.5 text-left transition ${
+                        className={`w-full rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
                           isSelected
-                            ? "border-teal-600 bg-teal-50/80 shadow-xs dark:border-teal-500 dark:bg-teal-950/50"
-                            : "border-slate-200 bg-white hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-700"
+                            ? "border-sigap-teal bg-sigap-mint/45 shadow-[0_6px_18px_-10px_rgba(8,127,115,0.35)] dark:border-teal-500 dark:bg-teal-950/50"
+                            : "border-slate-200/90 bg-white shadow-2xs hover:border-sigap-teal/45 hover:shadow-sm dark:border-slate-800 dark:bg-[#111C26] dark:hover:border-teal-700"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex min-w-0 items-start gap-2">
+                          <div className="flex min-w-0 items-start gap-2.5">
                             <span
                               className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center"
                               dangerouslySetInnerHTML={{
@@ -524,33 +524,36 @@ export function FaskesExplorer({
                               }}
                             />
                             <div className="min-w-0">
-                              <p className="text-sm font-bold text-slate-900 dark:text-white">
+                              <p className="text-sm font-extrabold text-sigap-navy dark:text-white">
                                 {item.nama}
                               </p>
-                              <p className="text-xs text-slate-600 dark:text-slate-400">
+                              <p className="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-400">
                                 {getDisplayJenisLabel(item.jenis)} · Kec. {item.kecamatan}
                               </p>
                             </div>
                           </div>
 
                           {item.jarakKm !== null && (
-                            <span className="shrink-0 rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-900 dark:bg-teal-900/70 dark:text-teal-200">
+                            <span className="shrink-0 rounded-full bg-sigap-mint px-2.5 py-0.5 text-[11px] font-bold text-sigap-teal dark:bg-teal-900/70 dark:text-teal-200">
                               {formatJarakKm(item.jarakKm)}
                             </span>
                           )}
                         </div>
 
-                        <p className="mt-1.5 line-clamp-1 text-xs text-slate-600 dark:text-slate-400">
-                          {item.alamat}, Kel. {item.kelurahan}
+                        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-sigap-teal dark:text-teal-400" aria-hidden="true" />
+                          <span className="truncate">
+                            {item.alamat}, Kel. {item.kelurahan}
+                          </span>
                         </p>
 
                         {item.layananLabels.length > 0 && (
-                          <div className="mt-2 flex flex-wrap gap-1">
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
                             {LAYANAN_FASKES_LIST.filter((l) => item.layananStatus[l.id]).map(
                               (l) => (
                                 <span
                                   key={l.id}
-                                  className="rounded-md border border-teal-200 bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-900 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-200"
+                                  className="rounded-full border border-sigap-teal/20 bg-sigap-mint/65 px-2.5 py-0.5 text-[11px] font-semibold text-sigap-teal dark:border-teal-800 dark:bg-teal-950 dark:text-teal-200"
                                 >
                                   {l.label}
                                 </span>
@@ -573,12 +576,12 @@ export function FaskesExplorer({
         <section
           ref={detailRef}
           aria-labelledby="detail-faskes-heading"
-          className="rounded-xl border-2 border-teal-600 bg-white p-5 shadow-xs sm:p-6 dark:border-teal-500 dark:bg-slate-900"
+          className="sigap-card border-2 border-sigap-teal/70 p-5 sm:p-6 dark:border-teal-500"
         >
-          <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
+          <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-4 sm:flex-row sm:items-start sm:justify-between dark:border-slate-800">
             <div className="flex items-start gap-3">
               <span
-                className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center"
+                className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sigap-mint/60 dark:bg-teal-950/60"
                 dangerouslySetInnerHTML={{
                   __html: buildMarkerSvgString(selectedItem.jenis, false),
                 }}
@@ -586,17 +589,17 @@ export function FaskesExplorer({
               <div>
                 <h2
                   id="detail-faskes-heading"
-                  className="text-lg font-extrabold text-slate-900 sm:text-xl dark:text-white"
+                  className="text-lg font-extrabold text-sigap-navy sm:text-xl dark:text-white"
                 >
                   {selectedItem.nama}
                 </h2>
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
                   {getDisplayJenisLabel(selectedItem.jenis)} · Kepemilikan:{" "}
-                  <strong className="text-slate-800 dark:text-slate-200">
+                  <strong className="text-sigap-navy dark:text-slate-200">
                     {selectedItem.kepemilikan}
                   </strong>
                   {selectedItem.jarakKm !== null && (
-                    <> · Jarak: <strong>{formatJarakKm(selectedItem.jarakKm)}</strong></>
+                    <> · Jarak: <strong className="text-sigap-teal dark:text-teal-300">{formatJarakKm(selectedItem.jarakKm)}</strong></>
                   )}
                 </p>
               </div>
@@ -607,7 +610,7 @@ export function FaskesExplorer({
                 href={`https://www.google.com/maps/dir/?api=1&destination=${selectedItem.lat},${selectedItem.lng}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 text-xs font-semibold text-white transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+                className="sigap-btn-primary h-10 px-4 text-xs"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 Petunjuk arah (Google Maps)
@@ -616,7 +619,7 @@ export function FaskesExplorer({
                 type="button"
                 onClick={() => setSelectedId(null)}
                 aria-label="Tutup detail faskes"
-                className="inline-flex h-10 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="sigap-btn-secondary h-10 px-3 text-xs"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 Tutup
@@ -625,18 +628,25 @@ export function FaskesExplorer({
           </div>
 
           <div className="mt-4 grid gap-5 md:grid-cols-2">
-            {/* Informasi Alamat */}
-            <dl className="space-y-2 text-sm">
-              <div>
-                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">Alamat</dt>
-                <dd className="mt-0.5 text-slate-900 dark:text-slate-100">{selectedItem.alamat}</dd>
+            {/* Informasi Alamat Terstruktur */}
+            <dl className="space-y-3 rounded-xl bg-sigap-bg/75 p-4 text-sm dark:bg-slate-900/60">
+              <div className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sigap-teal dark:text-teal-400" aria-hidden="true" />
+                <div>
+                  <dt className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                    Alamat Lengkap
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-sigap-navy dark:text-slate-100">
+                    {selectedItem.alamat}
+                  </dd>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 border-t border-slate-200/70 pt-3 dark:border-slate-800">
                 <div>
                   <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Kelurahan
                   </dt>
-                  <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
+                  <dd className="mt-0.5 font-bold text-sigap-navy dark:text-slate-100">
                     {selectedItem.kelurahan}
                   </dd>
                 </div>
@@ -644,7 +654,7 @@ export function FaskesExplorer({
                   <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Kecamatan
                   </dt>
-                  <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
+                  <dd className="mt-0.5 font-bold text-sigap-navy dark:text-slate-100">
                     {selectedItem.kecamatan}
                   </dd>
                 </div>

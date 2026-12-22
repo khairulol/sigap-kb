@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/admin-auth";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminPengumumanForm } from "@/components/admin/AdminPengumumanForm";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +18,8 @@ export default async function AdminPengumumanTambahPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
+    <AdminShell username={session.username}>
       <AdminPengumumanForm mode="create" />
-    </div>
+    </AdminShell>
   );
 }

@@ -9,13 +9,17 @@ const MAPS_LINK_URL =
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <footer className="mt-16 border-t border-slate-200/90 bg-white dark:border-slate-800/90 dark:bg-[#0E1822]">
+      <div
+        aria-hidden="true"
+        className="h-0.5 w-full bg-gradient-to-r from-sigap-teal/70 via-sigap-mint to-sigap-blue dark:from-teal-600/60 dark:via-teal-950 dark:to-slate-900"
+      />
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Kolom 1: Logo & Nama */}
           <div className="min-w-0 lg:col-span-4">
             <div className="flex items-center gap-3">
-              <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
+              <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-2xs ring-1 ring-slate-200 dark:ring-slate-700">
                 <Image
                   src="/images/logopemkot.png"
                   alt="Logo Disdalduk KB Kota Semarang"
@@ -25,30 +29,34 @@ export function Footer() {
                 />
               </span>
               <div className="min-w-0">
-                <p className="text-base font-bold text-slate-900 dark:text-white">
+                <p className="text-base font-extrabold tracking-tight text-sigap-navy dark:text-white">
                   SIGAP KB
                 </p>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   Sistem Informasi Geografis dan Pelayanan KB
                 </p>
               </div>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Pembaruan antarmuka layanan Portal Disdalduk KB Kota Semarang untuk memudahkan warga
-              mengakses peta faskes KB, data pendampingan keluarga, permohonan PPID, dan panduan KB.
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Portal layanan digital Disdalduk KB Kota Semarang untuk memudahkan warga mengakses
+              peta faskes KB, capaian pendampingan keluarga, permohonan PPID, dan panduan layanan
+              KB secara transparan.
             </p>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sigap-mint/70 px-3 py-1.5 text-xs font-semibold text-sigap-teal dark:bg-teal-950/60 dark:text-teal-300">
+              Pemerintah Kota Semarang · Layanan Publik Terpadu
+            </div>
           </div>
 
           {/* Kolom 2: Tautan Navigasi */}
           <div className="min-w-0 lg:col-span-3">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            <p className="text-sm font-bold tracking-tight text-sigap-navy dark:text-white">
               Layanan Utama
             </p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               <li>
                 <Link
                   href="/pendampingan"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   Dasbor Pendampingan Keluarga (TPK)
                 </Link>
@@ -56,7 +64,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ppid"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   Permohonan Informasi Publik (PPID)
                 </Link>
@@ -64,7 +72,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/ppid/lacak"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   Lacak Status Tiket PPID
                 </Link>
@@ -72,7 +80,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/layanan-kb"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   FAQ Layanan KB &amp; Cek Syarat MOP/MOW
                 </Link>
@@ -80,7 +88,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/faskes"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   Peta Fasilitas Kesehatan (Faskes) KB
                 </Link>
@@ -88,7 +96,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/pengumuman"
-                  className="text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-300"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
                   Pengumuman &amp; Agenda
                 </Link>
@@ -98,23 +106,23 @@ export function Footer() {
 
           {/* Kolom 3: Alamat Dinas & Peta Lokasi */}
           <div className="min-w-0 lg:col-span-5">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            <p className="text-sm font-bold tracking-tight text-sigap-navy dark:text-white">
               Alamat Kantor
             </p>
-            <address className="mt-2 flex items-start gap-2 text-sm leading-relaxed not-italic text-slate-700 dark:text-slate-300">
+            <address className="mt-2.5 flex items-start gap-2.5 text-sm leading-relaxed not-italic text-slate-700 dark:text-slate-300">
               <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-400"
+                className="mt-0.5 h-4 w-4 shrink-0 text-sigap-teal dark:text-teal-400"
                 aria-hidden="true"
               />
               <span>
-                <strong className="block font-semibold text-slate-900 dark:text-white">
+                <strong className="block font-semibold text-sigap-navy dark:text-white">
                   Disdalduk KB Kota Semarang
                 </strong>
                 Jl. Prof. Soedarto, SH No. 116, Banyumanik, Semarang
               </span>
             </address>
 
-            <div className="mt-3 h-[220px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+            <div className="mt-3.5 h-[220px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <iframe
                 src={MAPS_EMBED_URL}
                 title="Lokasi kantor Disdalduk KB Kota Semarang di Google Maps"
@@ -129,7 +137,7 @@ export function Footer() {
                 href={MAPS_LINK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-xs font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="sigap-btn-secondary h-10 px-3.5 text-xs"
               >
                 <span>Buka di Google Maps</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -138,8 +146,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © 2026 SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang.
+        <div className="mt-10 flex flex-col gap-2 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
+          <p>© 2026 SIGAP KB — Sistem Informasi Geografis dan Pelayanan KB Kota Semarang.</p>
+          <p>Dinas Pengendalian Penduduk dan Keluarga Berencana Kota Semarang</p>
         </div>
       </div>
     </footer>

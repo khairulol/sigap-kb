@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/admin-auth";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminFaskesForm } from "@/components/admin/AdminFaskesForm";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +18,8 @@ export default async function AdminFaskesTambahPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
+    <AdminShell username={session.username}>
       <AdminFaskesForm mode="tambah" />
-    </div>
+    </AdminShell>
   );
 }

@@ -40,10 +40,11 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
         return;
       }
 
-      const safeNext = nextPath.startsWith("/admin") && nextPath !== "/admin/login"
-        ? nextPath
-        : "/admin";
-      router.push(safeNext);
+      const safeNext =
+        nextPath.startsWith("/admin") && nextPath !== "/admin/login"
+          ? nextPath
+          : "/admin";
+      router.replace(safeNext);
       router.refresh();
     } catch {
       setError("Gagal terhubung ke server. Pastikan server lokal berjalan lalu coba lagi.");
@@ -56,18 +57,18 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+      className="sigap-card space-y-5 p-6 sm:p-8"
     >
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+      <div className="flex items-center gap-3.5 border-b border-slate-200/80 pb-4 dark:border-slate-800">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sigap-mint text-sigap-teal dark:bg-teal-950 dark:text-teal-300">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
-          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-extrabold text-sigap-navy dark:text-white">
             Masuk Panel Admin
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Khusus petugas pengelola prototipe SIGAP KB
+            Khusus petugas pengelola portal SIGAP KB Kota Semarang
           </p>
         </div>
       </div>
@@ -85,7 +86,7 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
       <div>
         <label
           htmlFor="admin-username"
-          className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+          className="block text-sm font-semibold text-sigap-navy dark:text-slate-200"
         >
           Username
         </label>
@@ -97,14 +98,14 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
           required
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          className="mt-1.5 block h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          className="mt-1.5 block h-11 w-full rounded-xl border border-slate-300/90 bg-white px-3.5 text-sm text-sigap-navy focus:border-sigap-teal dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
       </div>
 
       <div>
         <label
           htmlFor="admin-password"
-          className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+          className="block text-sm font-semibold text-sigap-navy dark:text-slate-200"
         >
           Kata Sandi
         </label>
@@ -116,14 +117,14 @@ export function AdminLoginForm({ nextPath = "/admin" }: AdminLoginFormProps) {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1.5 block h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          className="mt-1.5 block h-11 w-full rounded-xl border border-slate-300/90 bg-white px-3.5 text-sm text-sigap-navy focus:border-sigap-teal dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
+        className="sigap-btn-primary h-11 w-full px-5 text-sm"
       >
         {loading ? (
           <>

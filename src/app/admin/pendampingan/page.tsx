@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/admin-auth";
 import { listAdminPendampingan } from "@/lib/admin-data";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminPendampinganManager } from "@/components/admin/AdminPendampinganManager";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +21,12 @@ export default async function AdminPendampinganPage() {
   const items = listAdminPendampingan();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
-
+    <AdminShell username={session.username}>
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        <span className="inline-flex rounded-full bg-sigap-mint px-3 py-0.5 text-xs font-bold text-sigap-teal dark:bg-teal-950/70 dark:text-teal-300">
+          Tim Pendamping Keluarga (TPK)
+        </span>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl dark:text-white">
           Perbarui Data Pendampingan Keluarga
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -36,6 +37,6 @@ export default async function AdminPendampinganPage() {
       </div>
 
       <AdminPendampinganManager initialItems={items} />
-    </div>
+    </AdminShell>
   );
 }
