@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/admin-auth";
 import { listAdminPpid } from "@/lib/admin-data";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminPpidManager } from "@/components/admin/AdminPpidManager";
 
 export const dynamic = "force-dynamic";
@@ -21,20 +21,21 @@ export default async function AdminPpidPage() {
   const items = listAdminPpid();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
-
+    <AdminShell username={session.username}>
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        <span className="inline-flex rounded-full bg-sigap-blue px-3 py-0.5 text-xs font-bold text-[#1C5D99] dark:bg-sky-950/70 dark:text-sky-300">
+          Layanan Informasi Publik
+        </span>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl dark:text-white">
           Kelola Permohonan PPID
         </h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Cari tiket, periksa rincian permohonan, dan perbarui tahap status. Perubahan langsung
-          tampil di halaman pelacakan warga (/ppid/lacak).
+          tampil di halaman pelacakan warga (<code>/ppid/lacak</code>).
         </p>
       </div>
 
       <AdminPpidManager initialItems={items} />
-    </div>
+    </AdminShell>
   );
 }

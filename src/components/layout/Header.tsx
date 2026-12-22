@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { ExternalLink, Menu, ShieldCheck, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { GlobalSearch } from "./GlobalSearch";
 
@@ -28,15 +28,20 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+    <header className="sticky top-0 z-40 border-b border-slate-200/85 bg-white/95 shadow-[0_1px_12px_-6px_rgba(23,43,58,0.12)] backdrop-blur-md dark:border-slate-800/90 dark:bg-[#0B131B]/95">
+      {/* Garis aksen identitas portal pelayanan publik */}
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-gradient-to-r from-sigap-teal via-[#0B9B8C] to-sigap-navy dark:from-teal-500 dark:via-teal-400 dark:to-sky-700"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-3">
           {/* Logo & Nama */}
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-lg py-1 text-slate-900 dark:text-white"
+            className="flex min-w-0 items-center gap-2.5 rounded-xl py-1 text-sigap-navy transition hover:opacity-90 dark:text-white"
           >
-            <span className="flex h-10 shrink-0 items-center justify-center rounded-lg bg-white px-1.5 py-1 ring-1 ring-slate-200 dark:ring-slate-700">
+            <span className="flex h-10 shrink-0 items-center justify-center rounded-xl bg-white px-1.5 py-1 shadow-2xs ring-1 ring-slate-200/90 dark:ring-slate-700">
               <Image
                 src="/images/logopemkot.png"
                 alt="Logo Disdalduk KB Kota Semarang"
@@ -47,31 +52,49 @@ export function Header() {
               />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-base font-bold tracking-tight">SIGAP KB</span>
-              <span className="hidden text-xs text-slate-600 xl:block dark:text-slate-400">
+              <span className="block truncate text-base font-extrabold tracking-tight text-sigap-navy dark:text-white">
+                SIGAP KB
+              </span>
+              <span className="hidden text-[11px] font-medium text-slate-600 xl:block dark:text-slate-400">
                 Sistem Informasi Geografis &amp; Pelayanan KB
               </span>
             </span>
           </Link>
 
           {/* Navigasi Desktop */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
+              const isAdmin = item.href === "/admin";
+
+              if (isAdmin) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Buka Portal Admin SIGAP KB di tab baru"
+                    className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-sigap-teal/25 bg-sigap-mint/55 px-3 text-sm font-semibold text-sigap-teal transition-all duration-150 hover:border-sigap-teal hover:bg-sigap-teal hover:text-white dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white"
+                  >
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    {item.label}
+                    <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
+                  </Link>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium transition xl:px-3 ${
+                  className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-all duration-150 xl:px-3 ${
                     active
-                      ? "bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
-                      : "text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                      ? "bg-sigap-mint text-sigap-teal shadow-2xs dark:bg-teal-950/80 dark:text-teal-300"
+                      : "text-slate-700 hover:bg-slate-100/90 hover:text-sigap-navy dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
                   }`}
                 >
-                  {item.href === "/admin" && (
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  )}
                   {item.label}
                 </Link>
               );
@@ -92,7 +115,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-sigap-navy transition hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {menuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -116,21 +139,39 @@ export function Header() {
             <nav aria-label="Navigasi utama ponsel" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
                 const active = isActive(item.href);
+                const isAdmin = item.href === "/admin";
+
+                if (isAdmin) {
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenuOpen(false)}
+                      className="mt-1 flex h-11 items-center justify-between rounded-xl border border-sigap-teal/25 bg-sigap-mint/55 px-3.5 text-sm font-semibold text-sigap-teal transition hover:bg-sigap-teal hover:text-white dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                    >
+                      <span className="flex items-center gap-2">
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        Portal Admin
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium ${
+                    className={`flex h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold transition ${
                       active
-                        ? "bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+                        ? "bg-sigap-mint text-sigap-teal dark:bg-teal-950/80 dark:text-teal-300"
                         : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                     }`}
                   >
-                    {item.href === "/admin" && (
-                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    )}
                     {item.label}
                   </Link>
                 );

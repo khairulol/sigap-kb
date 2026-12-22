@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
 import { getAllFaskesData } from "@/lib/faskes";
 import type { LayananFaskesId } from "@/lib/faskes-utils";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FaskesExplorer } from "@/components/faskes/FaskesExplorer";
 
 export const dynamic = "force-dynamic";
@@ -42,43 +43,39 @@ export default async function FaskesPage({ searchParams }: FaskesPageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      {/* Header Halaman */}
-      <div className="max-w-3xl">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-          Peta Fasilitas Kesehatan (Faskes) KB
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
-          Temukan lokasi 104 fasilitas kesehatan KB di 16 kecamatan Kota Semarang. Saring
-          berdasarkan kecamatan, jenis faskes, kepemilikan, atau ketersediaan alat layanan
-          Vasektomi, Tubektomi, IUD, dan Implan.
-        </p>
-      </div>
+    <div className="overflow-x-clip">
+      <PageHeader
+        badge={`Sistem Informasi Geografis · ${data.items.length} Faskes KB`}
+        title="Peta Fasilitas Kesehatan (Faskes) KB"
+        description="Temukan lokasi fasilitas kesehatan KB di 16 kecamatan Kota Semarang. Saring berdasarkan kecamatan, jenis faskes, kepemilikan, atau ketersediaan alat layanan Vasektomi, Tubektomi, IUD, dan Implan."
+      />
 
-      {/* Peringatan Ketersediaan Alat (Gaya "Perlu Perhatian" kuning dengan ikon) */}
-      <div
-        role="note"
-        className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950 sm:text-sm dark:border-amber-700/80 dark:bg-amber-950/40 dark:text-amber-100"
-      >
-        <AlertTriangle
-          className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400"
-          aria-hidden="true"
-        />
-        <p>
-          <strong>Perlu Perhatian:</strong> Ketersediaan alat tidak menjamin layanan atau jadwal
-          tersedia. Hubungi faskes untuk memastikan sebelum datang.
-        </p>
-      </div>
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        {/* Peringatan Ketersediaan Alat */}
+        <div
+          role="note"
+          className="flex items-start gap-3 rounded-2xl border border-amber-300/90 bg-sigap-amber/85 px-4 py-3.5 text-xs leading-relaxed text-amber-950 sm:text-sm dark:border-amber-700/80 dark:bg-amber-950/40 dark:text-amber-100"
+        >
+          <AlertTriangle
+            className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400"
+            aria-hidden="true"
+          />
+          <p>
+            <strong>Perlu Perhatian:</strong> Ketersediaan alat tidak menjamin layanan atau jadwal
+            tersedia. Hubungi faskes terkait untuk memastikan jadwal pelayanan sebelum berkunjung.
+          </p>
+        </div>
 
-      {/* Explorer Peta + Filter + Daftar + Detail */}
-      <div className="mt-6">
-        <FaskesExplorer
-          items={data.items}
-          kecamatanList={data.kecamatanList}
-          jenisList={data.jenisList}
-          kepemilikanList={data.kepemilikanList}
-          initialFilters={initialFilters}
-        />
+        {/* Explorer Peta + Filter + Daftar + Detail */}
+        <div className="mt-6">
+          <FaskesExplorer
+            items={data.items}
+            kecamatanList={data.kecamatanList}
+            jenisList={data.jenisList}
+            kepemilikanList={data.kepemilikanList}
+            initialFilters={initialFilters}
+          />
+        </div>
       </div>
     </div>
   );

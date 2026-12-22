@@ -17,7 +17,7 @@ import {
   type FilterLayananKesenjangan,
   type UrutanKesenjangan,
 } from "@/lib/kesenjangan";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
 
@@ -77,13 +77,14 @@ export default async function AdminKesenjanganPage({
   const csvHref = `/api/admin/kesenjangan?urut=${urutAktif}&layanan=${layananAktif}&format=csv`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <AdminNav username={session.username} />
-
+    <AdminShell username={session.username}>
       {/* Header & Tombol Unduh CSV */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-2xl">
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          <span className="inline-flex rounded-full bg-sigap-amber px-3 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/70 dark:text-amber-300">
+            Pemetaan Kesenjangan Wilayah
+          </span>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl dark:text-white">
             Analisis Kesenjangan Layanan per Kecamatan
           </h1>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -93,11 +94,7 @@ export default async function AdminKesenjanganPage({
           </p>
         </div>
 
-        <a
-          href={csvHref}
-          download
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
-        >
+        <a href={csvHref} download className="sigap-btn-primary h-11 shrink-0 px-4 text-sm">
           <Download className="h-4 w-4" aria-hidden="true" />
           Unduh CSV
         </a>
@@ -307,6 +304,6 @@ export default async function AdminKesenjanganPage({
           </table>
         </div>
       </div>
-    </div>
+    </AdminShell>
   );
 }

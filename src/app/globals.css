@@ -2,6 +2,16 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-sigap-teal: #087F73;
+  --color-sigap-teal-dark: #06665C;
+  --color-sigap-mint: #DDF4EE;
+  --color-sigap-blue: #EAF1FA;
+  --color-sigap-amber: #FFF2D9;
+  --color-sigap-bg: #F5F7FA;
+  --color-sigap-navy: #172B3A;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -9,11 +19,33 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-sigap-bg text-sigap-navy antialiased transition-colors duration-200 dark:bg-[#0B131B] dark:text-slate-100;
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-teal-600 dark:outline-teal-400;
+    @apply outline-2 outline-offset-2 outline-sigap-teal dark:outline-teal-400;
+  }
+}
+
+@layer components {
+  .sigap-card {
+    @apply rounded-2xl border border-slate-200/85 bg-white shadow-[0_1px_2px_rgba(23,43,58,0.04),0_8px_24px_-14px_rgba(23,43,58,0.09)] dark:border-slate-800/90 dark:bg-[#111C26] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)];
+  }
+
+  .sigap-card-interactive {
+    @apply rounded-2xl border border-slate-200/85 bg-white shadow-[0_1px_2px_rgba(23,43,58,0.04),0_8px_24px_-14px_rgba(23,43,58,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sigap-teal/40 hover:shadow-[0_6px_16px_rgba(8,127,115,0.08),0_14px_28px_-14px_rgba(23,43,58,0.14)] motion-reduce:hover:translate-y-0 dark:border-slate-800/90 dark:bg-[#111C26] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.55)] dark:hover:border-teal-500/45;
+  }
+
+  .sigap-page-band {
+    @apply border-b border-slate-200/80 bg-gradient-to-b from-sigap-mint/45 via-white/85 to-sigap-bg dark:border-slate-800/90 dark:from-[#0C2526]/70 dark:via-[#0E1924] dark:to-[#0B131B];
+  }
+
+  .sigap-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sigap-teal font-semibold text-white shadow-[0_2px_8px_rgba(8,127,115,0.22)] transition-all duration-200 hover:bg-sigap-teal-dark hover:shadow-[0_4px_14px_rgba(8,127,115,0.3)] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-teal-600 dark:shadow-none dark:hover:bg-teal-500;
+  }
+
+  .sigap-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300/90 bg-white font-semibold text-sigap-navy shadow-2xs transition-all duration-200 hover:border-sigap-teal/40 hover:bg-sigap-mint/30 dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-100 dark:hover:border-teal-600/60 dark:hover:bg-slate-800;
   }
 }
 
@@ -40,7 +72,7 @@
 }
 
 .faskes-marker-icon:focus-visible {
-  outline: 3px solid #0d9488;
+  outline: 3px solid #087F73;
   outline-offset: 2px;
   border-radius: 6px;
 }

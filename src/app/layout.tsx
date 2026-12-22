@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 export const metadata: Metadata = {
   title: {
@@ -44,13 +43,7 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
 
-        <Header />
-
-        <main id="konten-utama" className="flex-1">
-          {children}
-        </main>
-
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
