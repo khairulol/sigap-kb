@@ -501,3 +501,42 @@ export function updateAdminPengumuman(
     };
   }
 }
+
+/**
+ * Hapus pengumuman secara permanen berdasarkan ID (hanya dipicu manual oleh admin).
+ */
+export function deleteAdminPengumuman(id: number): AdminPengumumanMutationResult {
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, status: 400, error: "ID pengumuman tidak valid." };
+  }
+
+  const db = getDb();
+
+  try {
+    db.exec("BEGIN IMMEDIATE");
+    const existing = db
+      .prepare("SELECT * FROM pengumuman WHERE id = ?")
+      .get(id) as unknown as PengumumanDbRow | undefined;
+
+    if (!existing) {
+      db.exec("ROLLBACK");
+      return { ok: false, status: 404, error: "Pengumuman tidak ditemukan." };
+    }
+
+    db.prepare("DELETE FROM pengumuman WHERE id = ?").run(id);
+    db.exec("COMMIT");
+
+    return { ok: true, data: mapRow(existing) };
+  } catch {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      // Abaikan jika transaksi sudah tertutup
+    }
+    return {
+      ok: false,
+      status: 500,
+      error: "Gagal menghapus pengumuman. Silakan coba beberapa saat lagi.",
+    };
+  }
+}

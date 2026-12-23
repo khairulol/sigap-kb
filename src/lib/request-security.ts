@@ -5,18 +5,24 @@ export type WriteRequestCheckResult =
   | { ok: false; status: number; error: string };
 
 /**
- * Validasi keamanan dasar untuk endpoint tulis (POST/PATCH):
- * 1. Hanya menerima Content-Type application/json.
+ * Validasi keamanan dasar untuk endpoint tulis (POST/PATCH/DELETE):
+ * 1. Untuk endpoint ber-body JSON (default), hanya menerima Content-Type application/json.
  * 2. Menolak permintaan lintas-asal (Origin berbeda dari Host).
  */
-export function validateAdminWriteRequest(request: NextRequest): WriteRequestCheckResult {
-  const contentType = request.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) {
-    return {
-      ok: false,
-      status: 415,
-      error: "Permintaan harus menggunakan Content-Type application/json.",
-    };
+export function validateAdminWriteRequest(
+  request: NextRequest,
+  options?: { requireJson?: boolean }
+): WriteRequestCheckResult {
+  const requireJson = options?.requireJson ?? true;
+  if (requireJson) {
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return {
+        ok: false,
+        status: 415,
+        error: "Permintaan harus menggunakan Content-Type application/json.",
+      };
+    }
   }
 
   const origin = request.headers.get("origin");

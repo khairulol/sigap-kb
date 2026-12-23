@@ -13,6 +13,9 @@ import {
 } from "../../src/lib/pengumuman-validation";
 import {
   createAdminPengumuman,
+  deleteAdminPengumuman,
+  getAdminPengumumanById,
+  getAdminPengumumanList,
   getPengumumanBeranda,
   getPublikPengumumanBySlug,
   getPublikPengumumanList,
@@ -234,6 +237,31 @@ describe("Aturan Tampil Publik, Pengurutan, dan Mutasi Admin Pengumuman", () => 
       assert.equal(published.ok, true);
       const foundAfterPublish = getPublikPengumumanBySlug(draf.data.slug, TODAY);
       assert.equal(foundAfterPublish?.status, "terbit");
+    }
+
+    // Pengumuman kedaluwarsa tetap tersimpan di database admin (tidak dihapus otomatis)
+    const adminListBeforeDelete = getAdminPengumumanList();
+    assert.equal(
+      adminListBeforeDelete.some((item) => item.judul === "Pengumuman Kedaluwarsa"),
+      true
+    );
+
+    // Hapus manual berdasarkan ID
+    assert.equal(deleteAdminPengumuman(0).ok, false);
+    if (terbaru.ok) {
+      const deleted = deleteAdminPengumuman(terbaru.data.id);
+      assert.equal(deleted.ok, true);
+      if (deleted.ok) {
+        assert.equal(deleted.data.id, terbaru.data.id);
+      }
+      assert.equal(getAdminPengumumanById(terbaru.data.id), null);
+      assert.equal(getPublikPengumumanBySlug(terbaru.data.slug, TODAY), null);
+
+      const deleteAgain = deleteAdminPengumuman(terbaru.data.id);
+      assert.equal(deleteAgain.ok, false);
+      if (!deleteAgain.ok) {
+        assert.equal(deleteAgain.status, 404);
+      }
     }
   });
 });

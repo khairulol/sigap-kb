@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   Calendar,
   ExternalLink,
+  Loader2,
   Pencil,
   Pin,
   Plus,
   Search,
+  Trash2,
 } from "lucide-react";
 import type { PengumumanItem } from "@/lib/pengumuman";
 import {
@@ -43,7 +46,52 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
   const [filterKategori, setFilterKategori] = useState<KategoriPengumuman | "semua">("semua");
   const [query, setQuery] = useState("");
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<PengumumanItem | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: "ok" | "error"; text: string } | null>(null);
+
+  const cancelDeleteButtonRef = useRef<HTMLButtonElement | null>(null);
+  const triggerDeleteButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const isMutating = busyId !== null || deletingId !== null;
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    cancelDeleteButtonRef.current?.focus();
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && deletingId === null) {
+        e.preventDefault();
+        setDeleteTarget(null);
+        setDeleteError(null);
+        setTimeout(() => {
+          triggerDeleteButtonRef.current?.focus();
+        }, 0);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [deleteTarget, deletingId]);
+
+  function openDeleteDialog(item: PengumumanItem, triggerBtn: HTMLButtonElement) {
+    if (isMutating) return;
+    triggerDeleteButtonRef.current = triggerBtn;
+    setDeleteError(null);
+    setDeleteTarget(item);
+  }
+
+  function closeDeleteDialog(restoreFocus = true) {
+    if (deletingId !== null) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
+    if (restoreFocus) {
+      setTimeout(() => {
+        triggerDeleteButtonRef.current?.focus();
+      }, 0);
+    }
+  }
 
   const filtered = items.filter((item) => {
     if (filterStatus !== "semua" && item.status !== filterStatus) return false;
@@ -60,7 +108,7 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
   });
 
   async function handleStatusChange(item: PengumumanItem, nextStatus: StatusPengumuman) {
-    if (item.status === nextStatus || busyId !== null) return;
+    if (item.status === nextStatus || isMutating) return;
     setBusyId(item.id);
     setFeedback(null);
 
@@ -99,6 +147,42 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
     }
   }
 
+  async function handleConfirmDelete() {
+    if (!deleteTarget || isMutating) return;
+    const target = deleteTarget;
+    setDeletingId(target.id);
+    setDeleteError(null);
+    setFeedback(null);
+
+    try {
+      const res = await fetch(`/api/admin/pengumuman/${target.id}`, {
+        method: "DELETE",
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        item?: PengumumanItem;
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setDeleteError(json.error || "Gagal menghapus pengumuman.");
+        return;
+      }
+
+      setItems((prev) => prev.filter((row) => row.id !== target.id));
+      setDeleteTarget(null);
+      setDeleteError(null);
+      setFeedback({
+        type: "ok",
+        text: `Pengumuman "${target.judul}" berhasil dihapus secara permanen.`,
+      });
+      router.refresh();
+    } catch {
+      setDeleteError("Terjadi gangguan jaringan saat menghapus pengumuman.");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return (
     <div className="space-y-5">
       {/* Header + Tombol Tambah */}
@@ -108,7 +192,7 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
             Kelola Pengumuman &amp; Agenda
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Tambah, ubah, terbitkan, atau arsipkan pengumuman. Data tidak dihapus permanen.
+            Tambah, ubah, terbitkan, arsipkan, atau hapus pengumuman.
           </p>
         </div>
 
@@ -289,7 +373,7 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
                         <button
                           key={s.id}
                           type="button"
-                          disabled={active || busyId === item.id}
+                          disabled={active || isMutating}
                           onClick={() => handleStatusChange(item, s.id)}
                           className={`h-9 px-2.5 text-xs font-semibold transition ${
                             active
@@ -302,11 +386,102 @@ export function AdminPengumumanManager({ initialItems }: AdminPengumumanManagerP
                       );
                     })}
                   </div>
+
+                  <button
+                    type="button"
+                    disabled={isMutating}
+                    onClick={(e) => openDeleteDialog(item, e.currentTarget)}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 text-xs font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-100 disabled:opacity-50 dark:border-red-900/80 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-900/50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Hapus
+                  </button>
                 </div>
               </div>
             </li>
           ))}
         </ul>
+      )}
+
+      {/* Modal Konfirmasi Hapus Permanen */}
+      {deleteTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeDeleteDialog();
+          }}
+        >
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="dialog-hapus-pengumuman-judul"
+            aria-describedby="dialog-hapus-pengumuman-desc"
+            className="w-full max-w-md rounded-2xl border border-red-200 bg-white p-6 shadow-xl dark:border-red-900/80 dark:bg-slate-900"
+          >
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300">
+                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h2
+                  id="dialog-hapus-pengumuman-judul"
+                  className="text-base font-extrabold text-slate-900 dark:text-white"
+                >
+                  Hapus Pengumuman?
+                </h2>
+                <p
+                  id="dialog-hapus-pengumuman-desc"
+                  className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
+                >
+                  Hapus pengumuman{" "}
+                  <strong className="font-semibold text-slate-900 dark:text-white">
+                    &apos;{deleteTarget.judul}&apos;
+                  </strong>{" "}
+                  secara permanen? Tindakan ini tidak dapat dibatalkan.
+                </p>
+              </div>
+            </div>
+
+            {deleteError && (
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900 dark:border-red-800 dark:bg-red-950/60 dark:text-red-200"
+              >
+                {deleteError}
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap justify-end gap-2.5">
+              <button
+                ref={cancelDeleteButtonRef}
+                type="button"
+                disabled={deletingId !== null}
+                onClick={() => closeDeleteDialog()}
+                className="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={deletingId !== null}
+                onClick={handleConfirmDelete}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 disabled:opacity-60 dark:bg-red-600 dark:hover:bg-red-500"
+              >
+                {deletingId === deleteTarget.id ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Menghapus...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    Ya, Hapus
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
