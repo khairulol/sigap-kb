@@ -61,7 +61,6 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
   return (
     <div className="overflow-x-clip">
       <PageHeader
-        badge={`Pemantauan TPK · Periode ${data.ringkasan.periode}`}
         title="Dasbor Pendampingan Keluarga (TPK)"
         description="Pantau capaian pendampingan keluarga oleh Tim Pendamping Keluarga di 16 kecamatan Kota Semarang. Kecamatan dengan capaian di bawah 70% ditandai khusus agar mudah dikenali dan ditindaklanjuti."
         actions={

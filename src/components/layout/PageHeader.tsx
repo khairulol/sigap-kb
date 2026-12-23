@@ -36,7 +36,9 @@ export function PageHeader({
               </span>
             )}
 
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl lg:text-[2.125rem] lg:leading-tight dark:text-white">
+            <h1
+              className={`${badge ? "mt-3 " : ""}text-2xl font-extrabold tracking-tight text-sigap-navy sm:text-3xl lg:text-[2.125rem] lg:leading-tight dark:text-white`}
+            >
               {title}
             </h1>
 

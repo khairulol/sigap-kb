@@ -15,7 +15,6 @@ export default function PpidPage() {
     <div className="overflow-x-clip">
       <PageHeader
         maxWidth="4xl"
-        badge="Keterbukaan Informasi · PPID Daring"
         title="Permohonan Informasi Publik (PPID)"
         description="Isi formulir bertahap berikut untuk mengajukan permintaan data atau informasi layanan. Setelah terkirim, Anda langsung menerima nomor tiket untuk memantau perkembangan permohonan."
         actions={

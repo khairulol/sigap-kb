@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, MapPin } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 const MAPS_EMBED_URL =
   "https://www.google.com/maps?q=-7.0528966,110.4255167&output=embed";
 const MAPS_LINK_URL =
   "https://www.google.com/maps/search/?api=1&query=-7.0528966,110.4255167";
+
+const OFFICE_EMAIL = "disdaldukkb@gmail.com";
 
 export function Footer() {
   return (
@@ -16,7 +18,7 @@ export function Footer() {
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Kolom 1: Logo & Nama */}
+          {/* Kolom 1: Logo, Deskripsi & Kontak Layanan */}
           <div className="min-w-0 lg:col-span-4">
             <div className="flex items-center gap-3">
               <span className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-2xs ring-1 ring-slate-200 dark:ring-slate-700">
@@ -37,14 +39,58 @@ export function Footer() {
                 </p>
               </div>
             </div>
+
             <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Portal layanan digital Disdalduk KB Kota Semarang untuk memudahkan warga mengakses
               peta faskes KB, capaian pendampingan keluarga, permohonan PPID, dan panduan layanan
               KB secara transparan.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sigap-mint/70 px-3 py-1.5 text-xs font-semibold text-sigap-teal dark:bg-teal-950/60 dark:text-teal-300">
-              Pemerintah Kota Semarang · Layanan Publik Terpadu
-            </div>
+
+            {/* Kontak & Jam Kerja Resmi */}
+            <ul className="mt-4 space-y-2 border-t border-slate-200/80 pt-4 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <li className="flex items-center gap-2">
+                <Phone
+                  className="h-3.5 w-3.5 shrink-0 text-sigap-teal dark:text-teal-400"
+                  aria-hidden="true"
+                />
+                <span className="font-medium">
+                  <a
+                    href="tel:+6224747416"
+                    className="transition hover:text-sigap-teal dark:hover:text-teal-300"
+                  >
+                    (024) 747416
+                  </a>
+                  {" / "}
+                  <a
+                    href="tel:+62247472221"
+                    className="transition hover:text-sigap-teal dark:hover:text-teal-300"
+                  >
+                    (024) 7472221
+                  </a>
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail
+                  className="h-3.5 w-3.5 shrink-0 text-sigap-teal dark:text-teal-400"
+                  aria-hidden="true"
+                />
+                <a
+                  href={`mailto:${OFFICE_EMAIL}`}
+                  className="truncate font-medium transition hover:text-sigap-teal dark:hover:text-teal-300"
+                >
+                  {OFFICE_EMAIL}
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sigap-teal dark:text-teal-400"
+                  aria-hidden="true"
+                />
+                <span>
+                  Senin–Kamis 08.00–16.00 WIB · Jumat 07.30–14.00 WIB
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* Kolom 2: Tautan Navigasi */}
@@ -82,7 +128,15 @@ export function Footer() {
                   href="/layanan-kb"
                   className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
                 >
-                  FAQ Layanan KB &amp; Cek Syarat MOP/MOW
+                  FAQ Layanan KB
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/layanan-kb/cek-syarat"
+                  className="text-slate-600 transition hover:text-sigap-teal dark:text-slate-400 dark:hover:text-teal-300"
+                >
+                  Cek Syarat MOP/MOW
                 </Link>
               </li>
               <li>
@@ -118,17 +172,17 @@ export function Footer() {
                 <strong className="block font-semibold text-sigap-navy dark:text-white">
                   Disdalduk KB Kota Semarang
                 </strong>
-                Jl. Prof. Soedarto, SH No. 116, Banyumanik, Semarang
+                Jl. Prof. Soedarto No. 116, Banyumanik, Semarang
               </span>
             </address>
 
-            <div className="mt-3.5 h-[220px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="mt-3.5 h-[180px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <iframe
                 src={MAPS_EMBED_URL}
                 title="Lokasi kantor Disdalduk KB Kota Semarang di Google Maps"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block h-[220px] w-full border-0"
+                className="block h-[180px] w-full border-0"
               />
             </div>
 

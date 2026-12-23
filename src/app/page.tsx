@@ -35,59 +35,26 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* Hero Section: 2 Kolom (Tagline & Deskripsi di Kiri, Carousel Foto Otomatis di Kanan) */}
-      <section className="relative border-b border-slate-200/85 bg-gradient-to-br from-sigap-mint/65 via-white to-sigap-blue/50 py-10 sm:py-14 lg:py-16 dark:border-slate-800/90 dark:from-[#0C2627] dark:via-[#0E1924] dark:to-[#0B131B]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Kolom Kiri: Tagline & Deskripsi SIGAP KB */}
-            <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sigap-teal/20 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-sigap-teal shadow-2xs dark:border-teal-800/80 dark:bg-teal-950/70 dark:text-teal-300">
-                <span
-                  className="h-2 w-2 rounded-full bg-sigap-teal dark:bg-teal-400"
-                  aria-hidden="true"
-                />
-                Portal Layanan Publik · Disdalduk KB Kota Semarang
-              </div>
+      {/* Hero Section: Full-Background Banner dengan Efek Pudar & Kabur ke Kiri */}
+      <HeroCarousel slides={heroSlides} autoPlayIntervalMs={4500}>
+        <h1 className="text-3xl font-extrabold tracking-tight text-sigap-navy sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] dark:text-white">
+          Layanan Keluarga &amp; KB Kota Semarang dalam Satu Pintu
+        </h1>
 
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-sigap-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.14] dark:text-white">
-                Layanan Keluarga &amp; KB Kota Semarang dalam Satu Pintu
-              </h1>
+        <p className="mt-4 max-w-md text-base leading-relaxed text-slate-700 sm:text-[1.0625rem] dark:text-slate-200">
+          <strong className="font-semibold text-sigap-navy dark:text-white">SIGAP KB</strong>{" "}
+          memudahkan warga memantau pendampingan keluarga di 16 kecamatan, mencari lokasi faskes
+          KB, mengecek panduan serta syarat MOP/MOW, dan mengakses layanan informasi publik
+          (PPID).
+        </p>
+      </HeroCarousel>
 
-              <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-[1.0625rem] dark:text-slate-300">
-                <strong className="font-semibold text-sigap-navy dark:text-white">SIGAP KB</strong>{" "}
-                (Sistem Informasi Geografis dan Pelayanan KB) memudahkan warga memantau capaian
-                pendampingan keluarga di 16 kecamatan, menemukan lokasi layanan di peta faskes KB,
-                mengajukan dan melacak permohonan informasi publik (PPID), serta mencari panduan
-                layanan KB dan syarat MOP/MOW dengan bahasa yang sederhana.
-              </p>
-
-              {/* Sorotan Ringkas Portal */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-sigap-navy/80 dark:text-slate-300">
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-sigap-mint/75 px-3 py-1.5 text-sigap-teal dark:bg-teal-950/60 dark:text-teal-300">
-                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                  16 Kecamatan Terpantau
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-sigap-blue px-3 py-1.5 text-sigap-navy dark:bg-sky-950/50 dark:text-sky-200">
-                  <MapPin className="h-3.5 w-3.5 text-sigap-teal dark:text-teal-400" aria-hidden="true" />
-                  104 Faskes KB Semarang
-                </span>
-              </div>
-            </div>
-
-            {/* Kolom Kanan: Galeri Foto Kegiatan Otomatis */}
-            <div className="min-w-0 lg:col-span-6">
-              <HeroCarousel slides={heroSlides} autoPlayIntervalMs={4500} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Ringkasan Cepat Data Pendampingan dari SQLite */}
+      {/* Ringkasan Cepat Data Pendampingan */}
       <section aria-labelledby="ringkasan-heading" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold tracking-wider text-sigap-teal uppercase dark:text-teal-400">
-              Data Terpadu SQLite · {ringkasan.periode}
+              Capaian Pendampingan · {ringkasan.periode}
             </span>
             <h2
               id="ringkasan-heading"
@@ -432,7 +399,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Pengumuman dan Agenda Terbaru dari SQLite */}
+        {/* Pengumuman dan Agenda Terbaru */}
         <div className="mt-8">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-base font-bold text-sigap-navy dark:text-white">

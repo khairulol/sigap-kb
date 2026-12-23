@@ -39,7 +39,7 @@ export function Header() {
           {/* Logo & Nama */}
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-xl py-1 text-sigap-navy transition hover:opacity-90 dark:text-white"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-xl py-1 text-sigap-navy transition hover:opacity-90 dark:text-white"
           >
             <span className="flex h-10 shrink-0 items-center justify-center rounded-xl bg-white px-1.5 py-1 shadow-2xs ring-1 ring-slate-200/90 dark:ring-slate-700">
               <Image
@@ -55,8 +55,8 @@ export function Header() {
               <span className="block truncate text-base font-extrabold tracking-tight text-sigap-navy dark:text-white">
                 SIGAP KB
               </span>
-              <span className="hidden text-[11px] font-medium text-slate-600 xl:block dark:text-slate-400">
-                Sistem Informasi Geografis &amp; Pelayanan KB
+              <span className="hidden whitespace-nowrap text-[11px] font-medium text-slate-600 xl:block dark:text-slate-400">
+                Disdalduk KB Semarang
               </span>
             </span>
           </Link>
@@ -75,11 +75,17 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Buka Portal Admin SIGAP KB di tab baru"
-                    className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-sigap-teal/25 bg-sigap-mint/55 px-3 text-sm font-semibold text-sigap-teal transition-all duration-150 hover:border-sigap-teal hover:bg-sigap-teal hover:text-white dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white"
+                    className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300/90 bg-white px-3 text-sm font-semibold text-slate-700 transition-all duration-150 hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800 dark:hover:text-white"
                   >
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <ShieldCheck
+                      className="h-4 w-4 text-slate-500 dark:text-slate-400"
+                      aria-hidden="true"
+                    />
                     {item.label}
-                    <ExternalLink className="h-3 w-3 opacity-80" aria-hidden="true" />
+                    <ExternalLink
+                      className="h-3 w-3 text-slate-400 dark:text-slate-500"
+                      aria-hidden="true"
+                    />
                   </Link>
                 );
               }
@@ -149,13 +155,19 @@ export function Header() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="mt-1 flex h-11 items-center justify-between rounded-xl border border-sigap-teal/25 bg-sigap-mint/55 px-3.5 text-sm font-semibold text-sigap-teal transition hover:bg-sigap-teal hover:text-white dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                      className="mt-1 flex h-11 items-center justify-between rounded-xl border border-slate-300/90 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800"
                     >
                       <span className="flex items-center gap-2">
-                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        <ShieldCheck
+                          className="h-4 w-4 text-slate-500 dark:text-slate-400"
+                          aria-hidden="true"
+                        />
                         Portal Admin
                       </span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ExternalLink
+                        className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500"
+                        aria-hidden="true"
+                      />
                     </Link>
                   );
                 }

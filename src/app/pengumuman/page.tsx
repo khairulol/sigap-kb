@@ -95,7 +95,6 @@ export default async function PengumumanPage({ searchParams }: PengumumanPagePro
   return (
     <div className="overflow-x-clip">
       <PageHeader
-        badge="Informasi Resmi · Disdalduk KB Kota Semarang"
         title="Pengumuman &amp; Agenda"
         description="Ikuti pengumuman resmi, jadwal kegiatan pelayanan lapangan mendatang, serta pembaruan informasi layanan KB bagi warga Kota Semarang."
       />

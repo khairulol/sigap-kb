@@ -81,7 +81,6 @@ export default function LayananKbPage() {
   return (
     <div className="overflow-x-clip">
       <PageHeader
-        badge="Panduan Warga · Layanan Keluarga Berencana"
         title="Layanan KB &amp; FAQ Kota Semarang"
         description="Informasi lengkap mengenai jenis layanan KB, alur prosedur pelayanan gratis, syarat pendaftaran, KB bergerak (Panah Asmara), hingga persyaratan vasektomi (MOP) dan tubektomi (MOW)."
         actions={

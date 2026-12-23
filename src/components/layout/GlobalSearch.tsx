@@ -132,20 +132,20 @@ export function GlobalSearch({ variant, onNavigate }: GlobalSearchProps) {
             onKeyDown={handleKeyDown}
             placeholder={
               variant === "desktop"
-                ? "Cari layanan, FAQ, kecamatan..."
+                ? "Cari layanan, FAQ..."
                 : "Cari layanan, FAQ KB, kecamatan..."
             }
             className={
               variant === "desktop"
-                ? "h-10 w-44 rounded-lg border border-slate-300 bg-slate-50 pl-3 pr-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white xl:w-56 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
-                : "h-11 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
+                ? "h-10 w-48 rounded-xl border border-slate-300 bg-slate-50 pl-3 pr-9 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white xl:w-56 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
+                : "h-11 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
             }
           />
           {variant === "desktop" && (
             <button
               type="submit"
               aria-label="Jalankan pencarian"
-              className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -155,7 +155,7 @@ export function GlobalSearch({ variant, onNavigate }: GlobalSearchProps) {
         {variant === "mobile" && (
           <button
             type="submit"
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
           >
             Cari
           </button>
@@ -174,7 +174,7 @@ export function GlobalSearch({ variant, onNavigate }: GlobalSearchProps) {
         >
           {suggestions.length === 0 ? (
             <p className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">
-              Tidak ada pintasan langsung untuk &ldquo;{sanitized}&rdquo;. Tekan Enter untuk
+              Tidak ada pintasan langsung untuk “{sanitized}”. Tekan Enter untuk
               mencari di seluruh FAQ dan data kecamatan.
             </p>
           ) : (
@@ -230,7 +230,7 @@ export function GlobalSearch({ variant, onNavigate }: GlobalSearchProps) {
                   : "text-teal-700 hover:bg-slate-50 dark:text-teal-400 dark:hover:bg-slate-800/70"
               }`}
             >
-              <span>Lihat semua hasil untuk &ldquo;{sanitized}&rdquo;</span>
+              <span>Lihat semua hasil untuk “{sanitized}”</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
           )}

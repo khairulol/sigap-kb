@@ -45,7 +45,6 @@ export default async function FaskesPage({ searchParams }: FaskesPageProps) {
   return (
     <div className="overflow-x-clip">
       <PageHeader
-        badge={`Sistem Informasi Geografis · ${data.items.length} Faskes KB`}
         title="Peta Fasilitas Kesehatan (Faskes) KB"
         description="Temukan lokasi fasilitas kesehatan KB di 16 kecamatan Kota Semarang. Saring berdasarkan kecamatan, jenis faskes, kepemilikan, atau ketersediaan alat layanan Vasektomi, Tubektomi, IUD, dan Implan."
       />
