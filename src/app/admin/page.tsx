@@ -349,7 +349,7 @@ export default async function AdminDashboardPage() {
             className="space-y-4 lg:col-span-5"
           >
             {/* Panel 1: Kecamatan Capaian < 70% */}
-            <div className="rounded-2xl border border-amber-300/90 bg-gradient-to-br from-sigap-amber/80 via-white to-white p-5 shadow-xs dark:border-amber-800/80 dark:from-amber-950/35 dark:via-[#111C26] dark:to-[#111C26]">
+            <div className="rounded-2xl border border-amber-300/90 bg-gradient-to-br from-sigap-amber/80 via-white to-white p-5 shadow-xs dark:border-amber-800/80 dark:from-amber-950/35 dark:via-[#111A2C] dark:to-[#111A2C]">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-200/85 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">

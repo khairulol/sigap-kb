@@ -105,7 +105,7 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
                   className={`flex min-h-12 items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                     aktif
                       ? itemTheme.activeCardClass
-                      : "border-slate-200/90 bg-white text-sigap-navy shadow-2xs hover:-translate-y-0.5 hover:border-sigap-teal/40 hover:bg-sigap-mint/25 motion-reduce:hover:translate-y-0 dark:border-slate-800 dark:bg-[#111C26] dark:text-slate-200 dark:hover:border-teal-600/60 dark:hover:bg-slate-800"
+                      : "border-slate-200/90 bg-white text-sigap-navy shadow-2xs hover:-translate-y-0.5 hover:border-sigap-teal/40 hover:bg-sigap-mint/25 motion-reduce:hover:translate-y-0 dark:border-slate-800 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:border-teal-600/60 dark:hover:bg-slate-800"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -222,7 +222,7 @@ export default async function PendampinganPage({ searchParams }: PendampinganPag
                     className={`inline-flex min-h-9 items-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       aktif
                         ? "border-sigap-teal bg-sigap-mint text-sigap-teal dark:border-teal-500 dark:bg-teal-950/80 dark:text-teal-200"
-                        : "border-slate-300/90 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-300 dark:hover:bg-slate-800"
+                        : "border-slate-300/90 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-[#111A2C] dark:text-slate-300 dark:hover:bg-slate-800"
                     }`}
                   >
                     {opsi.label}

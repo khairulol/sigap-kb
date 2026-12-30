@@ -34,7 +34,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
   const nextPath = typeof params.next === "string" ? params.next : "/admin";
 
   return (
-    <div className="flex min-h-screen flex-col bg-sigap-bg lg:flex-row dark:bg-[#0B131B]">
+    <div className="flex min-h-screen flex-col bg-sigap-bg lg:flex-row dark:bg-[#0B1220]">
       {/* Kolom Kiri: Panel Identitas Portal Administrator Instansi Pemerintah */}
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-sigap-navy via-[#143745] to-sigap-teal p-10 text-white lg:flex lg:w-[46%] xl:w-[44%] xl:p-12">
         {/* Aksen geometris halus */}
@@ -134,7 +134,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-sigap-navy shadow-2xs transition hover:border-sigap-teal/40 hover:bg-sigap-mint/35 dark:border-slate-800 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-sigap-navy shadow-2xs transition hover:border-sigap-teal/40 hover:bg-sigap-mint/35 dark:border-slate-800 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-sigap-teal dark:text-teal-400" aria-hidden="true" />
             Kembali ke Portal Publik

@@ -37,12 +37,12 @@ export default function HomePage() {
     <div className="overflow-x-clip">
       {/* Hero Section: Full-Background Banner dengan Efek Pudar & Kabur ke Kiri */}
       <HeroCarousel slides={heroSlides} autoPlayIntervalMs={4500}>
-        <h1 className="text-3xl font-extrabold tracking-tight text-sigap-navy sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] dark:text-white">
+        <h1 className="text-balance text-3xl font-extrabold tracking-[-0.025em] text-slate-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] sm:text-4xl lg:text-[2.625rem] lg:leading-[1.12] dark:text-white dark:drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]">
           Layanan Keluarga &amp; KB Kota Semarang dalam Satu Pintu
         </h1>
 
-        <p className="mt-4 max-w-md text-base leading-relaxed text-slate-700 sm:text-[1.0625rem] dark:text-slate-200">
-          <strong className="font-semibold text-sigap-navy dark:text-white">SIGAP KB</strong>{" "}
+        <p className="mt-4 max-w-lg text-base font-medium leading-relaxed text-slate-800 sm:text-[1.0625rem] dark:text-slate-100">
+          <strong className="font-bold text-slate-950 dark:text-white">SIGAP KB</strong>{" "}
           memudahkan warga memantau pendampingan keluarga di 16 kecamatan, mencari lokasi faskes
           KB, mengecek panduan serta syarat MOP/MOW, dan mengakses layanan informasi publik
           (PPID).
@@ -199,7 +199,7 @@ export default function HomePage() {
       {/* Layanan Utama SIGAP KB */}
       <section
         aria-labelledby="layanan-heading"
-        className="border-y border-slate-200/80 bg-white py-12 dark:border-slate-800/90 dark:bg-[#0E1822]"
+        className="border-y border-slate-200/80 bg-white py-12 dark:border-slate-800/90 dark:bg-[#0E1626]"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
@@ -348,10 +348,6 @@ export default function HomePage() {
             >
               Kegiatan Pelayanan &amp; Informasi Terbaru
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Gambaran kegiatan pelayanan KB, pendampingan keluarga, serta agenda terkini bagi warga
-              Kota Semarang.
-            </p>
           </div>
           <Link
             href="/pengumuman"
@@ -379,9 +375,6 @@ export default function HomePage() {
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                   />
                 )}
-                <span className="absolute top-3 left-3 rounded-full bg-sigap-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
-                  {slide.badge}
-                </span>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-base font-bold leading-snug text-sigap-navy dark:text-white">
@@ -389,10 +382,6 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {slide.caption}
-                </p>
-                <p className="mt-auto flex items-center gap-1.5 pt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-                  <MapPin className="h-3.5 w-3.5 text-sigap-teal dark:text-teal-400" aria-hidden="true" />
-                  {slide.location}
                 </p>
               </div>
             </article>
@@ -421,7 +410,7 @@ export default function HomePage() {
                   key={item.id}
                   className={`sigap-card-interactive flex flex-col justify-between p-5 ${
                     item.disematkan
-                      ? "border-sigap-teal/35 bg-gradient-to-b from-sigap-mint/30 to-white dark:border-teal-800/80 dark:from-teal-950/30 dark:to-[#111C26]"
+                      ? "border-sigap-teal/35 bg-gradient-to-b from-sigap-mint/30 to-white dark:border-teal-800/80 dark:from-teal-950/30 dark:to-[#111A2C]"
                       : ""
                   }`}
                 >

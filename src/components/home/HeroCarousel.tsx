@@ -12,11 +12,11 @@ interface HeroCarouselProps {
 
 const PLACEHOLDER_BACKGROUNDS: Record<HeroSlideIcon, string> = {
   stethoscope:
-    "from-sigap-mint via-white to-sigap-blue dark:from-teal-950/90 dark:via-[#111C26] dark:to-[#0B131B]",
+    "from-sigap-mint via-white to-sigap-blue dark:from-teal-950/90 dark:via-[#111A2C] dark:to-[#0B1220]",
   users:
-    "from-sigap-blue via-sigap-mint/70 to-white dark:from-[#102033] dark:via-[#111C26] dark:to-[#0B131B]",
+    "from-sigap-blue via-sigap-mint/70 to-white dark:from-[#102033] dark:via-[#111A2C] dark:to-[#0B1220]",
   "heart-handshake":
-    "from-sigap-mint/85 via-sigap-blue/70 to-white dark:from-[#0E2426] dark:via-[#111C26] dark:to-[#0B131B]",
+    "from-sigap-mint/85 via-sigap-blue/70 to-white dark:from-[#0E2426] dark:via-[#111A2C] dark:to-[#0B1220]",
 };
 
 export function HeroCarousel({
@@ -56,7 +56,7 @@ export function HeroCarousel({
   return (
     <section
       aria-label="Banner utama layanan SIGAP KB Kota Semarang"
-      className="relative flex min-h-[450px] items-center overflow-hidden border-b border-slate-200/85 bg-[#F2FAF8] py-12 sm:py-16 lg:min-h-[520px] lg:py-20 dark:border-slate-800/90 dark:bg-[#0B131B]"
+      className="relative flex min-h-[450px] items-center overflow-hidden border-b border-slate-200/85 bg-[#F2FAF8] py-12 sm:py-16 lg:min-h-[520px] lg:py-20 dark:border-slate-800/90 dark:bg-[#0B1220]"
     >
       {/* 1. Lapisan Foto Full-Background (Ganti Otomatis) */}
       <div className="absolute inset-0 overflow-hidden">
@@ -111,13 +111,13 @@ export function HeroCarousel({
         {/* 3. Lapisan Gradasi Menerawang (Kiri pekat agar teks jelas, Kanan transparan) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#F2FAF8]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F2FAF8]/95 lg:from-15% lg:via-[#F2FAF8]/78 lg:via-46% lg:to-transparent lg:to-72% dark:bg-[#0B131B]/85 dark:lg:bg-transparent dark:lg:from-[#0B131B]/95 dark:lg:from-15% dark:lg:via-[#0E1924]/82 dark:lg:via-46% dark:lg:to-transparent dark:lg:to-72%"
+          className="pointer-events-none absolute inset-0 bg-[#F2FAF8]/88 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#F2FAF8]/96 lg:from-15% lg:via-[#F2FAF8]/85 lg:via-46% lg:to-transparent lg:to-72% dark:bg-[#0B1220]/88 dark:lg:bg-transparent dark:lg:from-[#0B1220]/96 dark:lg:from-15% dark:lg:via-[#0D1626]/86 dark:lg:via-46% dark:lg:to-transparent dark:lg:to-72%"
         />
       </div>
 
       {/* 4. Konten Tagline & Deskripsi (Di Atas Lapisan Gambar) */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="max-w-lg">{children}</div>
+        <div className="max-w-xl">{children}</div>
       </div>
     </section>
   );
