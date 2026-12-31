@@ -53,7 +53,7 @@ const PPID_SEGMENTS = [
     key: "dikirim" as const,
     label: "Dikirim",
     desc: "Selesai ditindaklanjuti",
-    stroke: "#087F73",
+    stroke: "#0F766E",
     dotClass: "bg-sigap-teal dark:bg-teal-400",
     barClass: "bg-sigap-teal dark:bg-teal-400",
   },
@@ -279,7 +279,7 @@ export function AdminDashboardCharts({
                       <div
                         className={`w-full max-w-[30px] rounded-t-lg transition-all duration-200 ${
                           isSelected
-                            ? "ring-2 ring-sigap-navy/35 ring-offset-1 dark:ring-white/40 dark:ring-offset-[#111C26]"
+                            ? "ring-2 ring-sigap-navy/35 ring-offset-1 dark:ring-white/40 dark:ring-offset-[#111A2C]"
                             : "opacity-90 group-hover:opacity-100"
                         } ${
                           item.diBawahTarget

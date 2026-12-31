@@ -265,7 +265,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
         <Link
           href="/"
           title={isCollapsedView ? "Lihat Portal Publik" : undefined}
-          className={`flex h-10 w-full items-center rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-sigap-navy transition hover:border-sigap-teal/40 hover:bg-sigap-mint/30 hover:text-sigap-teal dark:border-slate-800 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800 ${
+          className={`flex h-10 w-full items-center rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-sigap-navy transition hover:border-sigap-teal/40 hover:bg-sigap-mint/30 hover:text-sigap-teal dark:border-slate-800 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:bg-slate-800 ${
             isCollapsedView ? "justify-center px-0" : "gap-2.5 px-3"
           }`}
         >
@@ -279,7 +279,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
           onClick={handleToggleTheme}
           title={darkMode ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"}
           aria-label={darkMode ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"}
-          className={`flex h-10 w-full items-center rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 transition hover:border-sigap-teal/40 hover:bg-sigap-mint/30 hover:text-sigap-navy dark:border-slate-800 dark:bg-[#111C26] dark:text-slate-300 dark:hover:bg-slate-800 ${
+          className={`flex h-10 w-full items-center rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 transition hover:border-sigap-teal/40 hover:bg-sigap-mint/30 hover:text-sigap-navy dark:border-slate-800 dark:bg-[#111A2C] dark:text-slate-300 dark:hover:bg-slate-800 ${
             isCollapsedView ? "justify-center px-0" : "gap-2.5 px-3"
           }`}
         >
@@ -316,9 +316,9 @@ export function AdminShell({ username, children }: AdminShellProps) {
   );
 
   return (
-    <div className="min-h-screen bg-sigap-bg dark:bg-[#0B131B]">
+    <div className="min-h-screen bg-sigap-bg dark:bg-[#0B1220]">
       {/* Bar Navigasi Admin Mobile & Tablet (< lg) */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0E1822]/95">
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md lg:hidden dark:border-slate-800 dark:bg-[#0E1626]/95">
         <div
           aria-hidden="true"
           className="h-1 w-full bg-gradient-to-r from-sigap-teal via-[#0B9B8C] to-sigap-navy"
@@ -363,7 +363,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0E1822]">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-[#0E1626]">
             {renderSidebarContent(false, true)}
           </aside>
         </div>
@@ -373,7 +373,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
       <div className="flex min-h-screen w-full items-start">
         <aside
           aria-label="Sidebar administrator"
-          className={`sticky top-0 hidden h-screen shrink-0 border-r border-slate-200/90 bg-white transition-[width] duration-200 lg:block dark:border-slate-800 dark:bg-[#0E1822] ${
+          className={`sticky top-0 hidden h-screen shrink-0 border-r border-slate-200/90 bg-white transition-[width] duration-200 lg:block dark:border-slate-800 dark:bg-[#0E1626] ${
             collapsed ? "w-[76px]" : "w-64"
           }`}
         >
@@ -382,7 +382,7 @@ export function AdminShell({ username, children }: AdminShellProps) {
 
         <div className="flex min-h-screen min-w-0 flex-1 flex-col">
           {/* Topbar Workspace Desktop */}
-          <header className="sticky top-0 z-20 hidden h-16 items-center justify-between gap-4 border-b border-slate-200/85 bg-white/90 px-6 backdrop-blur-md lg:flex lg:px-8 dark:border-slate-800 dark:bg-[#0E1822]/90">
+          <header className="sticky top-0 z-20 hidden h-16 items-center justify-between gap-4 border-b border-slate-200/85 bg-white/90 px-6 backdrop-blur-md lg:flex lg:px-8 dark:border-slate-800 dark:bg-[#0E1626]/90">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Portal Administrator</span>
               <span aria-hidden="true">/</span>

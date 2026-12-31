@@ -48,7 +48,7 @@ export function DaftarKecamatan({
             key={item.id}
             className={`rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
               item.diBawahTarget
-                ? "border-amber-300/90 bg-gradient-to-br from-sigap-amber/75 via-white to-white shadow-[0_2px_12px_-6px_rgba(180,83,9,0.18)] hover:border-amber-400 dark:border-amber-800/80 dark:from-amber-950/35 dark:via-[#111C26] dark:to-[#111C26]"
+                ? "border-amber-300/90 bg-gradient-to-br from-sigap-amber/75 via-white to-white shadow-[0_2px_12px_-6px_rgba(180,83,9,0.18)] hover:border-amber-400 dark:border-amber-800/80 dark:from-amber-950/35 dark:via-[#111A2C] dark:to-[#111A2C]"
                 : "sigap-card-interactive"
             }`}
           >

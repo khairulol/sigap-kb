@@ -226,7 +226,7 @@ export default async function PengumumanPage({ searchParams }: PengumumanPagePro
                       <article
                         className={`relative overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
                           item.disematkan
-                            ? "border-sigap-teal/40 bg-gradient-to-br from-sigap-mint/35 via-white to-white shadow-[0_6px_22px_-12px_rgba(8,127,115,0.25)] dark:border-teal-700/80 dark:from-teal-950/35 dark:via-[#111C26] dark:to-[#111C26]"
+                            ? "border-sigap-teal/40 bg-gradient-to-br from-sigap-mint/35 via-white to-white shadow-[0_6px_22px_-12px_rgba(15,118,110,0.22)] dark:border-teal-700/80 dark:from-teal-950/35 dark:via-[#111A2C] dark:to-[#111A2C]"
                             : "sigap-card-interactive"
                         }`}
                       >
@@ -417,7 +417,7 @@ export default async function PengumumanPage({ searchParams }: PengumumanPagePro
                       <li key={agenda.id}>
                         <Link
                           href={`/pengumuman/${agenda.slug}`}
-                          className="flex items-start gap-3 rounded-xl border border-slate-200/90 bg-white p-3 transition hover:border-sigap-teal/50 hover:bg-sigap-mint/30 dark:border-slate-800 dark:bg-[#111C26] dark:hover:border-teal-600 dark:hover:bg-teal-950/30"
+                          className="flex items-start gap-3 rounded-xl border border-slate-200/90 bg-white p-3 transition hover:border-sigap-teal/50 hover:bg-sigap-mint/30 dark:border-slate-800 dark:bg-[#111A2C] dark:hover:border-teal-600 dark:hover:bg-teal-950/30"
                         >
                           {dateParts && (
                             <div className="flex w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-sigap-teal px-1.5 py-2 text-center text-white shadow-2xs dark:bg-teal-600">

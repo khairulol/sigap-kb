@@ -11,7 +11,7 @@ const OFFICE_EMAIL = "disdaldukkb@gmail.com";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200/90 bg-white dark:border-slate-800/90 dark:bg-[#0E1822]">
+    <footer className="mt-16 border-t border-slate-200/90 bg-white dark:border-slate-800/90 dark:bg-[#0E1626]">
       <div
         aria-hidden="true"
         className="h-0.5 w-full bg-gradient-to-r from-sigap-teal/70 via-sigap-mint to-sigap-blue dark:from-teal-600/60 dark:via-teal-950 dark:to-slate-900"

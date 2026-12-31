@@ -345,7 +345,7 @@ export function FaskesExplorer({
                     className={`inline-flex min-h-9 items-center rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 ${
                       active
                         ? "border-sigap-teal bg-sigap-teal text-white shadow-xs dark:border-teal-500 dark:bg-teal-600"
-                        : "border-slate-300/90 bg-white text-sigap-navy hover:border-sigap-teal/50 hover:bg-sigap-mint/45 dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800"
+                        : "border-slate-300/90 bg-white text-sigap-navy hover:border-sigap-teal/50 hover:bg-sigap-mint/45 dark:border-slate-700 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:bg-slate-800"
                     }`}
                   >
                     {srv.label}
@@ -499,7 +499,7 @@ export function FaskesExplorer({
 
           {/* Daftar Faskes Sinkron (Alternatif Penuh Aksesibel) */}
           <div className={`lg:col-span-5 ${mobileTab === "daftar" ? "block" : "hidden lg:block"}`}>
-            <div className="max-h-[560px] space-y-2.5 overflow-y-auto rounded-2xl border border-slate-200/90 bg-white/80 p-3 shadow-xs dark:border-slate-800 dark:bg-[#0E1822]">
+            <div className="max-h-[560px] space-y-2.5 overflow-y-auto rounded-2xl border border-slate-200/90 bg-white/80 p-3 shadow-xs dark:border-slate-800 dark:bg-[#0E1626]">
               <ul aria-label="Daftar fasilitas kesehatan KB" className="space-y-2.5">
                 {filteredWithDistance.map((item) => {
                   const isSelected = item.id === selectedId;
@@ -512,7 +512,7 @@ export function FaskesExplorer({
                         className={`w-full rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
                           isSelected
                             ? "border-sigap-teal bg-sigap-mint/45 shadow-[0_6px_18px_-10px_rgba(8,127,115,0.35)] dark:border-teal-500 dark:bg-teal-950/50"
-                            : "border-slate-200/90 bg-white shadow-2xs hover:border-sigap-teal/45 hover:shadow-sm dark:border-slate-800 dark:bg-[#111C26] dark:hover:border-teal-700"
+                            : "border-slate-200/90 bg-white shadow-2xs hover:border-sigap-teal/45 hover:shadow-sm dark:border-slate-800 dark:bg-[#111A2C] dark:hover:border-teal-700"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">

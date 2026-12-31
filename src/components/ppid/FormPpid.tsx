@@ -388,7 +388,7 @@ export function FormPpid() {
               </dd>
             </div>
             <div className="grid gap-3 pt-1 sm:grid-cols-3">
-              <div className="rounded-xl bg-white p-3 dark:bg-[#111C26]">
+              <div className="rounded-xl bg-white p-3 dark:bg-[#111A2C]">
                 <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Cara Memperoleh
                 </dt>
@@ -396,7 +396,7 @@ export function FormPpid() {
                   {confirmation.caraMemperoleh}
                 </dd>
               </div>
-              <div className="rounded-xl bg-white p-3 dark:bg-[#111C26]">
+              <div className="rounded-xl bg-white p-3 dark:bg-[#111A2C]">
                 <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Bentuk Salinan
                 </dt>
@@ -404,7 +404,7 @@ export function FormPpid() {
                   {confirmation.bentukSalinan}
                 </dd>
               </div>
-              <div className="rounded-xl bg-white p-3 dark:bg-[#111C26]">
+              <div className="rounded-xl bg-white p-3 dark:bg-[#111A2C]">
                 <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Cara Pengiriman
                 </dt>

@@ -28,7 +28,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/85 bg-white/95 shadow-[0_1px_12px_-6px_rgba(23,43,58,0.12)] backdrop-blur-md dark:border-slate-800/90 dark:bg-[#0B131B]/95">
+    <header className="sticky top-0 z-40 border-b border-slate-200/85 bg-white/95 shadow-[0_1px_12px_-6px_rgba(23,43,58,0.12)] backdrop-blur-md dark:border-slate-800/90 dark:bg-[#0B1220]/95">
       {/* Garis aksen identitas portal pelayanan publik */}
       <div
         aria-hidden="true"
@@ -75,7 +75,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Buka Portal Admin SIGAP KB di tab baru"
-                    className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300/90 bg-white px-3 text-sm font-semibold text-slate-700 transition-all duration-150 hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800 dark:hover:text-white"
+                    className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300/90 bg-white px-3 text-sm font-semibold text-slate-700 transition-all duration-150 hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800 dark:hover:text-white"
                   >
                     <ShieldCheck
                       className="h-4 w-4 text-slate-500 dark:text-slate-400"
@@ -121,7 +121,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-sigap-navy transition hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-sigap-navy transition hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {menuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function Header() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="mt-1 flex h-11 items-center justify-between rounded-xl border border-slate-300/90 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111C26] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800"
+                      className="mt-1 flex h-11 items-center justify-between rounded-xl border border-slate-300/90 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:border-sigap-teal/50 hover:bg-slate-50 hover:text-sigap-navy dark:border-slate-700 dark:bg-[#111A2C] dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800"
                     >
                       <span className="flex items-center gap-2">
                         <ShieldCheck

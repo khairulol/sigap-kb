@@ -151,8 +151,8 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
                 key={item.id}
                 className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
                   isOpen
-                    ? "border-sigap-teal/45 bg-white shadow-[0_6px_20px_-10px_rgba(8,127,115,0.2)] dark:border-teal-600 dark:bg-[#111C26]"
-                    : "border-slate-200/85 bg-white shadow-2xs hover:border-sigap-teal/35 dark:border-slate-800 dark:bg-[#111C26] dark:hover:border-slate-700"
+                    ? "border-sigap-teal/45 bg-white shadow-[0_6px_20px_-10px_rgba(15,118,110,0.18)] dark:border-teal-600 dark:bg-[#111A2C]"
+                    : "border-slate-200/85 bg-white shadow-2xs hover:border-sigap-teal/35 dark:border-slate-800 dark:bg-[#111A2C] dark:hover:border-slate-700"
                 }`}
               >
                 <h3>
